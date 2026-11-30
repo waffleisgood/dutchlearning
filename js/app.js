@@ -52,7 +52,9 @@
   function lessonsList() {
     const base = window.GRAMMAR || [];
     const extra = [].concat(window.GRAMMAR_A || [], window.GRAMMAR_B || []);
-    return base.map((l) => extra.find((x) => x.id === l.id) || l);
+    const list = base.map((l) => extra.find((x) => x.id === l.id) || l);
+    (window.GRAMMAR_D4 || []).forEach((l) => { if (!list.some((x) => x.id === l.id)) list.push(l); });
+    return list;
   }
 
   /* ---------------- pronunciation (Web Speech API) ---------------- */
@@ -185,8 +187,13 @@
      QUIZ ENGINE
      item = { kind: "mc"|"fill", q (html), opts?, a (index | [answers]), ex?, hint? }
      ======================================================= */
+  const orderNorm = (s) => norm(String(s).replace(/,/g, " "));
   function checkItem(item, val) {
     if (item.kind === "mc") return Number(val) === Number(item.a);
+    if (item.kind === "order") {
+      const v = orderNorm(val);
+      return !!v && (Array.isArray(item.a) ? item.a : [item.a]).some((a) => orderNorm(a) === v);
+    }
     const answers = Array.isArray(item.a) ? item.a : [item.a];
     const v = norm(val);
     if (!v) return false;
@@ -194,7 +201,17 @@
   }
   function displayAnswer(item) {
     if (item.kind === "mc") return item.opts[item.a];
+    if (item.kind === "order") return (Array.isArray(item.a) ? item.a : [item.a])[0];
     return (Array.isArray(item.a) ? item.a : [item.a]).join(" / ");
+  }
+
+  // 블록 문제: 정답 문장을 단어 블록으로 (쉼표·마침표 빼고, 첫 글자는 고유명사가 아니면 소문자)
+  const PROPER = /^(Yumi|Ken|Taro|Clara|Maya|Vera|Adil|Maria|Mario|Anna|Tonia|Erik|Luca|Fieke|Gent|Deinze|Brugge|Brussel|Leuven|Antwerpen|Mechelen|Marokko|België|Frankrijk|Barcelona)$/;
+  function orderTokens(it) {
+    const first = (Array.isArray(it.a) ? it.a : [it.a])[0];
+    const w = strip(first).replace(/[.!?]+$/, "").replace(/,/g, "").split(/\s+/).filter(Boolean);
+    if (w.length && !PROPER.test(w[0])) w[0] = w[0].charAt(0).toLowerCase() + w[0].slice(1);
+    return w;
   }
 
   function Quiz(el, items, cfg) {
@@ -221,6 +238,15 @@
         e.preventDefault();
         if (inputs[idx + 1]) inputs[idx + 1].focus(); else grade();
       }));
+      $$(".order-q", el).forEach((box) => {
+        const ans = $('[data-role="ans"]', box), bank = $('[data-role="bank"]', box);
+        box.addEventListener("click", (e) => {
+          if (graded) return;
+          if (e.target.closest('[data-role="reset"]')) { $$(".tok", ans).forEach((b) => bank.appendChild(b)); return; }
+          const b = e.target.closest(".tok");
+          if (b) (b.parentElement === bank ? ans : bank).appendChild(b);
+        });
+      });
       $('[data-act="grade"]', el).onclick = grade;
       if (cfg.regen) $('[data-act="regen"]', el).onclick = () => { current = cfg.regen(); render(); };
     }
@@ -231,6 +257,10 @@
       if (it.kind === "mc") {
         body = `<div class="opts">${it.opts.map((o, j) =>
           `<label><input type="radio" name="${name}" value="${j}"> ${esc(o)}</label>`).join("")}</div>`;
+      } else if (it.kind === "order") {
+        body = `<div class="order-q"><div class="bank-answer" data-role="ans"></div>
+          <div class="bank" data-role="bank">${shuffle(orderTokens(it)).map((w) => `<button class="chip tok" type="button">${esc(w)}</button>`).join("")}</div>
+          <button class="btn small" type="button" data-role="reset">↺ 다시 놓기</button></div>`;
       } else {
         body = `<div class="fill"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
           placeholder="${esc(it.hint || "답을 입력하세요")}"></div>`;
@@ -246,7 +276,11 @@
       $$(".q", el).forEach((qEl) => {
         const it = current[Number(qEl.dataset.i)];
         let val = "", correct;
-        if (it.kind === "mc") {
+        if (it.kind === "order") {
+          val = $$('[data-role="ans"] .tok', qEl).map((b) => b.textContent).join(" ");
+          correct = checkItem(it, val);
+          $$(".tok, [data-role=reset]", qEl).forEach((b) => (b.disabled = true));
+        } else if (it.kind === "mc") {
           const r = $("input:checked", qEl);
           val = r ? r.value : "";
           correct = val !== "" && checkItem(it, val);
@@ -336,12 +370,12 @@
         <div class="marquee"><span>
           ★ Perfectum 동사 ${VERBS.length}개 수록! &nbsp;&nbsp; ★ de/het 연습기 오픈 &nbsp;&nbsp;
           ★ 시간여행 시제 변환기: 현재 → 과거 → 완료 → 미래 &nbsp;&nbsp; ★ 문법 ${lessons.length || 12}개 레슨 + 채점 기능 &nbsp;&nbsp;
-          ★ NEW! 실생활 표현: 학교 · 마트 장보기 &nbsp;&nbsp; ★ NEW! 로그인하면 학습 기록 저장 &nbsp;&nbsp; ★ 단어 트레이너로 동사 전부 정복하기 &nbsp;&nbsp; ★ 레슨마다 문제 30개 &nbsp;&nbsp; ★ Veel succes! 화이팅!
+          ★ NEW! Deel 4: 집 구하기 · 교통 단어 ${(window.DEEL4 || { words: [] }).words.length}개 + 문법 레슨 8개 &nbsp;&nbsp; ★ NEW! 단어카드 · 문장 블록 만들기 문제 &nbsp;&nbsp; ★ 실생활 표현: 학교 · 마트 장보기 &nbsp;&nbsp; ★ NEW! 로그인하면 학습 기록 저장 &nbsp;&nbsp; ★ 단어 트레이너로 동사 전부 정복하기 &nbsp;&nbsp; ★ 레슨마다 문제 30개 &nbsp;&nbsp; ★ Veel succes! 화이팅!
         </span></div>
       </div>
 
       <div class="triad">
-        <a href="#lessen">${sprite("book")}<span class="big-word">Leren.</span><span class="tag">문법 12개 레슨, 규칙과 예문</span></a>
+        <a href="#lessen">${sprite("book")}<span class="big-word">Leren.</span><span class="tag">문법 ${lessons.length || 12}개 레슨, 규칙과 예문</span></a>
         <a href="#woorden">${sprite("list")}<span class="big-word">Woorden.</span><span class="tag">Perfectum 동사 리스트 ${VERBS.length}개</span></a>
         <a href="#oefenen">${sprite("pencil")}<span class="big-word">Oefenen!</span><span class="tag">연습문제 풀고 채점하기</span></a>
       </div>
@@ -358,7 +392,15 @@
         <a href="#les/6">미래</a>
         <a href="#leven/school">학교 표현</a>
         <a href="#leven/winkel">마트 표현</a>
+        <a href="#deel4">Deel 4 단어카드</a>
         <a href="#over">About</a>
+      </div>
+
+      <div class="panel" style="border-color:#e07a1a">
+        <h3>${sprite("huis", "ico")} NEW · Deel 4: Wonen &amp; Vervoer <span class="new-badge">NEW</span></h3>
+        <p>집 구하기(아파트, 방, 가구, 월세)와 교통(버스, 기차, 자전거) 단어 <b>${(window.DEEL4 || { words: [] }).words.length}개</b>를 단어카드로 외우고,
+          omdat · want · er is · geen/niet · 비교급 · 현재완료 · 어순을 <b>문장 블록 만들기</b>로 연습해요.</p>
+        <a class="btn" href="#deel4/kaarten">단어카드 ▶</a> <a class="btn" href="#deel4/quiz">단어 퀴즈 ▶</a> <a class="btn" href="#les/13">문법 13과부터 ▶</a>
       </div>
 
       <div class="findrow">
@@ -405,14 +447,14 @@
     const lessons = window.GRAMMAR ? lessonsList() : [];
     const bests = store.get("best", {});
     view().innerHTML = `
-      ${head("book", "Lessen", "네덜란드어 문법 12개 카테고리 · A1–A2")}
+      ${head("book", "Lessen", `네덜란드어 문법 ${lessons.length}개 레슨 · A1–A2`)}
       ${lessons.length ? "" : `<div class="construction">${sprite("warn")}<div>레슨 데이터(js/data-grammar.js)를 불러오지 못했어요.</div></div>`}
       <ul class="lesson-list">
         ${lessons.map((l) => {
           const nSets = Math.max(1, Math.ceil(Math.max((l.mc || []).length, (l.fill || []).length) / 5));
           const done = Array.from({ length: nSets }, (_, k) => bests[l.id + "-" + (k + 1)] || (k === 0 && bests[l.id]));
           const b = done.some(Boolean);
-          return `<li><span class="bullet">${l.id}</span>
+          return `${l.deel === 4 && !(lessons[lessons.indexOf(l) - 1] || {}).deel ? `</ul><h2 class="cat-h">${sprite("huis", "ico")} Deel 4 · 집 구하기 & 교통 <a class="btn small" href="#deel4/kaarten">단어카드 ▶</a></h2><ul class="lesson-list">` : ""}<li><span class="bullet">${l.id}</span>
             <div><a href="#les/${l.id}">${esc(l.ko)}</a><span class="nl">${esc(l.nl)}</span>${l.easy ? `<span class="easy">${l.easy}</span>` : ""}</div>
             <span class="score">${b ? done.map((d) => sprite(d ? "star" : "starEmpty")).join("") + ` 세트 ${done.filter(Boolean).length}/${nSets}` : `<span class="muted">미완료 · ${nSets}세트</span>`}</span></li>`;
         }).join("")}
@@ -432,10 +474,11 @@
     const prev = all.find((x) => x.id === id - 1), next = all.find((x) => x.id === id + 1);
     const MC = (l.mc || []).map((m) => Object.assign({ kind: "mc" }, m));
     const FI = (l.fill || []).map((f) => Object.assign({ kind: "fill" }, f));
-    const nSets = Math.max(1, Math.ceil(Math.max(MC.length, FI.length) / 5));
-    const setItems = (k) => [].concat(MC.slice(k * 5, k * 5 + 5), FI.slice(k * 5, k * 5 + 5));
-    const randomItems = () => [].concat(shuffle(MC).slice(0, 5), shuffle(FI).slice(0, 5));
-    const drillNames = { "#dehet": "de/het 연습기", "#tijdmachine": "시제 변환기", "#perfectum": "Perfectum 퀴즈" };
+    const OR = (l.order || []).map((o) => ({ kind: "order", q: `<b>${esc(o.ko)}</b><div class="small muted">블록을 눌러 순서대로 놓으세요 (다시 누르면 빠져요)</div>`, a: o.a, ex: o.ex ? esc(o.ex) : "" }));
+    const nSets = Math.max(1, Math.ceil(Math.max(MC.length / 5, FI.length / 5, OR.length / 4)));
+    const setItems = (k) => [].concat(MC.slice(k * 5, k * 5 + 5), FI.slice(k * 5, k * 5 + 5), OR.slice(k * 4, k * 4 + 4));
+    const randomItems = () => [].concat(shuffle(MC).slice(0, 5), shuffle(FI).slice(0, 5), shuffle(OR).slice(0, 4));
+    const drillNames = { "#dehet": "de/het 연습기", "#tijdmachine": "시제 변환기", "#perfectum": "Perfectum 퀴즈", "#deel4": "Deel 4 단어카드" };
     const icon = l.emoji && Pixel.has(l.emoji) ? l.emoji : "book";
     const steps = l.steps || [];
     view().innerHTML = `
@@ -484,9 +527,9 @@
       ${l.tip ? `<div class="construction">${sprite("star")}<div><b>외우기 팁</b><br>${l.tip}</div></div>` : ""}
       ${l.drill ? `<p>${sprite("pencil", "ico-s")} 더 연습하고 싶다면 → <a href="${l.drill}">${drillNames[l.drill] || "연습기"}</a></p>` : ""}
 
-      <h2 id="quiz" style="margin-top:22px">${sprite("pencil", "ico")} 문제 풀기 <span class="small muted">전체 ${MC.length + FI.length}문제 · ${nSets}세트</span></h2>
+      <h2 id="quiz" style="margin-top:22px">${sprite("pencil", "ico")} 문제 풀기 <span class="small muted">전체 ${MC.length + FI.length + OR.length}문제 · ${nSets}세트${OR.length ? " · 문장 만들기 포함" : ""}</span></h2>
       <div class="set-tabs">${Array.from({ length: nSets }, (_, k) => `<button class="btn" data-set="${k}">세트 ${k + 1}${k === 0 ? " (기초)" : ""}</button>`).join("")}
-        <button class="btn" data-set="r">${sprite("dice", "ico-s")} 랜덤 10문제</button></div>
+        <button class="btn" data-set="r">${sprite("dice", "ico-s")} 랜덤 ${OR.length ? 14 : 10}문제</button></div>
       <p class="small muted">다 풀고 아래 <b>채점하기</b>를 누르세요. 틀린 문제는 해설을 읽고 "틀린 문제만 다시 풀기"로 한 번 더! 빈칸은 대문자·마침표·ë 같은 점은 신경 쓰지 않아도 돼요.</p>
       <div id="quizbox"></div>
       <hr>
@@ -524,6 +567,7 @@
           <a href="#dehet"><span class="bullet"></span> de / het</a>
           <a href="#tijdmachine"><span class="bullet"></span> 시제 변환기</a>
           <a href="#perfectum"><span class="bullet"></span> Perfectum 퀴즈</a>
+          <a href="#deel4"><span class="bullet"></span> Deel 4 단어카드</a>
           <a href="#lessen"><span class="bullet"></span> 레슨별 문제</a>
           <a href="#fouten"><span class="bullet"></span> 오답노트</a>
         </div>
@@ -532,6 +576,11 @@
             <h3>${sprite("trophy", "ico")} 단어 트레이너 <span class="new-badge">NEW</span></h3>
             <p>단어 리스트의 <b>모든 동사</b>를 정복해요: 뜻 외우기 → 현재완료·미래 형태 → 문장 바꿔 쓰기. 진도가 칸으로 쌓여요.</p>
             <a class="btn" href="#trainer">시작하기 ▶</a>
+          </div>
+          <div class="panel" style="border-color:#e07a1a">
+            <h3>${sprite("huis", "ico")} Deel 4 단어카드 · 단어 퀴즈 <span class="new-badge">NEW</span></h3>
+            <p>교재 Deel 4의 <b>명사 · 동사 · 형용사 · 표현</b>을 카드로 뒤집으며 외우고, 뜻 고르기 · 쓰기 · de/het · 복수형 · 예문 빈칸 퀴즈로 확인해요.</p>
+            <a class="btn" href="#deel4/kaarten">단어카드 ▶</a> <a class="btn" href="#deel4/quiz">퀴즈 ▶</a>
           </div>
           <div class="panel">
             <h3>${sprite("flagNL", "ico")} de of het?</h3>
@@ -1641,6 +1690,273 @@
     $(".hero-art img").style.width = "160px";
   };
 
+  /* =======================================================
+     DEEL 4: 단어집 · 단어카드 · 단어 퀴즈  — data: js/deel4-words.js
+     ======================================================= */
+  const D4 = () => window.DEEL4 || { cats: [], words: [], pos: {} };
+  const d4Label = (w) => w.art ? `<span class="art-${w.art}">${esc(w.art)}</span> ${esc(w.noun)}` : esc(w.nl);
+  const d4Variants = (nl) => {
+    const out = [];
+    String(nl).split(" / ").forEach((p) => {
+      out.push(p.trim());
+      if (/\(.*\)/.test(p)) {
+        out.push(p.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim());
+        out.push(p.replace(/[()]/g, "").replace(/\s+/g, " ").trim());
+      }
+    });
+    if (out.length > 1) out.push(String(nl));
+    return Array.from(new Set(out));
+  };
+  const d4Extra = (w) => {
+    if (w.pos === "n") return w.pluralOnly ? "항상 복수로 써요" : w.plural && w.plural.length ? `복수: <span class="nl">de ${esc(w.plural.join(" / de "))}</span>` : "보통 복수 안 써요";
+    if (w.pos === "v" || w.pos === "sv") return `<span class="nl">${esc(w.extra.split("; ").join(" · "))}</span>`;
+    if (w.pos === "adj" && w.extra) return `비교: <span class="nl">${esc(w.extra.split("; ").join(" · "))}</span>`;
+    return "";
+  };
+  const d4PosGroup = (w) => (w.pos === "sv" ? "v" : w.pos === "zin" || w.pos === "expr" || w.pos === "prep" || w.pos === "adv" ? "etc" : w.pos);
+
+  pages.deel4 = function (arg) {
+    const data = D4();
+    const W = data.words;
+    const CATS = data.cats;
+    const tab = ["woorden", "kaarten", "quiz", "lessen"].includes(arg) ? arg : store.get("d4-tab", "kaarten");
+    store.set("d4-tab", tab);
+    const opt = store.get("d4-opt", { cat: "", pos: "", dir: "nl", onlyNew: false });
+    const known = store.get("d4-known", {});
+    const lessons = lessonsList().filter((l) => l.deel === 4);
+    const TABS = { kaarten: "단어카드", quiz: "단어 퀴즈", woorden: "단어 목록", lessen: "문법 레슨 (13–20과)" };
+
+    view().innerHTML = `
+      ${head("huis", "Deel 4: Wonen & Vervoer", `집 구하기 · 교통 · 단어 ${W.length}개 · 문법 레슨 ${lessons.length}개`)}
+      <div class="mascot">${sprite("waffleFace")}<div class="bubble">
+        <div class="bubble-name">와플 선생님</div>
+        <div class="bubble-text">교재 Deel 4(집·아파트, 교통수단)와 수업 노트의 단어를 <b>명사·동사·형용사·표현까지 전부</b> 모았어요.
+          명사는 꼭 <span class="art-de">de</span> / <span class="art-het">het</span>까지 함께 외워요!</div>
+        <div class="small muted" style="margin-top:6px">추천 순서: 단어카드로 뜻 외우기 → 단어 퀴즈로 확인 → 문법 레슨 13~20과에서 문장 만들기.</div></div></div>
+      <div class="set-tabs" id="d4-tabs">${Object.keys(TABS).map((k) => `<a class="btn ${k === tab ? "pressed" : ""}" href="#deel4/${k}">${TABS[k]}</a>`).join("")}</div>
+      ${tab !== "lessen" ? `<div class="filters">
+        <label>주제 <select id="d4-cat"><option value="">전체 (${W.length})</option>
+          ${CATS.map((c) => `<option value="${c[0]}" ${opt.cat === c[0] ? "selected" : ""}>${esc(c[1])} (${W.filter((w) => w.cat === c[0]).length})</option>`).join("")}</select></label>
+        <label>품사 <select id="d4-pos"><option value="">전체</option>
+          ${[["n", "명사"], ["v", "동사"], ["adj", "형용사"], ["etc", "표현·부사·문장"]].map((p) => `<option value="${p[0]}" ${opt.pos === p[0] ? "selected" : ""}>${p[1]}</option>`).join("")}</select></label>
+        <span id="d4-n" class="muted"></span>
+      </div>` : ""}
+      <div id="d4-body"></div>`;
+    Pixel.hydrate(view());
+
+    const filtered = () => W.filter((w) => (!opt.cat || w.cat === opt.cat) && (!opt.pos || d4PosGroup(w) === opt.pos));
+    const save = () => store.set("d4-opt", opt);
+    if (tab !== "lessen") {
+      $("#d4-cat").onchange = () => { opt.cat = $("#d4-cat").value; save(); draw(); };
+      $("#d4-pos").onchange = () => { opt.pos = $("#d4-pos").value; save(); draw(); };
+    }
+    const body = $("#d4-body");
+
+    /* ---------- 단어 목록 ---------- */
+    function drawList() {
+      const list = filtered();
+      $("#d4-n").textContent = `${list.length}개`;
+      body.innerHTML = CATS.filter((c) => list.some((w) => w.cat === c[0])).map((c) => `
+        <div class="groupbox"><span class="legend">${esc(c[1])}</span>
+          <div class="table-wrap"><table class="retro d4-table">
+            <tr><th>네덜란드어</th><th>뜻</th><th>예문</th></tr>
+            ${list.filter((w) => w.cat === c[0]).map((w) => `<tr>
+              <td class="nl">${d4Label(w)} ${say(w.nl.split(" / ")[0])}
+                <div class="small muted">${esc(data.pos[w.pos] || "")}${known[w.id] ? " · ✓ 외움" : ""}</div></td>
+              <td>${esc(w.ko)}${d4Extra(w) ? `<div class="small">${d4Extra(w)}</div>` : ""}${w.note ? `<div class="small muted">💡 ${esc(w.note)}</div>` : ""}</td>
+              <td>${w.ex ? `${nlSay(w.ex)}<div class="small muted">${esc(w.exKo)}</div>` : ""}</td></tr>`).join("")}
+          </table></div></div>`).join("") || `<p class="muted">이 조건의 단어가 없어요.</p>`;
+      Pixel.hydrate(body);
+    }
+
+    /* ---------- 단어카드 ---------- */
+    let queue = [], cur = null, flipped = false;
+    function drawCards() {
+      const list = filtered();
+      const nKnown = list.filter((w) => known[w.id]).length;
+      $("#d4-n").textContent = `${list.length}개 중 ${nKnown}개 외움`;
+      body.innerHTML = `
+        <div class="options-row">
+          <label><input type="radio" name="d4dir" value="nl" ${opt.dir === "nl" ? "checked" : ""}> 네덜란드어 → 뜻</label>
+          <label><input type="radio" name="d4dir" value="ko" ${opt.dir === "ko" ? "checked" : ""}> 뜻 → 네덜란드어</label>
+          <label><input type="checkbox" id="d4-new" ${opt.onlyNew ? "checked" : ""}> 아직 못 외운 카드만</label>
+          <button class="btn" id="d4-reset">외움 표시 지우기</button>
+        </div>
+        <div class="progress-line small"><div class="bar"><span style="width:${list.length ? Math.round(nKnown / list.length * 100) : 0}%"></span></div> 외운 카드 ${nKnown} / ${list.length}</div>
+        <div class="drill-card d4-card" id="d4-card"></div>
+        <p class="small muted center">키보드: <b>스페이스</b> 뒤집기 · <b>→</b> 알아요 · <b>←</b> 다시 볼래요. 카드를 눌러도 뒤집혀요.</p>`;
+      $$('input[name="d4dir"]').forEach((r) => (r.onchange = () => { opt.dir = r.value; save(); drawCards(); }));
+      $("#d4-new").onchange = () => { opt.onlyNew = $("#d4-new").checked; save(); drawCards(); };
+      $("#d4-reset").onclick = () => {
+        if (!confirm("이 조건의 '외움' 표시를 모두 지울까요?")) return;
+        list.forEach((w) => delete known[w.id]); store.set("d4-known", known); drawCards();
+      };
+      queue = shuffle(list.filter((w) => !opt.onlyNew || !known[w.id]));
+      nextCard();
+    }
+    function nextCard() {
+      cur = queue.shift(); flipped = false;
+      const card = $("#d4-card");
+      if (!card) return;
+      if (!cur) {
+        card.innerHTML = `${sprite("trophy", "pic-xl")}<div class="word">Proficiat!</div><p>이 묶음의 카드를 다 봤어요. 주제를 바꾸거나 '아직 못 외운 카드만'으로 한 번 더!</p>
+          <div class="actions" style="justify-content:center"><button class="btn big primary" id="d4-again">다시 섞어서 시작</button><a class="btn big" href="#deel4/quiz">퀴즈로 확인하기 ▶</a></div>`;
+        Pixel.hydrate(card);
+        $("#d4-again").onclick = drawCards;
+        return;
+      }
+      paintCard();
+    }
+    function paintCard() {
+      const w = cur, card = $("#d4-card");
+      const front = opt.dir === "nl"
+        ? `<div class="word nl">${d4Label(w)}</div><div>${say(w.nl.split(" / ")[0])}</div>`
+        : `<div class="word d4-ko">${esc(w.ko)}</div><div class="small muted">${esc(data.pos[w.pos] || "")}${w.pos === "n" ? " · de/het까지 떠올려 보세요" : ""}</div>`;
+      const back = `
+        ${opt.dir === "nl" ? `<div class="meaning"><b>${esc(w.ko)}</b></div>` : `<div class="word nl">${d4Label(w)} ${say(w.nl.split(" / ")[0])}</div>`}
+        ${d4Extra(w) ? `<div class="small">${d4Extra(w)}</div>` : ""}
+        ${w.ex ? `<div class="d4-ex">${nlSay(w.ex)}<div class="small muted">${esc(w.exKo)}</div></div>` : ""}
+        ${w.note ? `<div class="small muted">💡 ${esc(w.note)}</div>` : ""}`;
+      card.innerHTML = `
+        <div class="small muted">${esc((CATS.find((c) => c[0] === w.cat) || ["", ""])[1])} · 남은 카드 ${queue.length + 1}</div>
+        <div class="d4-face" id="d4-face">${front}${flipped ? `<hr>${back}` : `<p class="small muted">뜻을 떠올린 다음 눌러서 확인!</p>`}</div>
+        <div class="actions" style="justify-content:center">
+          ${flipped ? `<button class="btn big" id="d4-no">✗ 다시 볼래요</button><button class="btn big primary" id="d4-yes">✓ 알아요</button>`
+            : `<button class="btn big primary" id="d4-flip">뒤집기</button>`}
+        </div>`;
+      Pixel.hydrate(card);
+      $("#d4-face").onclick = (e) => { if (!e.target.closest(".say") && !flipped) flip(); };
+      if (flipped) { $("#d4-yes").onclick = () => mark(true); $("#d4-no").onclick = () => mark(false); }
+      else $("#d4-flip").onclick = flip;
+    }
+    function flip() { flipped = true; paintCard(); }
+    function mark(ok) {
+      if (ok) known[cur.id] = 1;
+      else { delete known[cur.id]; queue.splice(Math.min(3, queue.length), 0, cur); }
+      store.set("d4-known", known);
+      const list = filtered(), nKnown = list.filter((w) => known[w.id]).length;
+      $("#d4-n").textContent = `${list.length}개 중 ${nKnown}개 외움`;
+      const bar = $(".progress-line");
+      if (bar) bar.innerHTML = `<div class="bar"><span style="width:${list.length ? Math.round(nKnown / list.length * 100) : 0}%"></span></div> 외운 카드 ${nKnown} / ${list.length}`;
+      nextCard();
+    }
+    const onKey = (e) => {
+      if (!$("#d4-card") || !cur || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      if (e.key === " ") { e.preventDefault(); if (!flipped) flip(); }
+      else if (e.key === "ArrowRight" && flipped) mark(true);
+      else if (e.key === "ArrowLeft" && flipped) mark(false);
+    };
+    document.removeEventListener("keydown", window.__d4key || (() => {}));
+    window.__d4key = onKey;
+    document.addEventListener("keydown", onKey);
+
+    /* ---------- 단어 퀴즈 ---------- */
+    const QMODES = {
+      ko: "뜻 고르기", nl: "네덜란드어 고르기", write: "네덜란드어 쓰기",
+      dehet: "de / het 고르기", plural: "복수형 쓰기", gap: "예문 빈칸 채우기"
+    };
+    function mcOf(correct, pool) {
+      const wrongs = shuffle(Array.from(new Set(pool.filter((x) => x !== correct)))).slice(0, 3);
+      const opts = shuffle([correct].concat(wrongs));
+      return { opts, a: opts.indexOf(correct) };
+    }
+    function gapWord(w) {
+      if (!w.ex) return null;
+      const cand = w.art ? w.noun : w.nl;
+      if (/\s|\//.test(cand)) return null;
+      const re = new RegExp("(^|[^\\p{L}])(" + cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}])", "iu");
+      const m = re.exec(w.ex);
+      return m ? { word: m[2], shown: w.ex.replace(re, "$1_____") } : null;
+    }
+    function buildQuiz(m) {
+      const list = filtered();
+      let pool = list;
+      if (m === "dehet") pool = list.filter((w) => w.art && !w.pluralOnly);
+      if (m === "plural") pool = list.filter((w) => w.plural && w.plural.length);
+      if (m === "write") pool = list.filter((w) => w.pos !== "zin");
+      if (m === "gap") pool = list.filter((w) => gapWord(w));
+      const same = (w) => { const g = W.filter((x) => d4PosGroup(x) === d4PosGroup(w) && x.id !== w.id); return g.length >= 3 ? g : W; };
+      return shuffle(pool).slice(0, 10).map((w) => {
+        if (m === "ko") {
+          const o = mcOf(w.ko, same(w).map((x) => x.ko));
+          return { kind: "mc", q: `<span class="nl">${d4Label(w)}</span> ${say(w.nl.split(" / ")[0])} 의 뜻은?`, opts: o.opts, a: o.a, ex: w.ex ? `<span class="nl">${esc(w.ex)}</span> — ${esc(w.exKo)}` : "" };
+        }
+        if (m === "nl") {
+          const o = mcOf(w.nl, same(w).map((x) => x.nl));
+          return { kind: "mc", q: `"${esc(w.ko)}" 를 네덜란드어로 하면?`, opts: o.opts, a: o.a, ex: w.note ? esc(w.note) : "" };
+        }
+        if (m === "write") {
+          return { kind: "fill", q: `<b>${esc(w.ko)}</b> <span class="small muted">(${esc(data.pos[w.pos])}${w.art ? " — de/het까지 써요" : ""})</span>`,
+            a: d4Variants(w.nl), hint: w.art ? "de … / het …" : w.nl.charAt(0) + "…", ex: `${say(w.nl.split(" / ")[0])} ${w.ex ? `<span class="nl">${esc(w.ex)}</span>` : ""}` };
+        }
+        if (m === "dehet") {
+          return { kind: "mc", q: `___ <span class="nl">${esc(w.noun)}</span> ${say(w.nl)} <span class="small muted">(${esc(w.ko)})</span>`, opts: ["de", "het"], a: w.art === "de" ? 0 : 1,
+            ex: w.note ? esc(w.note) : `<span class="nl">${esc(w.nl)}</span>` };
+        }
+        if (m === "plural") {
+          return { kind: "fill", q: `<span class="nl">${d4Label(w)}</span> <span class="small muted">(${esc(w.ko)})</span> → 여러 개: <span class="nl">de ___</span>`,
+            a: w.plural, hint: "복수형", ex: `<span class="nl">de ${esc(w.plural.join(" / de "))}</span> ${say("de " + w.plural[0])}` };
+        }
+        const g = gapWord(w);
+        return { kind: "fill", q: `${esc(w.exKo)}<div class="nl q-sent">${esc(g.shown)}</div><div class="small muted">힌트: ${esc(w.ko)}</div>`,
+          a: [g.word], hint: g.word.charAt(0) + "… (" + g.word.length + "글자)", ex: nlSay(w.ex) };
+      });
+    }
+    function drawQuiz() {
+      const list = filtered();
+      $("#d4-n").textContent = `${list.length}개 범위`;
+      const bests = store.get("d4-best", {});
+      const m0 = store.get("d4-qmode", "ko");
+      body.innerHTML = `
+        <div class="set-tabs" id="d4-qm">${Object.keys(QMODES).map((k) => {
+          const b = bests[(opt.cat || "all") + "-" + k];
+          return `<button class="btn" data-m="${k}">${QMODES[k]}${b ? ` <span class="small">(${b.ok}/${b.total})</span>` : ""}</button>`; }).join("")}</div>
+        <p class="small muted">위에서 주제와 품사를 고르면 그 범위에서만 10문제가 나와요. 틀린 문제는 오답노트에 저장돼요.</p>
+        <div id="d4-q"></div>`;
+      const run = (m) => {
+        store.set("d4-qmode", m);
+        $$("#d4-qm .btn").forEach((b) => b.classList.toggle("pressed", b.dataset.m === m));
+        const items = buildQuiz(m);
+        if (!items.length) { $("#d4-q").innerHTML = `<p class="muted">이 범위에는 이 유형으로 낼 단어가 없어요. 주제나 품사를 바꿔 보세요.</p>`; return; }
+        Quiz($("#d4-q"), items, {
+          src: "Deel 4 · " + QMODES[m],
+          regen: () => buildQuiz(m),
+          onScore(ok, total) {
+            const all = store.get("d4-best", {});
+            const k = (opt.cat || "all") + "-" + m;
+            if (!all[k] || all[k].ok < ok) { all[k] = { ok, total }; store.set("d4-best", all); }
+          }
+        });
+      };
+      $$("#d4-qm .btn").forEach((b) => (b.onclick = () => run(b.dataset.m)));
+      run(QMODES[m0] ? m0 : "ko");
+    }
+
+    /* ---------- 문법 레슨 목록 ---------- */
+    function drawLessons() {
+      const bests = store.get("best", {});
+      body.innerHTML = `
+        <p>교재 Deel 4의 문법(<span class="nl">Ondersteunende kennis: grammatica</span>)을 왕초보 눈높이로 풀었어요. 레슨마다 <b>객관식 · 빈칸 · 문장 블록 만들기</b> 문제가 40개 넘게 있어요.</p>
+        <ul class="lesson-list">${lessons.map((l) => {
+          const n = (l.mc || []).length + (l.fill || []).length + (l.order || []).length;
+          const done = Object.keys(bests).filter((k) => k.indexOf(l.id + "-") === 0).length;
+          return `<li><span class="bullet">${l.id}</span><div><a href="#les/${l.id}">${esc(l.ko)}</a><span class="nl">${esc(l.nl)}</span><span class="easy">${l.easy}</span></div>
+            <span class="score">${done ? `세트 ${done}개 완료` : `<span class="muted">문제 ${n}개</span>`}</span></li>`;
+        }).join("")}</ul>
+        <div class="construction">${sprite("star")}<div><b>공부 순서 추천</b><br>
+          13 omdat → 14 en/maar/want/of → 20 어순 총정리 (문장 구조) → 15 er is/zijn → 16 geen/niet → 17 비교 → 18 형용사 -e → 19 현재완료 경험</div></div>`;
+      Pixel.hydrate(body);
+    }
+
+    function draw() {
+      if (tab === "woorden") drawList();
+      else if (tab === "kaarten") drawCards();
+      else if (tab === "quiz") drawQuiz();
+      else drawLessons();
+    }
+    draw();
+  };
+
   pages.notfound = function () {
     view().innerHTML = `${head("warn", "404 Not Found", "페이지를 찾을 수 없어요")}
       <p>The requested URL was not found on this server.</p><a class="btn" href="#home">Home</a>`;
@@ -1655,7 +1971,7 @@
      ROUTER + CHROME
      ======================================================= */
   const TITLES = { home: "Home", lessen: "Lessen", les: "Les", oefenen: "Oefenen", woorden: "Woordenlijst",
-    perfectum: "Perfectum Quiz", trainer: "Woordentrainer", tijdmachine: "Tijdmachine", dehet: "de of het?", fouten: "Foutenboek", over: "Over", leven: "Praktisch", admin: "Feedback inbox" };
+    perfectum: "Perfectum Quiz", trainer: "Woordentrainer", tijdmachine: "Tijdmachine", dehet: "de of het?", fouten: "Foutenboek", over: "Over", leven: "Praktisch", admin: "Feedback inbox", deel4: "Deel 4" };
 
   function route() {
     const raw = location.hash.replace(/^#\/?/, "") || "home";
@@ -1741,7 +2057,7 @@
   }
 
   // exposed for tests
-  window.WafelApp = { cleanSay, audioKey, norm, checkItem, makePerfectumItems, tdEligible, tdInfo, perfForms, TM_FIELDS };
+  window.WafelApp = { lessonsList, cleanSay, audioKey, norm, checkItem, makePerfectumItems, tdEligible, tdInfo, perfForms, TM_FIELDS };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

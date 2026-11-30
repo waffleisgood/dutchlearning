@@ -160,7 +160,18 @@
     "verkopen|팔다|to sell|verkoop|verkoopt|verkocht|verkochten|h|verkocht|e|De marktkramer *verkoopt* lekkere mango's.|De marktkramer *heeft* lekkere mango's *verkocht*.",
     "vertrekken|떠나다, 출발하다|to leave; to depart|vertrek|vertrekt|vertrok|vertrokken|z|vertrokken|e|Ik *vertrek* om 10 uur.|Ik *ben* om 10 uur *vertrokken*.",
     "verwittigen|미리 알리다|to notify; to inform|verwittig|verwittigt|verwittigde|verwittigden|h|verwittigd|e|Ze *verwittigt* de lerares dat ze niet kan komen.|Ze *heeft* de lerares *verwittigd* dat ze niet kan komen.",
-    "verzetten|(약속을) 옮기다|to reschedule (an appointment)|verzet|verzet|verzette|verzetten|h|verzet|e|Mijn vader *verzet* zijn afspraak bij de tandarts.|Mijn vader *heeft* zijn afspraak bij de tandarts *verzet*."
+    "verzetten|(약속을) 옮기다|to reschedule (an appointment)|verzet|verzet|verzette|verzetten|h|verzet|e|Mijn vader *verzet* zijn afspraak bij de tandarts.|Mijn vader *heeft* zijn afspraak bij de tandarts *verzet*.",
+    // ---- Deel 4 (wonen · vervoer) 에서 추가한 동사
+    "liggen|(어디에) 있다, 위치하다|to lie; to be situated|lig|ligt|lag|lagen|h|gelegen|d|Het appartement *ligt* in een rustige straat.|Het boek *heeft* de hele dag op tafel *gelegen*.",
+    "eruitzien|(어떻게) 보이다, 생기다|to look (like)|zie eruit|ziet eruit|zag eruit|zagen eruit|h|eruitgezien|c|Hoe *ziet* je appartement *eruit*?|Hoe *heeft* het oude appartement *eruitgezien*?",
+    "overstappen|갈아타다, 환승하다|to change (trains, buses)|stap over|stapt over|stapte over|stapten over|z|overgestapt|a|Ik *stap* in Brugge *over*.|Ik *ben* in Brugge *overgestapt*.",
+    "rechtstaan|서 있다, 일어서다 (벨기에)|to stand (up)|sta recht|staat recht|stond recht|stonden recht|h|rechtgestaan|c|Op de bus *sta* ik altijd *recht*.|Op de bus *heb* ik de hele tijd *rechtgestaan*.",
+    "instappen|(차에) 타다|to get in; to board|stap in|stapt in|stapte in|stapten in|z|ingestapt|a|Ik *stap* in Leuven *in*.|Ik *ben* in Leuven *ingestapt*.",
+    "opstappen|(버스·기차에) 타다|to get on|stap op|stapt op|stapte op|stapten op|z|opgestapt|a|Ik *stap* aan het station *op*.|Ik *ben* aan het station *opgestapt*.",
+    "uitstappen|내리다|to get out; to get off|stap uit|stapt uit|stapte uit|stapten uit|z|uitgestapt|a|Ik *stap* in Antwerpen *uit*.|Ik *ben* in Antwerpen *uitgestapt*.",
+    "afstappen|(버스·자전거에서) 내리다|to get off|stap af|stapt af|stapte af|stapten af|z|afgestapt|a|Hij *stapt* aan de halte *af*.|Hij *is* aan de halte *afgestapt*.",
+    "verwachten|기대하다, (아기를) 가지다|to expect|verwacht|verwacht|verwachtte|verwachtten|h|verwacht|e|Yumi en Ken *verwachten* een baby.|Ik *heb* een groter appartement *verwacht*.",
+    "sturen|보내다|to send|stuur|stuurt|stuurde|stuurden|h|gestuurd|a|Yumi *stuurt* een e-mail naar Clara.|Yumi *heeft* een e-mail naar Clara *gestuurd*."
   ];
 
   var GROUPS = {

@@ -788,3 +788,20 @@ details.beginner h3 { margin: 14px 0 6px; color: var(--waffle-dark); }
 @media (max-width: 720px) { .dialog.wide { width: 100%; } .pcard.food { width: calc(50% - 8px); } }
 .dialog.wide { min-height: 0; }
 .fld[hidden] { display: none; }
+
+/* ---------- Deel 4: 문장 블록 문제 · 단어카드 ---------- */
+.order-q { margin-top: 6px; }
+.order-q .bank-answer { min-height: 40px; }
+.order-q .tok:disabled { cursor: default; opacity: .85; }
+.btn.small { font-size: 12px; padding: 2px 8px; }
+.d4-card { text-align: center; }
+.d4-card .d4-face { cursor: pointer; padding: 6px 4px; }
+.d4-card .d4-ko { font-size: 28px; }
+.d4-card .d4-ex { margin: 10px auto 4px; max-width: 520px; }
+.d4-card hr { margin: 10px 0; }
+.progress-line { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.progress-line .bar { flex: 1; max-width: 320px; height: 12px; border: 2px inset #c0c0c0; background: #fff; }
+.progress-line .bar span { display: block; height: 100%; background: #e07a1a; }
+.d4-table td { vertical-align: top; }
+@media (max-width: 600px) { .d4-card .d4-ko { font-size: 22px; } .d4-table th:nth-child(3), .d4-table td:nth-child(3) { min-width: 180px; } }
+.set-tabs .btn.pressed, .set-tabs .btn.active { border-color: var(--black) var(--white) var(--white) var(--black); background: #ffcf8a; }

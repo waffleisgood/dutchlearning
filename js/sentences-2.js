@@ -1134,5 +1134,135 @@ window.SENTENCES_2 = [
     "futKo": "아빠가 치과 예약을 미룰 거예요."
    }
   ]
+ },
+ {
+  "inf": "liggen",
+  "pairs": [
+   {
+    "pres": "Het station *ligt* dicht bij het appartement.",
+    "ko": "역은 아파트 가까이에 있어요.",
+    "perf": "Mijn gsm *heeft* de hele dag op tafel *gelegen*.",
+    "perfKo": "제 휴대폰은 하루 종일 탁자 위에 있었어요.",
+    "fut": "Ik *ga* even in bed *liggen*.",
+    "futKo": "잠깐 침대에 누울 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "eruitzien",
+  "pairs": [
+   {
+    "pres": "Hoe *ziet* het nieuwe appartement *eruit*?",
+    "ko": "새 아파트는 어떻게 생겼어요?",
+    "perf": "Hoe *heeft* het oude appartement *eruitgezien*?",
+    "perfKo": "예전 아파트는 어떻게 생겼었어요?",
+    "fut": "Hoe *gaat* de woonkamer *eruitzien*?",
+    "futKo": "거실은 어떤 모습이 될까요?"
+   }
+  ]
+ },
+ {
+  "inf": "overstappen",
+  "pairs": [
+   {
+    "pres": "Ik *stap* in Mechelen *over*.",
+    "ko": "저는 메헬렌에서 갈아타요.",
+    "perf": "Ik *ben* in Mechelen *overgestapt*.",
+    "perfKo": "저는 메헬렌에서 갈아탔어요.",
+    "fut": "Ik *ga* in Mechelen *overstappen*.",
+    "futKo": "저는 메헬렌에서 갈아탈 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "rechtstaan",
+  "pairs": [
+   {
+    "pres": "Op de bus *sta* ik altijd *recht*.",
+    "ko": "버스에서 저는 항상 서서 가요.",
+    "perf": "Op de bus *heb* ik een uur *rechtgestaan*.",
+    "perfKo": "버스에서 한 시간 동안 서 있었어요.",
+    "fut": "Ik *ga* op de trein *rechtstaan*.",
+    "futKo": "기차에서 서서 갈 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "instappen",
+  "pairs": [
+   {
+    "pres": "Ik *stap* in Leuven *in*.",
+    "ko": "저는 루벤에서 타요.",
+    "perf": "Ik *ben* in Leuven *ingestapt*.",
+    "perfKo": "저는 루벤에서 탔어요.",
+    "fut": "Ik *ga* in Leuven *instappen*.",
+    "futKo": "저는 루벤에서 탈 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "opstappen",
+  "pairs": [
+   {
+    "pres": "We *stappen* aan het station *op*.",
+    "ko": "우리는 역에서 타요.",
+    "perf": "We *zijn* aan het station *opgestapt*.",
+    "perfKo": "우리는 역에서 탔어요.",
+    "fut": "We *gaan* aan het station *opstappen*.",
+    "futKo": "우리는 역에서 탈 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "uitstappen",
+  "pairs": [
+   {
+    "pres": "Ik *stap* in Antwerpen *uit*.",
+    "ko": "저는 안트베르펜에서 내려요.",
+    "perf": "Ik *ben* in Antwerpen *uitgestapt*.",
+    "perfKo": "저는 안트베르펜에서 내렸어요.",
+    "fut": "Ik *ga* in Antwerpen *uitstappen*.",
+    "futKo": "저는 안트베르펜에서 내릴 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "afstappen",
+  "pairs": [
+   {
+    "pres": "Hij *stapt* aan de bushalte *af*.",
+    "ko": "그는 버스 정류장에서 내려요.",
+    "perf": "Hij *is* aan de bushalte *afgestapt*.",
+    "perfKo": "그는 버스 정류장에서 내렸어요.",
+    "fut": "Hij *gaat* aan de bushalte *afstappen*.",
+    "futKo": "그는 버스 정류장에서 내릴 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "verwachten",
+  "pairs": [
+   {
+    "pres": "Ik *verwacht* een pakje.",
+    "ko": "저는 소포를 기다리고 있어요.",
+    "perf": "Ik *heb* een groter appartement *verwacht*.",
+    "perfKo": "저는 더 큰 아파트를 기대했어요.",
+    "fut": "Ik *ga* veel bezoek *verwachten*.",
+    "futKo": "손님이 많이 올 거라고 예상할 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "sturen",
+  "pairs": [
+   {
+    "pres": "Yumi *stuurt* een e-mail naar Clara.",
+    "ko": "유미는 클라라에게 이메일을 보내요.",
+    "perf": "Yumi *heeft* een e-mail naar Clara *gestuurd*.",
+    "perfKo": "유미는 클라라에게 이메일을 보냈어요.",
+    "fut": "Yumi *gaat* een paar foto's *sturen*.",
+    "futKo": "유미는 사진 몇 장을 보낼 거예요."
+   }
+  ]
  }
 ];
