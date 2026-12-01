@@ -460,7 +460,7 @@
       have[w.noun] = 1;
       window.NOUNS.push({
         id: window.NOUNS.length, art: w.art, noun: w.noun, ko: w.ko,
-        plural: w.plural || [], hint: "Deel 4 단어", pic: PIC[w.noun] || "", d4: true
+        plural: w.plural || [], hint: "집 · 교통 단어", pic: PIC[w.noun] || "", d4: true
       });
     });
   }

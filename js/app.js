@@ -370,13 +370,13 @@
         <div class="marquee"><span>
           ★ Perfectum 동사 ${VERBS.length}개 수록! &nbsp;&nbsp; ★ de/het 연습기 오픈 &nbsp;&nbsp;
           ★ 시간여행 시제 변환기: 현재 → 과거 → 완료 → 미래 &nbsp;&nbsp; ★ 문법 ${lessons.length || 12}개 레슨 + 채점 기능 &nbsp;&nbsp;
-          ★ NEW! Deel 4: 집 구하기 · 교통 단어 ${(window.DEEL4 || { words: [] }).words.length}개 + 문법 레슨 8개 &nbsp;&nbsp; ★ NEW! 단어카드 · 문장 블록 만들기 문제 &nbsp;&nbsp; ★ 실생활 표현: 학교 · 마트 장보기 &nbsp;&nbsp; ★ NEW! 로그인하면 학습 기록 저장 &nbsp;&nbsp; ★ 단어 트레이너로 동사 전부 정복하기 &nbsp;&nbsp; ★ 레슨마다 문제 30개 &nbsp;&nbsp; ★ Veel succes! 화이팅!
+          ★ NEW! 단어장에 집 구하기 · 교통 단어 ${(window.DEEL4 || { words: [] }).words.length}개 + 단어카드 &nbsp;&nbsp; ★ NEW! 문법 레슨 13~20과 + 문장 블록 만들기 문제 &nbsp;&nbsp; ★ 실생활 표현: 학교 · 마트 장보기 &nbsp;&nbsp; ★ NEW! 로그인하면 학습 기록 저장 &nbsp;&nbsp; ★ 단어 트레이너로 동사 전부 정복하기 &nbsp;&nbsp; ★ 레슨마다 문제 30개 &nbsp;&nbsp; ★ Veel succes! 화이팅!
         </span></div>
       </div>
 
       <div class="triad">
         <a href="#lessen">${sprite("book")}<span class="big-word">Leren.</span><span class="tag">문법 ${lessons.length || 12}개 레슨, 규칙과 예문</span></a>
-        <a href="#woorden">${sprite("list")}<span class="big-word">Woorden.</span><span class="tag">Perfectum 동사 리스트 ${VERBS.length}개</span></a>
+        <a href="#woorden">${sprite("list")}<span class="big-word">Woorden.</span><span class="tag">동사 ${VERBS.length}개 + 주제별 단어 · 단어카드</span></a>
         <a href="#oefenen">${sprite("pencil")}<span class="big-word">Oefenen!</span><span class="tag">연습문제 풀고 채점하기</span></a>
       </div>
 
@@ -392,15 +392,15 @@
         <a href="#les/6">미래</a>
         <a href="#leven/school">학교 표현</a>
         <a href="#leven/winkel">마트 표현</a>
-        <a href="#deel4">Deel 4 단어카드</a>
+        <a href="#woorden/kaarten">단어카드</a>
         <a href="#over">About</a>
       </div>
 
       <div class="panel" style="border-color:#e07a1a">
-        <h3>${sprite("huis", "ico")} NEW · Deel 4: Wonen &amp; Vervoer <span class="new-badge">NEW</span></h3>
-        <p>집 구하기(아파트, 방, 가구, 월세)와 교통(버스, 기차, 자전거) 단어 <b>${(window.DEEL4 || { words: [] }).words.length}개</b>를 단어카드로 외우고,
-          omdat · want · er is · geen/niet · 비교급 · 현재완료 · 어순을 <b>문장 블록 만들기</b>로 연습해요.</p>
-        <a class="btn" href="#deel4/kaarten">단어카드 ▶</a> <a class="btn" href="#deel4/quiz">단어 퀴즈 ▶</a> <a class="btn" href="#les/13">문법 13과부터 ▶</a>
+        <h3>${sprite("star", "ico")} 새로 추가됐어요 <span class="new-badge">NEW</span></h3>
+        <p><b>Woorden</b>에 집 구하기(아파트, 방, 가구, 월세)와 교통(버스, 기차, 자전거) 단어 <b>${(window.DEEL4 || { words: [] }).words.length}개</b>와 단어카드가 생겼고,
+          <b>Lessen</b>에 omdat · want · er is · geen/niet · 비교급 · 형용사 -e · 현재완료 경험 · 어순 레슨(13~20과)이 추가됐어요.</p>
+        <a class="btn" href="#woorden/kaarten">단어카드 ▶</a> <a class="btn" href="#les/13">13과 omdat ▶</a>
       </div>
 
       <div class="findrow">
@@ -451,16 +451,18 @@
       ${lessons.length ? "" : `<div class="construction">${sprite("warn")}<div>레슨 데이터(js/data-grammar.js)를 불러오지 못했어요.</div></div>`}
       <ul class="lesson-list">
         ${lessons.map((l) => {
-          const nSets = Math.max(1, Math.ceil(Math.max((l.mc || []).length, (l.fill || []).length) / 5));
+          const nSets = Math.max(1, Math.ceil(Math.max((l.mc || []).length / 5, (l.fill || []).length / 5, (l.order || []).length / 4)));
           const done = Array.from({ length: nSets }, (_, k) => bests[l.id + "-" + (k + 1)] || (k === 0 && bests[l.id]));
           const b = done.some(Boolean);
-          return `${l.deel === 4 && !(lessons[lessons.indexOf(l) - 1] || {}).deel ? `</ul><h2 class="cat-h">${sprite("huis", "ico")} Deel 4 · 집 구하기 & 교통 <a class="btn small" href="#deel4/kaarten">단어카드 ▶</a></h2><ul class="lesson-list">` : ""}<li><span class="bullet">${l.id}</span>
+          return `<li><span class="bullet">${l.id}</span>
             <div><a href="#les/${l.id}">${esc(l.ko)}</a><span class="nl">${esc(l.nl)}</span>${l.easy ? `<span class="easy">${l.easy}</span>` : ""}</div>
             <span class="score">${b ? done.map((d) => sprite(d ? "star" : "starEmpty")).join("") + ` 세트 ${done.filter(Boolean).length}/${nSets}` : `<span class="muted">미완료 · ${nSets}세트</span>`}</span></li>`;
         }).join("")}
       </ul>
       <hr>
-      <p class="small muted">팁: de/het는 시제가 아니라 명사의 관사예요. 현재완료(Perfectum)와 단순과거(Imperfectum)는 따로 연습해요.</p>`;
+      <p class="small muted">팁: de/het는 시제가 아니라 명사의 관사예요. 현재완료(Perfectum)와 단순과거(Imperfectum)는 따로 연습해요.</p>
+      <p class="small muted">13~20과 추천 순서: 13 omdat → 14 en/maar/want/of → 20 어순 총정리 → 15 er is/zijn → 16 geen/niet → 17 비교 → 18 형용사 -e → 19 경험 말하기.
+        예문 단어는 <a href="#woorden/kaarten">단어카드</a>로 먼저 외워 두면 편해요.</p>`;
     Pixel.hydrate(view());
     $$(".lesson-list .score img").forEach((im) => { im.style.width = "14px"; im.style.verticalAlign = "-2px"; });
   };
@@ -478,7 +480,7 @@
     const nSets = Math.max(1, Math.ceil(Math.max(MC.length / 5, FI.length / 5, OR.length / 4)));
     const setItems = (k) => [].concat(MC.slice(k * 5, k * 5 + 5), FI.slice(k * 5, k * 5 + 5), OR.slice(k * 4, k * 4 + 4));
     const randomItems = () => [].concat(shuffle(MC).slice(0, 5), shuffle(FI).slice(0, 5), shuffle(OR).slice(0, 4));
-    const drillNames = { "#dehet": "de/het 연습기", "#tijdmachine": "시제 변환기", "#perfectum": "Perfectum 퀴즈", "#deel4": "Deel 4 단어카드" };
+    const drillNames = { "#dehet": "de/het 연습기", "#tijdmachine": "시제 변환기", "#perfectum": "Perfectum 퀴즈", "#woorden/kaarten": "단어카드" };
     const icon = l.emoji && Pixel.has(l.emoji) ? l.emoji : "book";
     const steps = l.steps || [];
     view().innerHTML = `
@@ -567,7 +569,7 @@
           <a href="#dehet"><span class="bullet"></span> de / het</a>
           <a href="#tijdmachine"><span class="bullet"></span> 시제 변환기</a>
           <a href="#perfectum"><span class="bullet"></span> Perfectum 퀴즈</a>
-          <a href="#deel4"><span class="bullet"></span> Deel 4 단어카드</a>
+          <a href="#woorden/kaarten"><span class="bullet"></span> 단어카드</a>
           <a href="#lessen"><span class="bullet"></span> 레슨별 문제</a>
           <a href="#fouten"><span class="bullet"></span> 오답노트</a>
         </div>
@@ -578,9 +580,9 @@
             <a class="btn" href="#trainer">시작하기 ▶</a>
           </div>
           <div class="panel" style="border-color:#e07a1a">
-            <h3>${sprite("huis", "ico")} Deel 4 단어카드 · 단어 퀴즈 <span class="new-badge">NEW</span></h3>
-            <p>교재 Deel 4의 <b>명사 · 동사 · 형용사 · 표현</b>을 카드로 뒤집으며 외우고, 뜻 고르기 · 쓰기 · de/het · 복수형 · 예문 빈칸 퀴즈로 확인해요.</p>
-            <a class="btn" href="#deel4/kaarten">단어카드 ▶</a> <a class="btn" href="#deel4/quiz">퀴즈 ▶</a>
+            <h3>${sprite("list", "ico")} 단어카드 · 단어 퀴즈 <span class="new-badge">NEW</span></h3>
+            <p>주제별 <b>명사 · 동사 · 형용사 · 표현</b>을 카드로 뒤집으며 외우고, 뜻 고르기 · 쓰기 · de/het · 복수형 · 예문 빈칸 퀴즈로 확인해요.</p>
+            <a class="btn" href="#woorden/kaarten">단어카드 ▶</a> <a class="btn" href="#woorden/quiz">퀴즈 ▶</a>
           </div>
           <div class="panel">
             <h3>${sprite("flagNL", "ico")} de of het?</h3>
@@ -604,10 +606,16 @@
   };
 
   /* ---------------- WORD LIST ---------------- */
-  pages.woorden = function (_, query) {
+  const WTABS = { werkwoorden: "동사 리스트", thema: "주제별 단어", kaarten: "단어카드", quiz: "단어 퀴즈" };
+  const woordenHead = (cur) => `
+      ${head("list", "Woordenlijst", `동사 ${VERBS.length}개 · 주제별 단어 ${(window.DEEL4 || { words: [] }).words.length}개`)}
+      <div class="set-tabs">${Object.keys(WTABS).map((k) => `<a class="btn ${k === cur ? "pressed" : ""}" href="#woorden${k === "werkwoorden" ? "" : "/" + k}">${WTABS[k]}</a>`).join("")}</div>`;
+  pages.woorden = function (arg, query) {
+    if (arg === "thema" || arg === "kaarten" || arg === "quiz") return wordBank(arg);
     const q0 = (query && query.get("q")) || "";
     view().innerHTML = `
-      ${head("list", "Woordenlijst", "Perfectum 동사 리스트 · 학습자료 PDF 기준")}
+      ${woordenHead("werkwoorden")}
+      <p class="small muted">Perfectum 동사 리스트 · 학습자료 PDF 기준</p>
       <div class="filters">
         <label>검색 <input type="text" id="wf-q" value="${esc(q0)}" placeholder="동사 / 뜻"></label>
         <label>그룹 <select id="wf-g"><option value="">전체</option>
@@ -1691,7 +1699,7 @@
   };
 
   /* =======================================================
-     DEEL 4: 단어집 · 단어카드 · 단어 퀴즈  — data: js/deel4-words.js
+     주제별 단어 · 단어카드 · 단어 퀴즈 (Woorden 탭)  — data: js/deel4-words.js
      ======================================================= */
   const D4 = () => window.DEEL4 || { cats: [], words: [], pos: {} };
   const d4Label = (w) => w.art ? `<span class="art-${w.art}">${esc(w.art)}</span> ${esc(w.noun)}` : esc(w.nl);
@@ -1715,41 +1723,39 @@
   };
   const d4PosGroup = (w) => (w.pos === "sv" ? "v" : w.pos === "zin" || w.pos === "expr" || w.pos === "prep" || w.pos === "adv" ? "etc" : w.pos);
 
+  // 예전 주소(#deel4/...)로 들어오면 새 위치로 보내기
   pages.deel4 = function (arg) {
+    location.replace(arg === "lessen" ? "#lessen" : "#woorden/" + (arg === "woorden" ? "thema" : arg === "quiz" ? "quiz" : "kaarten"));
+  };
+  function wordBank(arg) {
     const data = D4();
     const W = data.words;
     const CATS = data.cats;
-    const tab = ["woorden", "kaarten", "quiz", "lessen"].includes(arg) ? arg : store.get("d4-tab", "kaarten");
-    store.set("d4-tab", tab);
+    const tab = arg === "thema" ? "woorden" : arg;
     const opt = store.get("d4-opt", { cat: "", pos: "", dir: "nl", onlyNew: false });
     const known = store.get("d4-known", {});
-    const lessons = lessonsList().filter((l) => l.deel === 4);
-    const TABS = { kaarten: "단어카드", quiz: "단어 퀴즈", woorden: "단어 목록", lessen: "문법 레슨 (13–20과)" };
 
     view().innerHTML = `
-      ${head("huis", "Deel 4: Wonen & Vervoer", `집 구하기 · 교통 · 단어 ${W.length}개 · 문법 레슨 ${lessons.length}개`)}
+      ${woordenHead(arg)}
       <div class="mascot">${sprite("waffleFace")}<div class="bubble">
         <div class="bubble-name">와플 선생님</div>
-        <div class="bubble-text">교재 Deel 4(집·아파트, 교통수단)와 수업 노트의 단어를 <b>명사·동사·형용사·표현까지 전부</b> 모았어요.
+        <div class="bubble-text">교재와 수업 노트에 나온 단어를 <b>명사·동사·형용사·표현까지 전부</b> 주제별로 모았어요. (지금은 집 구하기 · 교통 주제)
           명사는 꼭 <span class="art-de">de</span> / <span class="art-het">het</span>까지 함께 외워요!</div>
-        <div class="small muted" style="margin-top:6px">추천 순서: 단어카드로 뜻 외우기 → 단어 퀴즈로 확인 → 문법 레슨 13~20과에서 문장 만들기.</div></div></div>
-      <div class="set-tabs" id="d4-tabs">${Object.keys(TABS).map((k) => `<a class="btn ${k === tab ? "pressed" : ""}" href="#deel4/${k}">${TABS[k]}</a>`).join("")}</div>
-      ${tab !== "lessen" ? `<div class="filters">
+        <div class="small muted" style="margin-top:6px">추천 순서: 단어카드로 뜻 외우기 → 단어 퀴즈로 확인 → <a href="#les/13">문법 레슨 13~20과</a>에서 문장 만들기.</div></div></div>
+      <div class="filters">
         <label>주제 <select id="d4-cat"><option value="">전체 (${W.length})</option>
           ${CATS.map((c) => `<option value="${c[0]}" ${opt.cat === c[0] ? "selected" : ""}>${esc(c[1])} (${W.filter((w) => w.cat === c[0]).length})</option>`).join("")}</select></label>
         <label>품사 <select id="d4-pos"><option value="">전체</option>
           ${[["n", "명사"], ["v", "동사"], ["adj", "형용사"], ["etc", "표현·부사·문장"]].map((p) => `<option value="${p[0]}" ${opt.pos === p[0] ? "selected" : ""}>${p[1]}</option>`).join("")}</select></label>
         <span id="d4-n" class="muted"></span>
-      </div>` : ""}
+      </div>
       <div id="d4-body"></div>`;
     Pixel.hydrate(view());
 
     const filtered = () => W.filter((w) => (!opt.cat || w.cat === opt.cat) && (!opt.pos || d4PosGroup(w) === opt.pos));
     const save = () => store.set("d4-opt", opt);
-    if (tab !== "lessen") {
-      $("#d4-cat").onchange = () => { opt.cat = $("#d4-cat").value; save(); draw(); };
-      $("#d4-pos").onchange = () => { opt.pos = $("#d4-pos").value; save(); draw(); };
-    }
+    $("#d4-cat").onchange = () => { opt.cat = $("#d4-cat").value; save(); draw(); };
+    $("#d4-pos").onchange = () => { opt.pos = $("#d4-pos").value; save(); draw(); };
     const body = $("#d4-body");
 
     /* ---------- 단어 목록 ---------- */
@@ -1800,7 +1806,7 @@
       if (!card) return;
       if (!cur) {
         card.innerHTML = `${sprite("trophy", "pic-xl")}<div class="word">Proficiat!</div><p>이 묶음의 카드를 다 봤어요. 주제를 바꾸거나 '아직 못 외운 카드만'으로 한 번 더!</p>
-          <div class="actions" style="justify-content:center"><button class="btn big primary" id="d4-again">다시 섞어서 시작</button><a class="btn big" href="#deel4/quiz">퀴즈로 확인하기 ▶</a></div>`;
+          <div class="actions" style="justify-content:center"><button class="btn big primary" id="d4-again">다시 섞어서 시작</button><a class="btn big" href="#woorden/quiz">퀴즈로 확인하기 ▶</a></div>`;
         Pixel.hydrate(card);
         $("#d4-again").onclick = drawCards;
         return;
@@ -1919,7 +1925,7 @@
         const items = buildQuiz(m);
         if (!items.length) { $("#d4-q").innerHTML = `<p class="muted">이 범위에는 이 유형으로 낼 단어가 없어요. 주제나 품사를 바꿔 보세요.</p>`; return; }
         Quiz($("#d4-q"), items, {
-          src: "Deel 4 · " + QMODES[m],
+          src: "단어 퀴즈 · " + QMODES[m],
           regen: () => buildQuiz(m),
           onScore(ok, total) {
             const all = store.get("d4-best", {});
@@ -1932,30 +1938,13 @@
       run(QMODES[m0] ? m0 : "ko");
     }
 
-    /* ---------- 문법 레슨 목록 ---------- */
-    function drawLessons() {
-      const bests = store.get("best", {});
-      body.innerHTML = `
-        <p>교재 Deel 4의 문법(<span class="nl">Ondersteunende kennis: grammatica</span>)을 왕초보 눈높이로 풀었어요. 레슨마다 <b>객관식 · 빈칸 · 문장 블록 만들기</b> 문제가 40개 넘게 있어요.</p>
-        <ul class="lesson-list">${lessons.map((l) => {
-          const n = (l.mc || []).length + (l.fill || []).length + (l.order || []).length;
-          const done = Object.keys(bests).filter((k) => k.indexOf(l.id + "-") === 0).length;
-          return `<li><span class="bullet">${l.id}</span><div><a href="#les/${l.id}">${esc(l.ko)}</a><span class="nl">${esc(l.nl)}</span><span class="easy">${l.easy}</span></div>
-            <span class="score">${done ? `세트 ${done}개 완료` : `<span class="muted">문제 ${n}개</span>`}</span></li>`;
-        }).join("")}</ul>
-        <div class="construction">${sprite("star")}<div><b>공부 순서 추천</b><br>
-          13 omdat → 14 en/maar/want/of → 20 어순 총정리 (문장 구조) → 15 er is/zijn → 16 geen/niet → 17 비교 → 18 형용사 -e → 19 현재완료 경험</div></div>`;
-      Pixel.hydrate(body);
-    }
-
     function draw() {
       if (tab === "woorden") drawList();
       else if (tab === "kaarten") drawCards();
-      else if (tab === "quiz") drawQuiz();
-      else drawLessons();
+      else drawQuiz();
     }
     draw();
-  };
+  }
 
   pages.notfound = function () {
     view().innerHTML = `${head("warn", "404 Not Found", "페이지를 찾을 수 없어요")}
@@ -1971,7 +1960,7 @@
      ROUTER + CHROME
      ======================================================= */
   const TITLES = { home: "Home", lessen: "Lessen", les: "Les", oefenen: "Oefenen", woorden: "Woordenlijst",
-    perfectum: "Perfectum Quiz", trainer: "Woordentrainer", tijdmachine: "Tijdmachine", dehet: "de of het?", fouten: "Foutenboek", over: "Over", leven: "Praktisch", admin: "Feedback inbox", deel4: "Deel 4" };
+    perfectum: "Perfectum Quiz", trainer: "Woordentrainer", tijdmachine: "Tijdmachine", dehet: "de of het?", fouten: "Foutenboek", over: "Over", leven: "Praktisch", admin: "Feedback inbox", deel4: "Woordenlijst" };
 
   function route() {
     const raw = location.hash.replace(/^#\/?/, "") || "home";

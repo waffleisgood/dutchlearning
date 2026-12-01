@@ -816,7 +816,7 @@ window.GRAMMAR_D4 = [
     nl: "Perfectum: ervaringen (al eens, nog nooit)",
     emoji: "fiets",
     easy: "'~해 본 적 있어?'는 <b>Heb je al eens … + 과거분사?</b>, '한 번도 안 해 봤어'는 <b>Ik heb nog nooit … + 과거분사</b>.",
-    why: "이사한 일, 차 막혔던 일, 비행기 탔던 일처럼 지난 일과 경험을 말할 때 매일 써요. 교재 110~111쪽(Perfectumtraining)과 Deel 4 동사로 복습해요.",
+    why: "이사한 일, 차 막혔던 일, 비행기 탔던 일처럼 지난 일과 경험을 말할 때 매일 써요. 교재 110~111쪽(Perfectumtraining)과 이번에 추가된 동사로 복습해요.",
     terms: [
       ["현재완료 (perfectum)", "지난 일을 말하는 형태. hebben/zijn + 과거분사"],
       ["과거분사 (participium)", "완료형에 쓰는 동사 모양. werken → gewerkt, vinden → gevonden"],

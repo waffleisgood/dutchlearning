@@ -25,7 +25,7 @@
   function add(t) { t = A.cleanSay(t); if (t && t !== "-" && t !== "—") texts[t] = 1; }
   var routes = ["trainer", "home", "lessen", "oefenen", "woorden", "perfectum", "tijdmachine", "dehet", "fouten", "over", "leven", "leven/school", "leven/winkel"];
   for (var i = 1; i <= 20; i++) routes.push("les/" + i);
-  routes.push("deel4/woorden", "deel4/lessen");
+  routes.push("woorden/thema");
   ((window.DEEL4 || {}).words || []).forEach(function (w) { add(w.nl.split(" / ")[0]); if (w.ex) add(w.ex); if (w.plural && w.plural.length) add("de " + w.plural[0]); });
   VERBS.forEach(function (v) {
     add(v.inf.replace("(zich) ", "")); add(v.presEx); add(v.perfEx);
