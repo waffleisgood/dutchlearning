@@ -1264,5 +1264,239 @@ window.SENTENCES_2 = [
     "futKo": "유미는 사진 몇 장을 보낼 거예요."
    }
   ]
+ },
+ {
+  "inf": "spoelen",
+  "pairs": [
+   {
+    "pres": "Ik *spoel* mijn neus met een zoutoplossing.",
+    "ko": "저는 식염수로 코를 헹궈요.",
+    "perf": "Ik *heb* mijn neus met een zoutoplossing *gespoeld*.",
+    "perfKo": "저는 식염수로 코를 헹궜어요.",
+    "fut": "Ik *ga* voor het slapengaan mijn neus *spoelen*.",
+    "futKo": "자기 전에 코를 헹굴 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "duren",
+  "pairs": [
+   {
+    "pres": "De les *duurt* twee uur.",
+    "ko": "수업은 두 시간 걸려요.",
+    "perf": "De reis *heeft* drie weken *geduurd*.",
+    "perfKo": "여행은 3주 걸렸어요.",
+    "fut": "De verbouwing *gaat* lang *duren*.",
+    "futKo": "공사는 오래 걸릴 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "terugreizen",
+  "pairs": [
+   {
+    "pres": "We *reizen* morgen met de trein *terug*.",
+    "ko": "우리는 내일 기차로 돌아가요.",
+    "perf": "We *zijn* met de auto *teruggereisd*.",
+    "perfKo": "우리는 차로 돌아왔어요.",
+    "fut": "We *gaan* zondag *terugreizen*.",
+    "futKo": "우리는 일요일에 돌아갈 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "leven",
+  "pairs": [
+   {
+    "pres": "Mijn opa *leeft* nog.",
+    "ko": "우리 할아버지는 아직 살아 계세요.",
+    "perf": "Mijn oma *heeft* lang *geleefd*.",
+    "perfKo": "우리 할머니는 오래 사셨어요.",
+    "fut": "Ik *ga* gezonder *leven*.",
+    "futKo": "더 건강하게 살 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "douchen",
+  "pairs": [
+   {
+    "pres": "Ik *douche* elke ochtend.",
+    "ko": "저는 매일 아침 샤워해요.",
+    "perf": "Ik *heb* vanochtend *gedoucht*.",
+    "perfKo": "오늘 아침에 샤워했어요.",
+    "fut": "Ik *ga* eerst *douchen*.",
+    "futKo": "먼저 샤워할게요."
+   }
+  ]
+ },
+ {
+  "inf": "beschrijven",
+  "pairs": [
+   {
+    "pres": "Ik *beschrijf* mijn favoriete kamer.",
+    "ko": "제가 제일 좋아하는 방을 묘사해요.",
+    "perf": "Ik *heb* mijn favoriete kamer *beschreven*.",
+    "perfKo": "제가 제일 좋아하는 방을 묘사했어요.",
+    "fut": "Ik *ga* mijn woonkamer *beschrijven*.",
+    "futKo": "제 거실을 묘사할게요."
+   }
+  ]
+ },
+ {
+  "inf": "uitnodigen",
+  "pairs": [
+   {
+    "pres": "Ik *nodig* je *uit* voor mijn verjaardag.",
+    "ko": "내 생일에 너를 초대할게.",
+    "perf": "Ik *heb* mijn vrienden *uitgenodigd*.",
+    "perfKo": "친구들을 초대했어요.",
+    "fut": "Ik *ga* de buren *uitnodigen*.",
+    "futKo": "이웃들을 초대할 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "niezen",
+  "pairs": [
+   {
+    "pres": "Taro *niest* dikwijls.",
+    "ko": "타로는 재채기를 자주 해요.",
+    "perf": "Taro *heeft* de hele nacht *geniesd*.",
+    "perfKo": "타로는 밤새 재채기를 했어요.",
+    "fut": "Ik *ga* *niezen*!",
+    "futKo": "재채기 나올 것 같아요!"
+   }
+  ]
+ },
+ {
+  "inf": "gebruiken",
+  "pairs": [
+   {
+    "pres": "Ik *gebruik* de verwarming alleen 's avonds.",
+    "ko": "난방은 저녁에만 써요.",
+    "perf": "Ik *heb* de neusspray twee keer *gebruikt*.",
+    "perfKo": "코 스프레이를 두 번 썼어요.",
+    "fut": "Ik *ga* een zoutoplossing *gebruiken*.",
+    "futKo": "식염수를 쓸 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "aanzetten",
+  "pairs": [
+   {
+    "pres": "Ik *zet* de verwarming *aan*.",
+    "ko": "난방을 켜요.",
+    "perf": "Ik *heb* de verwarming *aangezet*.",
+    "perfKo": "난방을 켰어요.",
+    "fut": "Ik *ga* de lamp *aanzetten*.",
+    "futKo": "조명을 켤게요."
+   }
+  ]
+ },
+ {
+  "inf": "uitzetten",
+  "pairs": [
+   {
+    "pres": "Ik *zet* de tv *uit*.",
+    "ko": "TV를 꺼요.",
+    "perf": "Ik *heb* de verwarming *uitgezet*.",
+    "perfKo": "난방을 껐어요.",
+    "fut": "Ik *ga* mijn telefoon *uitzetten*.",
+    "futKo": "휴대폰을 끌게요."
+   }
+  ]
+ },
+ {
+  "inf": "delen",
+  "pairs": [
+   {
+    "pres": "Ik *deel* mijn scherm even.",
+    "ko": "화면을 잠깐 공유할게요.",
+    "perf": "Ik *heb* de taart met mijn collega's *gedeeld*.",
+    "perfKo": "케이크를 동료들과 나눠 먹었어요.",
+    "fut": "Ik *ga* mijn scherm *delen*.",
+    "futKo": "화면을 공유할게요."
+   }
+  ]
+ },
+ {
+  "inf": "meegeven",
+  "pairs": [
+   {
+    "pres": "De dokter *geeft* een folder *mee*.",
+    "ko": "의사가 안내문을 챙겨 줘요.",
+    "perf": "De dokter *heeft* een folder *meegegeven*.",
+    "perfKo": "의사가 안내문을 챙겨 줬어요.",
+    "fut": "Ik *ga* je een boterham *meegeven*.",
+    "futKo": "샌드위치 하나 챙겨 줄게요."
+   }
+  ]
+ },
+ {
+  "inf": "verhuren",
+  "pairs": [
+   {
+    "pres": "Hij *verhuurt* zijn appartement.",
+    "ko": "그는 자기 아파트를 세놓아요.",
+    "perf": "Hij *heeft* zijn appartement *verhuurd*.",
+    "perfKo": "그는 자기 아파트를 세놓았어요.",
+    "fut": "Ze *gaan* hun huis *verhuren*.",
+    "futKo": "그들은 집을 세놓을 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "vertellen",
+  "pairs": [
+   {
+    "pres": "Ik *vertel* je een verhaal.",
+    "ko": "너한테 이야기 하나 해 줄게.",
+    "perf": "Ik *heb* het nieuws aan mijn vriendin *verteld*.",
+    "perfKo": "그 소식을 친구에게 말했어요.",
+    "fut": "Ik *ga* het morgen *vertellen*.",
+    "futKo": "내일 말할게요."
+   }
+  ]
+ },
+ {
+  "inf": "dienen",
+  "pairs": [
+   {
+    "pres": "De kleine kamer *dient* als bureau.",
+    "ko": "작은 방은 사무실로 써요.",
+    "perf": "De zolder *heeft* lang als berging *gediend*.",
+    "perfKo": "다락방은 오랫동안 창고로 쓰였어요.",
+    "fut": "Deze kamer *gaat* als babykamer *dienen*.",
+    "futKo": "이 방은 아기 방으로 쓸 거예요."
+   }
+  ]
+ },
+ {
+  "inf": "meekomen",
+  "pairs": [
+   {
+    "pres": "Mijn zus *komt* ook *mee*.",
+    "ko": "언니도 같이 와요.",
+    "perf": "Mijn zus *is* ook *meegekomen*.",
+    "perfKo": "언니도 같이 왔어요.",
+    "fut": "*Ga* je *meekomen*?",
+    "futKo": "같이 올 거야?"
+   }
+  ]
+ },
+ {
+  "inf": "inspreken",
+  "pairs": [
+   {
+    "pres": "Ik *spreek* een bericht *in*.",
+    "ko": "음성 메시지를 남겨요.",
+    "perf": "Ik *heb* een bericht *ingesproken*.",
+    "perfKo": "음성 메시지를 남겼어요.",
+    "fut": "Ik *ga* een bericht *inspreken*.",
+    "futKo": "음성 메시지를 남길게요."
+   }
+  ]
  }
 ];

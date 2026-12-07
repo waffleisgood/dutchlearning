@@ -2,9 +2,9 @@
 
 와플과 함께 배우는 네덜란드어 (A1–A2). 90년대 웹 스타일 학습 사이트.
 
-- 문법 레슨 20개 (13~20과: omdat, en/maar/want/of, er is/zijn, geen/niet, 비교, 형용사 -e, 현재완료 경험, 어순 총정리)
+- 문법 레슨 25개 (13~20과: omdat, en/maar/want/of, er is/zijn, geen/niet, 비교, 형용사 -e, 현재완료 경험, 어순 총정리 · 21~25과: staan/liggen/hangen/zitten, 위치 전치사, 재질·색·모양 형용사, zetten/leggen + 명령문 · moeten/mogen, 완료형 복습)
 - 연습문제: 객관식 · 빈칸 · 문장 블록 만들기(어순 연습) + 채점
-- 단어 트레이너: 동사 142개 뜻 · 현재완료 · 미래 연습
+- 단어 트레이너: 동사 170개 뜻 · 현재완료 · 미래 연습
 - de/het 연습기, 시제 변환기, Perfectum 퀴즈, 오답노트
 - 모든 네덜란드어 예문 발음 듣기 (벨기에 네덜란드어 음성)
 
@@ -28,3 +28,8 @@
 - `js/deel4-grammar.js`: 문법 레슨 13~20과 (레슨마다 객관식 15 · 빈칸 15 · 문장 만들기 12~15)
 - Woorden 페이지 탭: `#woorden`(동사 리스트) · `#woorden/thema`(주제별 단어) · `#woorden/kaarten`(단어카드, 외움 표시) · `#woorden/quiz`(뜻·쓰기·de/het·복수형·예문 빈칸). 예전 주소 `#deel4/*`는 자동으로 이동
 - 레슨 13~20은 Lessen 목록에 이어서 표시
+
+## 주제별 단어 · 레슨 21~25 (교재 Deel 5: Waar moet ik de lamp zetten?)
+- `js/deel5-words.js`: 방·가구·위치·재질·중고 가게·알레르기 안내문·하루 일과 단어 145개를 주제별 단어(window.DEEL4)에 추가 (같은 단어는 건너뜀). 새 명사는 de/het 연습기에도 추가
+- `js/deel5-grammar.js`: 문법 레슨 21~25과 (레슨마다 객관식 15 · 빈칸 15 · 문장 만들기 12)
+- 레슨 객관식은 화면에서 보기 순서를 섞어서 보여줌

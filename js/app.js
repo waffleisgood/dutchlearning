@@ -53,7 +53,7 @@
     const base = window.GRAMMAR || [];
     const extra = [].concat(window.GRAMMAR_A || [], window.GRAMMAR_B || []);
     const list = base.map((l) => extra.find((x) => x.id === l.id) || l);
-    (window.GRAMMAR_D4 || []).forEach((l) => { if (!list.some((x) => x.id === l.id)) list.push(l); });
+    [].concat(window.GRAMMAR_D4 || [], window.GRAMMAR_D5 || []).forEach((l) => { if (!list.some((x) => x.id === l.id)) list.push(l); });
     return list;
   }
 
@@ -206,7 +206,7 @@
   }
 
   // 블록 문제: 정답 문장을 단어 블록으로 (쉼표·마침표 빼고, 첫 글자는 고유명사가 아니면 소문자)
-  const PROPER = /^(Yumi|Ken|Taro|Clara|Maya|Vera|Adil|Maria|Mario|Anna|Tonia|Erik|Luca|Fieke|Gent|Deinze|Brugge|Brussel|Leuven|Antwerpen|Mechelen|Marokko|België|Frankrijk|Barcelona)$/;
+  const PROPER = /^(Yumi|Ken|Taro|Clara|Maya|Vera|Adil|Maria|Mario|Anna|Tonia|Erik|Luca|Fieke|Gent|Deinze|Brugge|Brussel|Leuven|Antwerpen|Dunia|Alex|Lisa|Milo|Mechelen|Marokko|België|Frankrijk|Barcelona)$/;
   function orderTokens(it) {
     const first = (Array.isArray(it.a) ? it.a : [it.a])[0];
     const w = strip(first).replace(/[.!?]+$/, "").replace(/,/g, "").split(/\s+/).filter(Boolean);
@@ -370,7 +370,7 @@
         <div class="marquee"><span>
           ★ Perfectum 동사 ${VERBS.length}개 수록! &nbsp;&nbsp; ★ de/het 연습기 오픈 &nbsp;&nbsp;
           ★ 시간여행 시제 변환기: 현재 → 과거 → 완료 → 미래 &nbsp;&nbsp; ★ 문법 ${lessons.length || 12}개 레슨 + 채점 기능 &nbsp;&nbsp;
-          ★ NEW! 단어장에 집 구하기 · 교통 단어 ${(window.DEEL4 || { words: [] }).words.length}개 + 단어카드 &nbsp;&nbsp; ★ NEW! 문법 레슨 13~20과 + 문장 블록 만들기 문제 &nbsp;&nbsp; ★ 실생활 표현: 학교 · 마트 장보기 &nbsp;&nbsp; ★ NEW! 로그인하면 학습 기록 저장 &nbsp;&nbsp; ★ 단어 트레이너로 동사 전부 정복하기 &nbsp;&nbsp; ★ 레슨마다 문제 30개 &nbsp;&nbsp; ★ Veel succes! 화이팅!
+          ★ NEW! 문법 레슨 21~25과: staan/liggen/hangen · 위치 전치사 · 재질 형용사 · 명령문 · 완료형 &nbsp;&nbsp; ★ NEW! 방 꾸미기 · 가구 · 알레르기 안내문 단어 추가 (주제별 단어 ${(window.DEEL4 || { words: [] }).words.length}개) &nbsp;&nbsp; ★ 실생활 표현: 학교 · 마트 장보기 &nbsp;&nbsp; ★ NEW! 로그인하면 학습 기록 저장 &nbsp;&nbsp; ★ 단어 트레이너로 동사 전부 정복하기 &nbsp;&nbsp; ★ 레슨마다 문제 30개 &nbsp;&nbsp; ★ Veel succes! 화이팅!
         </span></div>
       </div>
 
@@ -398,9 +398,9 @@
 
       <div class="panel" style="border-color:#e07a1a">
         <h3>${sprite("star", "ico")} 새로 추가됐어요 <span class="new-badge">NEW</span></h3>
-        <p><b>Woorden</b>에 집 구하기(아파트, 방, 가구, 월세)와 교통(버스, 기차, 자전거) 단어 <b>${(window.DEEL4 || { words: [] }).words.length}개</b>와 단어카드가 생겼고,
-          <b>Lessen</b>에 omdat · want · er is · geen/niet · 비교급 · 형용사 -e · 현재완료 경험 · 어순 레슨(13~20과)이 추가됐어요.</p>
-        <a class="btn" href="#woorden/kaarten">단어카드 ▶</a> <a class="btn" href="#les/13">13과 omdat ▶</a>
+        <p><b>Lessen</b>에 방 묘사 레슨 21~25과(staan · liggen · hangen · zitten, op/boven/tegen/aan, houten·glazen 형용사, Zet!/Leg! 명령문과 moeten·mogen, 완료형 복습)가 추가됐어요.
+          <b>Woorden</b>에는 방·가구·재질·알레르기 안내문 단어가 더해져 주제별 단어가 <b>${(window.DEEL4 || { words: [] }).words.length}개</b>예요.</p>
+        <a class="btn" href="#les/21">21과 staan · liggen ▶</a> <a class="btn" href="#woorden/kaarten">단어카드 ▶</a> <a class="btn" href="#les/13">13~20과 ▶</a>
       </div>
 
       <div class="findrow">
@@ -462,7 +462,8 @@
       <hr>
       <p class="small muted">팁: de/het는 시제가 아니라 명사의 관사예요. 현재완료(Perfectum)와 단순과거(Imperfectum)는 따로 연습해요.</p>
       <p class="small muted">13~20과 추천 순서: 13 omdat → 14 en/maar/want/of → 20 어순 총정리 → 15 er is/zijn → 16 geen/niet → 17 비교 → 18 형용사 -e → 19 경험 말하기.
-        예문 단어는 <a href="#woorden/kaarten">단어카드</a>로 먼저 외워 두면 편해요.</p>`;
+        예문 단어는 <a href="#woorden/kaarten">단어카드</a>로 먼저 외워 두면 편해요.</p>
+      <p class="small muted">21~25과 추천 순서: 21 staan · liggen · hangen · zitten → 22 위치 전치사 → 23 재질 · 색 · 모양 형용사 → 24 zetten · leggen + 명령문 → 25 완료형 복습.</p>`;
     Pixel.hydrate(view());
     $$(".lesson-list .score img").forEach((im) => { im.style.width = "14px"; im.style.verticalAlign = "-2px"; });
   };
@@ -474,7 +475,11 @@
     const l = all.find((x) => x.id === id);
     if (!l) { pages.notfound(); return; }
     const prev = all.find((x) => x.id === id - 1), next = all.find((x) => x.id === id + 1);
-    const MC = (l.mc || []).map((m) => Object.assign({ kind: "mc" }, m));
+    // 보기 순서를 섞어서 정답 위치를 외우지 않게 (a는 원래 정답 번호)
+    const MC = (l.mc || []).map((m) => {
+      const ord = shuffle(m.opts.map((_, i) => i));
+      return Object.assign({ kind: "mc" }, m, { opts: ord.map((i) => m.opts[i]), a: ord.indexOf(Number(m.a)) });
+    });
     const FI = (l.fill || []).map((f) => Object.assign({ kind: "fill" }, f));
     const OR = (l.order || []).map((o) => ({ kind: "order", q: `<b>${esc(o.ko)}</b><div class="small muted">블록을 눌러 순서대로 놓으세요 (다시 누르면 빠져요)</div>`, a: o.a, ex: o.ex ? esc(o.ex) : "" }));
     const nSets = Math.max(1, Math.ceil(Math.max(MC.length / 5, FI.length / 5, OR.length / 4)));
@@ -1739,7 +1744,7 @@
       ${woordenHead(arg)}
       <div class="mascot">${sprite("waffleFace")}<div class="bubble">
         <div class="bubble-name">와플 선생님</div>
-        <div class="bubble-text">교재와 수업 노트에 나온 단어를 <b>명사·동사·형용사·표현까지 전부</b> 주제별로 모았어요. (지금은 집 구하기 · 교통 주제)
+        <div class="bubble-text">교재와 수업 노트에 나온 단어를 <b>명사·동사·형용사·표현까지 전부</b> 주제별로 모았어요. (집 구하기 · 교통 · 방 꾸미기 · 가구)
           명사는 꼭 <span class="art-de">de</span> / <span class="art-het">het</span>까지 함께 외워요!</div>
         <div class="small muted" style="margin-top:6px">추천 순서: 단어카드로 뜻 외우기 → 단어 퀴즈로 확인 → <a href="#les/13">문법 레슨 13~20과</a>에서 문장 만들기.</div></div></div>
       <div class="filters">

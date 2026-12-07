@@ -17,6 +17,8 @@
 <script src="../js/data-phrases.js"></script>
 <script src="../js/deel4-words.js"></script>
 <script src="../js/deel4-grammar.js"></script>
+<script src="../js/deel5-words.js"></script>
+<script src="../js/deel5-grammar.js"></script>
 <script>window.AUDIO_FILES = {};</script>
 <script src="../js/app.js"></script>
 <script>
@@ -24,7 +26,7 @@
   var A = window.WafelApp, texts = {};
   function add(t) { t = A.cleanSay(t); if (t && t !== "-" && t !== "—") texts[t] = 1; }
   var routes = ["trainer", "home", "lessen", "oefenen", "woorden", "perfectum", "tijdmachine", "dehet", "fouten", "over", "leven", "leven/school", "leven/winkel"];
-  for (var i = 1; i <= 20; i++) routes.push("les/" + i);
+  for (var i = 1; i <= 25; i++) routes.push("les/" + i);
   routes.push("woorden/thema");
   ((window.DEEL4 || {}).words || []).forEach(function (w) { add(w.nl.split(" / ")[0]); if (w.ex) add(w.ex); if (w.plural && w.plural.length) add("de " + w.plural[0]); });
   VERBS.forEach(function (v) {

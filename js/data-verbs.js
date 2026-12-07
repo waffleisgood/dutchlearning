@@ -171,7 +171,26 @@
     "uitstappen|내리다|to get out; to get off|stap uit|stapt uit|stapte uit|stapten uit|z|uitgestapt|a|Ik *stap* in Antwerpen *uit*.|Ik *ben* in Antwerpen *uitgestapt*.",
     "afstappen|(버스·자전거에서) 내리다|to get off|stap af|stapt af|stapte af|stapten af|z|afgestapt|a|Hij *stapt* aan de halte *af*.|Hij *is* aan de halte *afgestapt*.",
     "verwachten|기대하다, (아기를) 가지다|to expect|verwacht|verwacht|verwachtte|verwachtten|h|verwacht|e|Yumi en Ken *verwachten* een baby.|Ik *heb* een groter appartement *verwacht*.",
-    "sturen|보내다|to send|stuur|stuurt|stuurde|stuurden|h|gestuurd|a|Yumi *stuurt* een e-mail naar Clara.|Yumi *heeft* een e-mail naar Clara *gestuurd*."
+    "sturen|보내다|to send|stuur|stuurt|stuurde|stuurden|h|gestuurd|a|Yumi *stuurt* een e-mail naar Clara.|Yumi *heeft* een e-mail naar Clara *gestuurd*.",
+    // ---- 교재 Deel 5 + 주제별 단어에서 추가
+    "spoelen|헹구다|to rinse|spoel|spoelt|spoelde|spoelden|h|gespoeld|a|Ik *spoel* mijn neus met een zoutoplossing.|Ik *heb* mijn neus met een zoutoplossing *gespoeld*.",
+    "duren|(시간이) 걸리다, 계속되다|to last; to take (time)|-|duurt|duurde|duurden|h|geduurd|a|De les *duurt* twee uur.|De reis *heeft* drie weken *geduurd*.",
+    "terugreizen|(여행에서) 돌아오다, 돌아가다|to travel back|reis terug|reist terug|reisde terug|reisden terug|z|teruggereisd|a|We *reizen* morgen met de trein *terug*.|We *zijn* met de auto *teruggereisd*.",
+    "leven|살다, 살아 있다|to live; to be alive|leef|leeft|leefde|leefden|h|geleefd|a|Mijn opa *leeft* nog.|Mijn oma *heeft* lang *geleefd*.",
+    "douchen|샤워하다|to shower|douche|doucht|douchte|douchten|h|gedoucht|a|Ik *douche* elke ochtend.|Ik *heb* vanochtend *gedoucht*.",
+    "beschrijven|묘사하다, 설명하다|to describe|beschrijf|beschrijft|beschreef|beschreven|h|beschreven|e|Ik *beschrijf* mijn favoriete kamer.|Ik *heb* mijn favoriete kamer *beschreven*.",
+    "uitnodigen|초대하다|to invite|nodig uit|nodigt uit|nodigde uit|nodigden uit|h|uitgenodigd|a|Ik *nodig* je *uit* voor mijn verjaardag.|Ik *heb* mijn vrienden *uitgenodigd*.",
+    "niezen|재채기하다|to sneeze|nies|niest|niesde|niesden|h|geniesd|a|Taro *niest* dikwijls.|Taro *heeft* de hele nacht *geniesd*.",
+    "gebruiken|사용하다, 쓰다|to use|gebruik|gebruikt|gebruikte|gebruikten|h|gebruikt|e|Ik *gebruik* de verwarming alleen 's avonds.|Ik *heb* de neusspray twee keer *gebruikt*.",
+    "aanzetten|켜다|to switch on|zet aan|zet aan|zette aan|zetten aan|h|aangezet|a|Ik *zet* de verwarming *aan*.|Ik *heb* de verwarming *aangezet*.",
+    "uitzetten|끄다|to switch off|zet uit|zet uit|zette uit|zetten uit|h|uitgezet|a|Ik *zet* de tv *uit*.|Ik *heb* de verwarming *uitgezet*.",
+    "delen|나누다, 공유하다|to share|deel|deelt|deelde|deelden|h|gedeeld|a|Ik *deel* mijn scherm even.|Ik *heb* de taart met mijn collega's *gedeeld*.",
+    "meegeven|(가져가라고) 주다, 챙겨 주다|to give (to take along)|geef mee|geeft mee|gaf mee|gaven mee|h|meegegeven|c|De dokter *geeft* een folder *mee*.|De dokter *heeft* een folder *meegegeven*.",
+    "verhuren|세놓다, 임대하다|to rent out|verhuur|verhuurt|verhuurde|verhuurden|h|verhuurd|e|Hij *verhuurt* zijn appartement.|Hij *heeft* zijn appartement *verhuurd*.",
+    "vertellen|이야기해 주다, 말하다|to tell|vertel|vertelt|vertelde|vertelden|h|verteld|e|Ik *vertel* je een verhaal.|Ik *heb* het nieuws aan mijn vriendin *verteld*.",
+    "dienen|(~로) 쓰이다|to serve (as)|dien|dient|diende|dienden|h|gediend|a|De kleine kamer *dient* als bureau.|De zolder *heeft* lang als berging *gediend*.",
+    "meekomen|같이 오다, 따라오다|to come along|kom mee|komt mee|kwam mee|kwamen mee|z|meegekomen|c|Mijn zus *komt* ook *mee*.|Mijn zus *is* ook *meegekomen*.",
+    "inspreken|(음성 메시지를) 녹음하다, 남기다|to leave (a voicemail)|spreek in|spreekt in|sprak in|spraken in|h|ingesproken|d|Ik *spreek* een bericht *in*.|Ik *heb* een bericht *ingesproken*."
   ];
 
   var GROUPS = {
