@@ -53,7 +53,7 @@
     const base = window.GRAMMAR || [];
     const extra = [].concat(window.GRAMMAR_A || [], window.GRAMMAR_B || []);
     const list = base.map((l) => extra.find((x) => x.id === l.id) || l);
-    [].concat(window.GRAMMAR_D4 || [], window.GRAMMAR_D5 || []).forEach((l) => { if (!list.some((x) => x.id === l.id)) list.push(l); });
+    [].concat(window.GRAMMAR_D4 || [], window.GRAMMAR_D5 || [], window.GRAMMAR_D6 || []).forEach((l) => { if (!list.some((x) => x.id === l.id)) list.push(l); });
     return list;
   }
 
@@ -206,7 +206,7 @@
   }
 
   // 블록 문제: 정답 문장을 단어 블록으로 (쉼표·마침표 빼고, 첫 글자는 고유명사가 아니면 소문자)
-  const PROPER = /^(Yumi|Ken|Taro|Clara|Maya|Vera|Adil|Maria|Mario|Anna|Tonia|Erik|Luca|Fieke|Gent|Deinze|Brugge|Brussel|Leuven|Antwerpen|Dunia|Alex|Lisa|Milo|Mechelen|Marokko|België|Frankrijk|Barcelona)$/;
+  const PROPER = /^(Yumi|Ken|Taro|Clara|Maya|Vera|Adil|Maria|Mario|Anna|Tonia|Erik|Luca|Fieke|Gent|Deinze|Brugge|Brussel|Leuven|Antwerpen|Dunia|Alex|Lisa|Milo|Asuka|Hina|Elise|Inge|Hua|Ana|Mark|Mina|Ria|Magali|Tom|Mechelen|Marokko|België|Frankrijk|Barcelona)$/;
   function orderTokens(it) {
     const first = (Array.isArray(it.a) ? it.a : [it.a])[0];
     const w = strip(first).replace(/[.!?]+$/, "").replace(/,/g, "").split(/\s+/).filter(Boolean);
@@ -401,7 +401,7 @@
         <h3>${sprite("star", "ico")} 새로 추가됐어요 <span class="new-badge">NEW</span></h3>
         <p><b>Lessen</b>에 방 묘사 레슨 21~25과(staan · liggen · hangen · zitten, op/boven/tegen/aan, houten·glazen 형용사, Zet!/Leg! 명령문과 moeten·mogen, 완료형 복습)가 추가됐어요.
           <b>Woorden</b>에는 방·가구·재질·알레르기 안내문 단어가 더해져 주제별 단어가 <b>${(window.DEEL4 || { words: [] }).words.length}개</b>예요.</p>
-        <a class="btn" href="#examen">시험 대비 (Deel 4 · 5) ▶</a> <a class="btn" href="#les/21">21과 staan · liggen ▶</a> <a class="btn" href="#woorden/kaarten">단어카드 ▶</a>
+        <a class="btn" href="#examen/spreken">시험 대비: 말하기 · 쓰기 ▶</a> <a class="btn" href="#les/21">21과 staan · liggen ▶</a> <a class="btn" href="#woorden/kaarten">단어카드 ▶</a>
       </div>
 
       <div class="findrow">
@@ -576,16 +576,16 @@
           <a href="#dehet"><span class="bullet"></span> de / het</a>
           <a href="#tijdmachine"><span class="bullet"></span> 시제 변환기</a>
           <a href="#perfectum"><span class="bullet"></span> Perfectum 퀴즈</a>
-          <a href="#examen"><span class="bullet"></span> 시험 대비 (Deel 4 · 5)</a>
+          <a href="#examen"><span class="bullet"></span> 시험 대비 (Deel 4 · 5 · 6)</a>
           <a href="#woorden/kaarten"><span class="bullet"></span> 단어카드</a>
           <a href="#lessen"><span class="bullet"></span> 레슨별 문제</a>
           <a href="#fouten"><span class="bullet"></span> 오답노트</a>
         </div>
         <div>
           <div class="panel" style="border-color:#c0392b">
-            <h3>${sprite("trophy", "ico")} 시험 대비: Deel 4 · 5 <span class="new-badge">NEW</span></h3>
-            <p>Deel별로 묶어서 <b>모의고사(40문제)</b>, <b>교재 유형 연습</b>(Immoweb 광고, 이메일, 안내문, Kies uit 빈칸 …), 문법 문제, 단어·동사 변화를 풀어요. 시험일까지 D-day도 보여 줘요.</p>
-            <a class="btn" href="#examen/proef">모의고사 ▶</a> <a class="btn" href="#examen/boek">교재 유형 연습 ▶</a>
+            <h3>${sprite("trophy", "ico")} 시험 대비: Deel 4 · 5 · 6 <span class="new-badge">NEW</span></h3>
+            <p><b>말하기 · 쓰기</b> 파트별 연습(Part 4~7 · 현재완료, 모범 답안 · 자동 점검), <b>모의고사(40문제)</b>, 교재 유형 연습, 문법, 단어·동사 변화. 시험일까지 D-day도 보여 줘요.</p>
+            <a class="btn" href="#examen/spreken">말하기 ▶</a> <a class="btn" href="#examen/schrijven">쓰기 ▶</a> <a class="btn" href="#examen/proef">모의고사 ▶</a>
           </div>
           <div class="panel" style="border-color:#e07a1a">
             <h3>${sprite("trophy", "ico")} 단어 트레이너 <span class="new-badge">NEW</span></h3>
@@ -2023,7 +2023,7 @@
     });
     return out;
   }
-  const EXAM_TABS = { proef: "모의고사", boek: "교재 유형 연습", grammatica: "문법 문제", woorden: "단어 · 동사", overzicht: "시험 범위 · 기록" };
+  const EXAM_TABS = { proef: "모의고사", spreken: "말하기", schrijven: "쓰기", boek: "교재 유형 연습", grammatica: "문법 문제", woorden: "단어 · 동사", overzicht: "시험 범위 · 기록" };
 
   pages.examen = function (arg, query) {
     const data = EX();
@@ -2163,6 +2163,90 @@
       run();
     }
 
+    /* ---------- 말하기 ---------- */
+    function partHead(p) {
+      return `<summary><b>${esc(p.part)}</b> · ${esc(p.title)} ${p.soon ? `<span class="small muted">(Deel 7 교재 전 기본판)</span>` : ""}</summary>
+        <div class="skill-task"><div class="nl">${nlSay(p.task)}</div><div class="small">${p.ko}</div></div>
+        <p><b>답변 구조</b></p><ol class="skill-steps">${p.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+        <details class="skill-sub"><summary>핵심 표현 ${p.phrases.length}개</summary>
+          <div class="table-wrap"><table class="retro">${p.phrases.map((x) => `<tr><td>${nlSay(x[0])}</td><td class="small">${esc(x[1])}</td></tr>`).join("")}</table></div></details>`;
+    }
+    function drawSpreken() {
+      const S = (window.EXAM_SKILLS || {}).spreken || [];
+      const checked = store.get("exam-spk-check", {});
+      body.innerHTML = `
+        <p>시험 말하기 Part 4 · 5 · 6 · (7) · 현재완료를 연습해요. 질문을 듣고 <b>먼저 소리 내어 대답한 뒤</b> 모범 답안을 열어 비교하세요.</p>
+        <div class="panel"><b>랜덤 질문</b> <button class="btn small" id="sp-rand">질문 뽑기 🎲</button>
+          <div id="sp-q" class="skill-rand muted">버튼을 누르면 Part 4~7 · 현재완료 질문 중 하나가 나와요.</div></div>
+        ${S.map((p, i) => `<details class="skill-part" ${i === 0 ? "open" : ""}>${partHead(p)}
+          <p><b>시험관 질문과 모범 답안</b></p>
+          <ol class="skill-qs">${p.questions.map((q, j) => `<li><div class="nl">${nlSay(q.q)}</div>
+            <button class="btn small" data-show="${p.id}-${j}">모범 답 보기</button>
+            <div class="skill-ans" id="ans-${p.id}-${j}" hidden>${q.a.map((x) => `<div>${nlSay(x)}</div>`).join("")}${q.note ? `<div class="small muted">${esc(q.note)}</div>` : ""}</div></li>`).join("")}</ol>
+          <p><b>말하기 체크리스트</b></p>
+          <ul class="skill-check">${p.check.map((c, k) => `<li><label><input type="checkbox" data-ck="${p.id}-${k}" ${checked[p.id + "-" + k] ? "checked" : ""}> ${esc(c)}</label></li>`).join("")}</ul>
+        </details>`).join("")}`;
+      Pixel.hydrate(body);
+      $$("[data-show]", body).forEach((b) => (b.onclick = () => { const a = $("#ans-" + b.dataset.show); a.hidden = !a.hidden; b.textContent = a.hidden ? "모범 답 보기" : "닫기"; }));
+      $$("[data-ck]", body).forEach((c) => (c.onchange = () => { const s = store.get("exam-spk-check", {}); s[c.dataset.ck] = c.checked; store.set("exam-spk-check", s); }));
+      $("#sp-rand").onclick = () => {
+        const all = []; S.forEach((p) => p.questions.forEach((q) => all.push({ p, q })));
+        const r = pick(all);
+        $("#sp-q").classList.remove("muted");
+        $("#sp-q").innerHTML = `<div class="small muted">${esc(r.p.part)} · ${esc(r.p.title)}</div><div class="nl big-q">${nlSay(r.q.q)}</div>
+          <button class="btn small" id="sp-rand-show">모범 답 보기</button><div id="sp-rand-ans" hidden>${r.q.a.map((x) => `<div>${nlSay(x)}</div>`).join("")}</div>`;
+        Pixel.hydrate($("#sp-q"));
+        $("#sp-rand-show").onclick = () => { $("#sp-rand-ans").hidden = false; Pixel.hydrate($("#sp-rand-ans")); };
+      };
+    }
+
+    /* ---------- 쓰기 ---------- */
+    function writeCheck(text, p) {
+      const SK = window.EXAM_SKILLS || {};
+      const t = text.trim();
+      const words = t ? t.split(/\s+/).length : 0;
+      const sents = t.split(/[.!?]+/).map((x) => x.trim()).filter((x) => x.split(/\s+/).length >= 2);
+      const lines = t.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+      const special = {
+        "@sent6": () => sents.length >= 6, "@sent5": () => sents.length >= 5,
+        "@prep2": () => (t.match(/\b(op|onder|boven|naast|tegen|aan|voor|achter|tussen|in)\s+(de|het)\b/gi) || []).length >= 2,
+        "@name": () => { const k = lines.findIndex((l) => /groet/i.test(l)); return k >= 0 && k < lines.length - 1; },
+        "@caps": () => { const parts = t.split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim()).filter(Boolean); return parts.length > 0 && parts.every((x) => /^[A-Z'"0-9ÀÉÈËÏÖÜ]/.test(x) || /^'s /.test(x)); }
+      };
+      const res = p.checks.map(([label, re]) => ({ label, ok: special[re] ? special[re]() : new RegExp(re, "im").test(t) }));
+      const errs = [];
+      (SK.errors || []).forEach(([re, msg]) => { const m = t.match(new RegExp(re, "i")); if (m) errs.push({ msg, hit: m[0] }); });
+      return { words, sents: sents.length, res, errs };
+    }
+    function drawSchrijven() {
+      const W = (window.EXAM_SKILLS || {}).schrijven || [];
+      const drafts = store.get("exam-write", {});
+      body.innerHTML = `
+        <p>시험 쓰기 Part 4 · 5 · 6 · (7) · 현재완료를 연습해요. 직접 쓰고 <b>점검하기</b>를 누르면 필수 요소와 자주 하는 실수를 자동으로 확인해요. 쓴 글은 이 브라우저에 저장돼요.</p>
+        <p class="small muted">자동 점검은 보조 도구예요. 모든 문법 오류를 찾지는 못하니, 모범 답안과 비교하고 체크리스트(대문자 · 문장부호 · 주어 + 동사)도 직접 확인하세요.</p>
+        ${W.map((p, i) => `<details class="skill-part" ${i === 0 ? "open" : ""}>${partHead(p)}
+          <details class="skill-sub"><summary>모범 답안 보기</summary>${p.model.map((x) => `<div>${nlSay(x)}</div>`).join("")}<p class="small muted">${esc(p.modelKo)}</p></details>
+          <p><b>직접 써 보기</b></p>
+          <textarea class="skill-write" data-w="${p.id}" rows="8" spellcheck="false" placeholder="여기에 네덜란드어로 써 보세요…">${esc(drafts[p.id] || "")}</textarea>
+          <div class="actions"><button class="btn" data-wcheck="${p.id}">점검하기</button> <span class="small muted" data-wcount="${p.id}"></span></div>
+          <div class="skill-result" id="wres-${p.id}"></div>
+        </details>`).join("")}`;
+      Pixel.hydrate(body);
+      const count = (id) => { const v = $(`[data-w="${id}"]`).value.trim(); $(`[data-wcount="${id}"]`).textContent = v ? `${v.split(/\s+/).length}단어` : ""; };
+      $$("[data-w]", body).forEach((ta) => {
+        count(ta.dataset.w);
+        ta.addEventListener("input", () => { const d = store.get("exam-write", {}); d[ta.dataset.w] = ta.value; store.set("exam-write", d); count(ta.dataset.w); });
+      });
+      $$("[data-wcheck]", body).forEach((b) => (b.onclick = () => {
+        const p = W.find((x) => x.id === b.dataset.wcheck);
+        const r = writeCheck($(`[data-w="${p.id}"]`).value, p);
+        $("#wres-" + p.id).innerHTML = `
+          <div class="small">${r.words}단어 · 문장 ${r.sents}개</div>
+          <ul class="skill-check">${r.res.map((x) => `<li class="${x.ok ? "ok" : "no"}">${x.ok ? "✔" : "✘"} ${esc(x.label)}</li>`).join("")}</ul>
+          ${r.errs.length ? `<p><b>확인해 보세요</b></p><ul class="skill-errs">${r.errs.map((e) => `<li><span class="nl">“${esc(e.hit)}”</span> → ${e.msg}</li>`).join("")}</ul>` : `<p class="small">자주 하는 실수 목록에 걸린 것은 없어요. 👍</p>`}`;
+      }));
+    }
+
     /* ---------- 시험 범위 · 기록 ---------- */
     function drawOverzicht() {
       const bests = store.get("best", {}), ebest = store.get("exam-best", {}), known = store.get("d4-known", {});
@@ -2187,14 +2271,17 @@
           </table></div>` : `<p class="muted">아직 기록이 없어요. 모의고사부터 풀어 볼까요?</p>`}
         </div>
         <div class="construction">${sprite("star")}<div><b>3주 공부 계획 예시</b><br>
-          1주차: 레슨 13~25 다시 읽기 + 단어카드 (하루 40장)<br>
-          2주차: 교재 유형 연습 세트 하루 3개 + 틀린 문제는 오답노트에서 다시<br>
-          3주차: 모의고사 하루 1~2번, 80% 넘을 때까지 · 시험 전날은 오답노트만</div></div>`;
+          시험은 <b>말하기 · 쓰기</b> 위주예요 (Part 4 교통·집 / Part 5 지시·방 / Part 6 약속 변경·메시지 / Part 7 / 현재완료).<br>
+          1주차: 레슨 13~27 다시 읽기 + 단어카드 (하루 40장) + 말하기 탭 질문에 매일 소리 내어 답하기<br>
+          2주차: 쓰기 탭 Part 4 · 5 · 6 · 현재완료를 하루 하나씩 써서 점검 + 교재 유형 연습 세트<br>
+          3주차: 모의고사 하루 1번 + 말하기 랜덤 질문 10개 + 쓰기 모범 답안 외워서 다시 써 보기</div></div>`;
       Pixel.hydrate(body);
     }
 
     if (tab === "proef") drawProef();
     else if (tab === "boek") drawBoek(query && query.get("set"));
+    else if (tab === "spreken") drawSpreken();
+    else if (tab === "schrijven") drawSchrijven();
     else if (tab === "grammatica") drawGrammatica();
     else if (tab === "woorden") drawWoorden();
     else drawOverzicht();

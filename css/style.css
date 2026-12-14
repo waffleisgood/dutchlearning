@@ -816,3 +816,13 @@ details.beginner h3 { margin: 14px 0 6px; color: var(--waffle-dark); }
 .exam-text { background: #fffdf5; border: 1px solid var(--gray-dark, #888); padding: 10px 14px; margin-top: 8px; line-height: 1.7; }
 .exam-text ul { margin: 4px 0 4px 18px; }
 @media (max-width: 640px) { .exam-ads { grid-template-columns: 1fr; } }
+.skill-part { border: 1px solid var(--gray-dark, #888); background: #fff; padding: 6px 12px; margin: 8px 0; }
+.skill-part > summary { cursor: pointer; padding: 4px 0; font-size: 15px; }
+.skill-task { background: #fff3c4; padding: 8px 10px; margin: 8px 0; }
+.skill-steps li, .skill-qs li { margin: 4px 0; }
+.skill-sub { margin: 6px 0; } .skill-sub > summary { cursor: pointer; color: #1a4fa0; }
+.skill-ans { background: #f3f8ff; padding: 6px 10px; margin: 4px 0; }
+.skill-check { list-style: none; padding-left: 4px; } .skill-check li.ok { color: #1d7a2e; } .skill-check li.no { color: #b3261e; }
+.skill-errs li { margin: 3px 0; }
+.skill-write { width: 100%; box-sizing: border-box; font: 14px/1.6 Arial, sans-serif; padding: 8px; }
+.skill-rand { margin-top: 6px; } .skill-rand .big-q { font-size: 18px; margin: 6px 0; }

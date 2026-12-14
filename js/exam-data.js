@@ -13,7 +13,7 @@ window.EXAM = {
   deels: [
     { n: 4, title: "Deel 4", ko: "집 구하기 · 교통수단", lessons: [13, 14, 15, 16, 17, 18, 19, 20] },
     { n: 5, title: "Deel 5", ko: "방 꾸미기 · 가구 · 위치", lessons: [21, 22, 23, 24, 25] },
-    { n: 6, title: "Deel 6", ko: "교재 사진을 올려 주시면 추가돼요", soon: true },
+    { n: 6, title: "Deel 6", ko: "메시지 · 이메일 쓰기", lessons: [26, 27] },
     { n: 7, title: "Deel 7", ko: "교재 사진을 올려 주시면 추가돼요", soon: true }
   ],
   sets: [
@@ -632,6 +632,73 @@ window.EXAM = {
         { t: "order", q: "탁자 아래에 줄무늬 카펫이 깔려 있어요. (Onder de tafel로 시작)", a: ["Onder de tafel ligt een gestreept tapijt."], ex: "장소 + ligt." },
         { t: "order", q: "소파 위쪽에 작은 그림 세 점이 걸려 있어요. (Boven de sofa로 시작)", a: ["Boven de sofa hangen drie kleine schilderijtjes."], ex: "hangen (복수)." },
         { t: "order", q: "소파 앞에 낮은 나무 탁자가 있어요. (Voor de sofa로 시작)", a: ["Voor de sofa staat een lage houten tafel."], ex: "lage houten." }
+      ]
+    }
+    ,
+    {
+      id: "d6-asuka", deel: 6,
+      title: "읽기: 아스카가 보낸 메시지들 (교재 1~3번 유형)",
+      ko: "메시지를 읽고 받는 사람, 격식/비격식, 목적(정보 주기 · 정보 묻기 · 부탁하기)을 골라요. 메시지는 교재와 같은 상황으로 새로 썼어요.",
+      text: "<p><b>a · WhatsApp → Ana</b><br>Hallo Ana, ik zal wat later in de les zijn, want ik heb de tram gemist. Kan jij dit aan onze lerares zeggen? — <i>Dat zal ik doen, tot straks!</i></p><p><b>b · e-mail → Magali (lerares) · Onderwerp: paraplu vergeten</b><br>Dag Magali, ik heb gisteren mijn paraplu in de klas vergeten. Het is een kleine, rode paraplu. Heb jij die gezien? Groetjes, Asuka</p><p><b>c · e-mail → meneer Van den Abeele (VDAB) · Onderwerp: verzetten afspraak</b><br>Beste meneer Van den Abeele, het spijt me, maar ik kan morgen niet naar de afspraak komen, omdat ik ziek ben. Kunnen we de afspraak verzetten naar volgende week? Met vriendelijke groeten, Asuka Ito</p><p><b>d · e-mail → mevrouw Dalemans (baas) · Onderwerp: afwezigheid</b><br>Beste mevrouw Dalemans, ik kan morgen niet komen werken, omdat ik ziek ben. Ik heb een afspraak bij de dokter gemaakt. Met vriendelijke groeten, Asuka Ito</p><p><b>e · WhatsApp → Inge (moeder van Elise)</b><br>Dag Inge, Hina gaat vandaag niet naar school, want ze is ziek. Kan Elise straks na school het huiswerk brengen? — <i>Natuurlijk! Wens Hina veel beterschap!</i></p><p><b>f · e-mail → Hua (cursist) · Onderwerp: examen</b><br>Dag Hua, in welk lokaal hebben wij volgende week examen? Hoe laat begint het examen? Groetjes, Asuka</p>",
+      items: [
+        { t: "mc", q: "Bericht a (naar Ana) is …", opts: ["informeel", "formeel"], a: 0, ex: "같은 반 학생 → informeel (Hallo + 이름)." },
+        { t: "mc", q: "E-mail c (naar de VDAB) is …", opts: ["formeel", "informeel"], a: 0, ex: "Beste meneer + 성, Met vriendelijke groeten." },
+        { t: "mc", q: "E-mail d (naar de baas) is …", opts: ["formeel", "informeel"], a: 0, ex: "formeel." },
+        { t: "mc", q: "Waarom stuurt Asuka bericht f?", opts: ["Ze vraagt informatie.", "Ze geeft informatie.", "Ze vraagt om iets te doen."], a: 0, ex: "In welk lokaal? Hoe laat? → 정보 묻기." },
+        { t: "mc", q: "Waarom stuurt Asuka bericht a? (두 번째 문장)", opts: ["Ze vraagt om iets te doen.", "Ze vraagt informatie.", "Ze neemt afscheid."], a: 0, ex: "Kan jij dit … zeggen? → 부탁." },
+        { t: "mc", q: "Waarom stuurt Asuka e-mail d?", opts: ["Ze geeft informatie.", "Ze vraagt informatie.", "Ze vraagt om iets te doen."], a: 0, ex: "출근 못 한다는 정보." },
+        { t: "mc", q: "Wat vraagt Asuka in e-mail c?", opts: ["of ze de afspraak kunnen verzetten", "hoe laat het examen begint", "of de lerares haar paraplu gezien heeft"], a: 0, ex: "Kunnen we de afspraak verzetten?" },
+        { t: "jf", q: "Asuka is te laat in de les, omdat ze de bus gemist heeft.", a: false, ex: "de tram." },
+        { t: "jf", q: "Asuka heeft haar paraplu in de klas vergeten.", a: true, ex: "e-mail b." },
+        { t: "jf", q: "De paraplu is groot en blauw.", a: false, ex: "klein en rood." },
+        { t: "jf", q: "Asuka kan morgen niet werken, omdat ze ziek is.", a: true, ex: "e-mail d." },
+        { t: "jf", q: "Hina is ziek. Elise brengt het huiswerk.", a: true, ex: "bericht e." },
+        { t: "jf", q: "Asuka weet in welk lokaal het examen is.", a: false, ex: "그래서 Hua에게 물어봐요." },
+        { t: "fill", q: "Ana antwoordt: Dat ___ ik doen, tot straks!", a: ["zal"], hint: "zullen", ex: "Dat zal ik doen." },
+        { t: "fill", q: "Inge antwoordt: Wens Hina veel ___!", a: ["beterschap"], hint: "쾌유", ex: "veel beterschap." }
+      ]
+    },
+    {
+      id: "d6-aanhef", deel: 6, solo: true,
+      title: "첫인사 · 끝인사 · 받는 사람 고르기",
+      ko: "받는 사람을 보고 격식/비격식, 첫인사, 끝인사를 골라요 (교재 2번 · 수업 노트).",
+      items: [
+        { t: "mc", q: "Naar een cursist uit je klas (Hua):", opts: ["Dag Hua, … Groetjes, Mina", "Beste meneer Hua, … Met vriendelijke groeten", "Beste Hua, … Met vriendelijke groetjes"], a: 0, ex: "비격식." },
+        { t: "mc", q: "Naar de leerkracht van je kind (mevrouw Peeters):", opts: ["Beste mevrouw Peeters, … Met vriendelijke groeten, Mina Kim", "Hoi Peeters, … Groetjes", "Dag mevrouw, … Tot straks!"], a: 0, ex: "격식." },
+        { t: "mc", q: "Naar het secretariaat van de school (naam onbekend):", opts: ["Beste, … Met vriendelijke groeten", "Hallo schat, … Groetjes", "Dag secretariaat, … Dikke kus"], a: 0, ex: "이름을 모르면 Beste," },
+        { t: "mc", q: "Naar een collega (Tom):", opts: ["Hallo Tom, … Groetjes", "Beste meneer Tom, … Met vriendelijke groeten", "Geachte heer, …"], a: 0, ex: "동료 → 보통 비격식." },
+        { t: "mc", q: "Naar de verkoper van een kast (onbekend, meneer Janssens):", opts: ["Beste meneer Janssens, … Vriendelijke groeten", "Hoi Janssens! … Dikke kus", "Dag schat, … Groetjes"], a: 0, ex: "모르는 사람 → 격식." },
+        { t: "mc", q: "Welk woord gebruik je in de begroeting bij formeel?", opts: ["de achternaam", "de voornaam"], a: 0, ex: "Beste mevrouw + achternaam." },
+        { t: "mc", q: "Welk woord gebruik je bij informeel?", opts: ["de voornaam", "de achternaam"], a: 0, ex: "Dag + voornaam." },
+        { t: "mc", q: "Wat voor tekst stuur je naar de VDAB?", opts: ["een e-mail", "een whatsappbericht"], a: 0, ex: "기관 → e-mail." },
+        { t: "fill", q: "Met ___ groeten <span class='muted'>(vriendelijk)</span>", a: ["vriendelijke"], hint: "+e", ex: "vriendelijke." },
+        { t: "fill", q: "Hij is ___. <span class='muted'>(vriendelijk)</span>", a: ["vriendelijk"], hint: "zijn 뒤", ex: "그대로." },
+        { t: "fill", q: "een ___ man <span class='muted'>(vriendelijk)</span>", a: ["vriendelijke"], hint: "de man", ex: "vriendelijke." },
+        { t: "fill", q: "Beste ___ Van den Abeele, <span class='muted'>(남자분께)</span>", a: ["meneer"], hint: "m…", ex: "meneer." },
+        { t: "order", q: "(격식 끝인사) 감사합니다, 미나 김 드림 → 블록: Met vriendelijke groeten Mina Kim", a: ["Met vriendelijke groeten Mina Kim"], ex: "끝인사 + 이름." }
+      ]
+    },
+    {
+      id: "d6-berichten", deel: 6, solo: true,
+      title: "메시지 쓰기: 정보 주기 · 묻기 · 부탁하기 (교재 4~6번)",
+      ko: "교재 초록 상자 표현(Ik geef informatie / Ik vraag informatie / Kan jij …? / Dat zal ik doen!)으로 메시지 문장을 만들어요.",
+      items: [
+        { t: "order", q: "(같은 반 학생에게) 트램을 놓쳐서 조금 늦을 거야.", a: ["Ik zal wat later zijn, want ik heb de tram gemist."], ex: "want + 보통 순서." },
+        { t: "order", q: "(같은 반 학생에게) 이거 선생님께 말해 줄래?", a: ["Kan jij dit aan de lerares zeggen?"], ex: "Kan jij …?" },
+        { t: "order", q: "(같은 반 학생에게) 어느 교실에서 수업해?", a: ["In welk lokaal hebben we les?", "In welk lokaal hebben wij les?"], ex: "In welk lokaal?" },
+        { t: "order", q: "(아이 선생님께) 제 딸이 아파서 내일 수영 수업에 못 갑니다.", a: ["Mijn dochter kan morgen niet naar de zwemles komen, omdat ze ziek is."], ex: "omdat ze ziek is." },
+        { t: "order", q: "(동료에게) 버스를 놓쳤어. 그래서 회사에 늦어.", a: ["Ik heb de bus gemist. Daarom kom ik te laat op mijn werk."], ex: "Daarom kom ik." },
+        { t: "order", q: "(판매자에게) 허리가 아파서 오늘 수납장을 가지러 갈 수 없어요.", a: ["Ik kan vandaag de kast niet ophalen, omdat ik rugpijn heb.", "Ik kan de kast vandaag niet ophalen, omdat ik rugpijn heb."], ex: "niet ophalen / omdat … heb." },
+        { t: "order", q: "(판매자에게) 약속을 다음 주로 옮길 수 있을까요?", a: ["Kunnen we de afspraak verzetten naar volgende week?", "Kunnen we de afspraak naar volgende week verzetten?"], ex: "Kunnen we …?" },
+        { t: "order", q: "(친구에게) 내 메시지 받았어?", a: ["Heb je mijn bericht gekregen?", "Heb jij mijn bericht gekregen?"], ex: "gekregen." },
+        { t: "mc", q: "Asuka (메시지 5번): Je moet een e-mail naar de lerares sturen. — Asuka 답장은?", opts: ["Oké, dat zal ik doen!", "Oké, dat heb ik gedaan!", "Oké, dat zal je doen!"], a: 0, ex: "Dat zal ik doen!" },
+        { t: "mc", q: "선생님께 보내는 결석 메일에 꼭 들어갈 것은?", opts: ["Beste + naam, informatie, omdat, Met vriendelijke groeten, je naam", "Hallo, emoji, Dikke kus", "Onderwerp만"], a: 0, ex: "Stappenplan schrijven." },
+        { t: "mc", q: "어느 문장이 맞아요?", opts: ["Ik heb hoofdpijn en keelpijn.", "Ik hoofdpijn en keelpijn.", "ik heb hoofdpijn en keelpijn"], a: 0, ex: "주어 + 동사, 대문자, 마침표." },
+        { t: "fill", q: "Ik heb mijn sleutels ___ in de klas. <span class='muted'>(vergeten)</span>", a: ["vergeten"], hint: "그대로", ex: "Ik heb … vergeten in de klas (교재 표현)." },
+        { t: "fill", q: "Mark kan niet komen, ___ hij ziek is. <span class='muted'>(~때문에)</span>", a: ["omdat"], hint: "동사 끝", ex: "omdat." },
+        { t: "fill", q: "Mark kan niet komen, ___ hij is ziek.", a: ["want"], hint: "보통 순서", ex: "want." },
+        { t: "fill", q: "Hoe ___ begint de les? <span class='muted'>(몇 시에)</span>", a: ["laat"], hint: "Hoe …", ex: "Hoe laat." },
+        { t: "fill", q: "Je kan een ___ nemen. <span class='muted'>(진통제)</span>", a: ["pijnstiller"], hint: "de p…", ex: "de pijnstiller." }
       ]
     }
   ]

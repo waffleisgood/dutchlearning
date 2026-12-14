@@ -38,4 +38,9 @@
 - `js/exam-data.js`: Deel별 시험 범위(레슨 번호)와 교재 연습문제 유형 세트 20개(Deel 4·5 각 10개, 339문제). 교재 지문은 그대로 옮기지 않고 같은 내용으로 새로 씀
 - 탭: 모의고사(40문제 섞기) · 교재 유형 연습(지문 + juist/fout · Kies uit 빈칸 · 비교 …) · 문법 문제 · 단어·동사 변화 · 시험 범위·기록(D-day, 점수 기록)
 - 단어에는 `deel` 표시가 있어서 범위별로 출제. Deel 5 단어 번호는 5000번대로 고정
-- Deel 6·7은 `EXAM.deels`의 soon을 지우고 레슨(`deel: 6`)과 세트를 추가하면 됨
+- `js/exam-skills.js`: 시험 형식(말하기·쓰기 Part 4~7 + 현재완료)별 과제 · 답변 구조 · 핵심 표현 · 시험관 질문과 모범 답안 · 쓰기 자동 점검(필수 요소 + 자주 하는 실수)
+- Deel 7은 `EXAM.deels`의 soon을 지우고 레슨(`deel: 7`)과 세트를 추가하면 됨. 말하기·쓰기 Part 7은 지금 기본판
+
+## 주제별 단어 · 레슨 26~27 (교재 Deel 6: Heb je mijn bericht al gelezen?)
+- `js/deel6-words.js`: 메시지·이메일, 아플 때·결석·지각 단어 (번호 6000번대, deel: 6)
+- `js/deel6-grammar.js`: 26 메시지와 이메일 쓰기(격식·비격식, 인사, 체크리스트) · 27 omdat · want · daarom · dat
