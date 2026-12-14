@@ -2031,6 +2031,8 @@
     const avail = data.deels.filter((d) => !d.soon).map((d) => d.n);
     let deels = store.get("exam-deels", avail).filter((n) => avail.includes(n));
     if (!deels.length) deels = avail.slice();
+    // 예전 기본값(1월 4일)이 저장돼 있으면 실제 시험일(1월 18일)로 바꿔요
+    if (store.get("exam-date", "") === "2027-01-04") store.set("exam-date", "2027-01-18");
     const examDate = store.get("exam-date", "2027-01-18");
     const days = Math.ceil((new Date(examDate + "T09:00:00") - new Date()) / 86400000);
     const W = () => ((window.DEEL4 || {}).words || []).filter((w) => deels.includes(w.deel));
