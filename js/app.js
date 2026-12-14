@@ -2031,7 +2031,7 @@
     const avail = data.deels.filter((d) => !d.soon).map((d) => d.n);
     let deels = store.get("exam-deels", avail).filter((n) => avail.includes(n));
     if (!deels.length) deels = avail.slice();
-    const examDate = store.get("exam-date", "2027-01-04");
+    const examDate = store.get("exam-date", "2027-01-18");
     const days = Math.ceil((new Date(examDate + "T09:00:00") - new Date()) / 86400000);
     const W = () => ((window.DEEL4 || {}).words || []).filter((w) => deels.includes(w.deel));
     const lessonsOf = (n) => lessonsList().filter((l) => l.deel === n);
@@ -2270,11 +2270,13 @@
             ${hist.slice(0, 15).map((h) => `<tr><td class="small">${esc(h.t)}</td><td class="small">${esc(h.range)}</td><td>${esc(h.mode)}</td><td><b>${h.ok}/${h.total}</b> <span class="small muted">${Math.round(h.ok / h.total * 100)}%</span></td></tr>`).join("")}
           </table></div>` : `<p class="muted">아직 기록이 없어요. 모의고사부터 풀어 볼까요?</p>`}
         </div>
-        <div class="construction">${sprite("star")}<div><b>3주 공부 계획 예시</b><br>
+        <div class="construction">${sprite("star")}<div><b>시험(1월 18일)까지 공부 계획 예시</b><br>
           시험은 <b>말하기 · 쓰기</b> 위주예요 (Part 4 교통·집 / Part 5 지시·방 / Part 6 약속 변경·메시지 / Part 7 / 현재완료).<br>
-          1주차: 레슨 13~27 다시 읽기 + 단어카드 (하루 40장) + 말하기 탭 질문에 매일 소리 내어 답하기<br>
-          2주차: 쓰기 탭 Part 4 · 5 · 6 · 현재완료를 하루 하나씩 써서 점검 + 교재 유형 연습 세트<br>
-          3주차: 모의고사 하루 1번 + 말하기 랜덤 질문 10개 + 쓰기 모범 답안 외워서 다시 써 보기</div></div>`;
+          12/15–21: 레슨 13~27 다시 읽기 + 단어카드 (하루 40장)<br>
+          12/22–28: 말하기 탭 질문에 매일 소리 내어 답하기 + 교재 유형 연습 세트 하루 2개<br>
+          12/29–1/4: 쓰기 탭 Part 4 · 5 · 6 · 현재완료를 하루 하나씩 써서 점검 (Deel 7이 오면 Part 7도)<br>
+          1/5–11: 모의고사 하루 1번 + 말하기 랜덤 질문 10개 + 틀린 문제는 오답노트에서 다시<br>
+          1/12–17: 쓰기 모범 답안을 외워서 다시 써 보기 + 말하기 Part 4~6 실전처럼 · 시험 전날은 오답노트만</div></div>`;
       Pixel.hydrate(body);
     }
 
