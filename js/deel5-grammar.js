@@ -481,6 +481,15 @@ window.GRAMMAR_D5 = [
           left: { title: "MOETEN", note: "해야 해요 (의무)", items: [["Ze moeten de verwarming lager zetten.", "난방 온도를 낮춰야 해요."], ["Je moet de lakens wassen.", "시트를 빨아야 해요."]] },
           right: { title: "MOGEN", note: "해도 돼요 (허락)", items: [["Ze mogen de spray 4 keer per dag gebruiken.", "스프레이를 하루 4번 써도 돼요."], ["Mag ik hier zitten?", "여기 앉아도 돼요?"]] } },
         ex: [["Ik mag hier zitten.", "저는 여기 앉아도 돼요."], ["Ze mogen de spray ook overdag gebruiken.", "낮에도 스프레이를 써도 돼요."], ["Je mag geen vuile kleren naar de kringwinkel brengen.", "더러운 옷은 중고 가게에 가져가면 안 돼요."]]
+      },
+      {
+        title: "6단계. 이삿날 지시하기: Wat moet ik met … doen? — Zet … maar …",
+        body: "이사 업체 직원(<span class='nl'>de verhuizer</span>)이 물어요: <span class='nl'>Wat moet ik met de lamp <b>doen</b>?</span> (doen은 맨 끝!)<br>대답은 명령문 + <b>maar</b>: <span class='nl'><b>Hang</b> de lamp <b>maar</b> in de slaapkamer.</span><br><b>maar</b>는 여기서 '하지만'이 아니라 명령을 <b>부드럽게</b> 하는 말이에요 ('~하시면 돼요'). 위치: 동사 + 물건 + <b>maar</b> + 장소.<br>• 세워 두는 것 → <b>Zet</b>: <span class='nl'>Zet de sofa maar naast het raam.</span><br>• 눕히거나 까는 것 → <b>Leg</b>: <span class='nl'>Leg de matras maar op het bed.</span><br>• 거는 것 → <b>Hang</b>: <span class='nl'>Hang de jas maar aan de kapstok.</span><br>조명은 매달면 <span class='nl'>Hang de lamp</span>, 바닥에 세우면 <span class='nl'>Zet de lamp</span>.",
+        visual: { type: "blocks", caption: "명령(1) + 물건 + maar + 장소", rows: [
+          { words: ["Zet", "de koffer", "maar", "in de hal."], hl: [0], hl2: [2], num: true, ko: "캐리어는 현관에 두시면 돼요" },
+          { words: ["Leg", "de handdoeken", "maar", "in de badkamer."], hl: [0], hl2: [2], num: true, ko: "수건은 욕실에 놓으시면 돼요" }
+        ] },
+        ex: [["Wat moet ik met de handdoeken doen? — Leg de handdoeken maar in de badkamer.", "수건은 어떻게 할까요? — 욕실에 놓으세요."], ["Wat moet ik met de vaas doen? — Zet de vaas maar op de kast.", "꽃병은 어떻게 할까요? — 장 위에 두세요."], ["Hang de gordijnen maar in de keuken.", "커튼은 부엌에 다세요."], ["Zet de sofa maar naast het raam. → De sofa staat naast het raam.", "소파를 창문 옆에 두세요. → 소파가 창문 옆에 있어요."]]
       }
     ],
     mistakes: [
@@ -488,14 +497,17 @@ window.GRAMMAR_D5 = [
       "<span class='nl'><s>Zetten</s> de lamp in de woonkamer!</span> ✘ → <span class='nl'><b>Zet</b> de lamp in de woonkamer!</span> ✔ 명령문은 어간.",
       "<span class='nl'>Ik moet de lamp <s>zet</s></span> ✘ → <span class='nl'>Ik moet de lamp <b>zetten</b></span> ✔ moeten 뒤는 동사원형.",
       "<span class='nl'>Je <s>moet</s> de spray 4 keer per dag gebruiken</span>은 안내문과 뜻이 달라요: 안내문은 '최대 4번 <b>써도 돼요</b>' = <span class='nl'>mogen</span>.",
-      "<span class='nl'>Zet de verwarming <s>aanzet</s>!</span> ✘ → <span class='nl'><b>Zet</b> de verwarming <b>aan</b>!</span> ✔"
+      "<span class='nl'>Zet de verwarming <s>aanzet</s>!</span> ✘ → <span class='nl'><b>Zet</b> de verwarming <b>aan</b>!</span> ✔",
+      "<span class='nl'>De kussens <s>linggen</s> in de sofa</span> ✘ → <span class='nl'>De kussens <b>liggen</b> in de sofa</span> ✔ (교재에 쓰신 철자)",
+      "<span class='nl'><s>Leg</s> de boeken maar in de boekenkast</span> → 책장에 세워 꽂으면 <span class='nl'><b>Zet</b> de boeken maar in de boekenkast</span> ✔"
     ],
     rules: [
       "zetten → staan / leggen → liggen / hangen → hangen",
       "명령문 = 어간(ik형)이 맨 앞: Zet! Leg! Hang! Was! Spoel!",
       "부정 명령: Leg geen … / Zet … niet …",
       "moeten / mogen (2번) + 동사원형 (끝)",
-      "moeten = 해야 함, mogen = 해도 됨"
+      "moeten = 해야 함, mogen = 해도 됨",
+      "부드러운 지시: Zet / Leg / Hang + 물건 + maar + 장소"
     ],
     table: { head: ["동사원형", "명령문", "moeten + …", "결과 (상태)"], rows: [
       ["zetten", "Zet de lamp op de kast!", "Ik moet de lamp op de kast zetten.", "De lamp staat op de kast."],
@@ -527,7 +539,12 @@ window.GRAMMAR_D5 = [
       { q: "카펫을 깔지 마세요.", opts: ["Leg geen tapijten.", "Leg niet tapijten.", "Geen leg tapijten."], a: 0, ex: "관사 없는 명사 부정 → geen." },
       { q: "___ ik hier zitten? (해도 돼요?)", opts: ["Mag", "Moet", "Mogen"], a: 0, ex: "허락 + ik → Mag ik …?" },
       { q: "Dunia heeft het schilderij aan de muur ___.", opts: ["gehangen", "gehangd", "gehangt"], a: 0, ex: "hangen → gehangen (불규칙, -en)." },
-      { q: "Ik moet de verwarming ___. (켜다)", opts: ["aanzetten", "zet aan", "aan zet"], a: 0, ex: "moeten 뒤에는 분리동사도 붙은 원형으로 끝에." }
+      { q: "Ik moet de verwarming ___. (켜다)", opts: ["aanzetten", "zet aan", "aan zet"], a: 0, ex: "moeten 뒤에는 분리동사도 붙은 원형으로 끝에." },
+      { q: "Wat moet ik met de lamp ___?", opts: ["doen", "doe", "gedaan"], a: 0, ex: "moet … doen (동사원형 끝)." },
+      { q: "___ de jas maar aan de kapstok.", opts: ["Hang", "Zet", "Leg"], a: 0, ex: "외투는 걸어요 → Hang." },
+      { q: "___ de matras maar op het bed.", opts: ["Leg", "Zet", "Hang"], a: 0, ex: "매트리스는 눕혀 놓아요 → Leg." },
+      { q: "___ de boeken maar in de lage boekenkast.", opts: ["Zet", "Leg", "Hang"], a: 0, ex: "책장에 세워 꽂아요 → Zet (교재에서 Leg → Zet로 고치셨죠)." },
+      { q: "'Zet de koffer maar in de hal.'에서 maar의 뜻은?", opts: ["명령을 부드럽게 (~하시면 돼요)", "하지만", "오직"], a: 0, ex: "명령문 속 maar = 부드럽게." }
     ],
     fill: [
       { q: "___ de lamp in de woonkamer! <span class='muted'>(zetten)</span>", a: ["Zet"], hint: "어간", ex: "Zet." },
@@ -544,7 +561,12 @@ window.GRAMMAR_D5 = [
       { q: "Ik leg mijn telefoon op het bed. Nu ___ mijn telefoon op het bed.", a: ["ligt"], hint: "상태", ex: "leggen → ligt." },
       { q: "Zet het raam tien minuten ___! <span class='muted'>(열어 두다: openzetten)</span>", a: ["open"], hint: "분리 앞부분", ex: "Zet … open!" },
       { q: "Ze moeten de verwarming lager ___. <span class='muted'>(zetten)</span>", a: ["zetten"], hint: "동사원형", ex: "moeten … zetten." },
-      { q: "'s Avonds ___ ik de verwarming lager. <span class='muted'>(zetten)</span>", a: ["zet"], hint: "도치: 동사 2번", ex: "'s Avonds zet ik …" }
+      { q: "'s Avonds ___ ik de verwarming lager. <span class='muted'>(zetten)</span>", a: ["zet"], hint: "도치: 동사 2번", ex: "'s Avonds zet ik …" },
+      { q: "Zet de sofa maar naast het raam. → De sofa ___ naast het raam.", a: ["staat"], hint: "결과 (상태)", ex: "zetten → staat." },
+      { q: "Leg het tapijt maar onder de tafel. → Het tapijt ___ onder de tafel.", a: ["ligt"], hint: "결과", ex: "leggen → ligt." },
+      { q: "Hang de grijze gordijnen maar in de woonkamer. → De grijze gordijnen ___ in de woonkamer.", a: ["hangen"], hint: "결과, 복수", ex: "hangen (복수)." },
+      { q: "Leg de kussens maar in de sofa. → De kussens ___ in de sofa.", a: ["liggen"], hint: "결과, 복수", ex: "liggen (linggen ✘)." },
+      { q: "Zet de tafel en de stoel maar in de eetkamer. → De tafel en de stoel ___ in de eetkamer.", a: ["staan"], hint: "결과, 두 개", ex: "staan." }
     ],
     order: [
       { ko: "조명을 어디에 둬야 해요?", a: ["Waar moet ik de lamp zetten?"], ex: "Waar + moet + ik + … + zetten." },
@@ -558,7 +580,11 @@ window.GRAMMAR_D5 = [
       { ko: "그들은 난방 온도를 낮춰야 해요.", a: ["Ze moeten de verwarming lager zetten."], ex: "moeten … zetten." },
       { ko: "낮에도 스프레이를 써도 돼요. (Overdag로 시작)", a: ["Overdag mag je de spray ook gebruiken."], ex: "Overdag + mag + je + … + gebruiken." },
       { ko: "여기 앉아도 돼요?", a: ["Mag ik hier zitten?"], ex: "Mag ik …?" },
-      { ko: "화분은 어떻게 해야 해요?", a: ["Wat moet ik met de plant doen?"], ex: "Wat moet ik … doen?" }
+      { ko: "화분은 어떻게 해야 해요?", a: ["Wat moet ik met de plant doen?"], ex: "Wat moet ik … doen?" },
+      { ko: "캐리어는 현관에 두시면 돼요.", a: ["Zet de koffer maar in de hal."], ex: "Zet … maar …" },
+      { ko: "수건은 욕실에 놓으시면 돼요.", a: ["Leg de handdoeken maar in de badkamer."], ex: "Leg … maar …" },
+      { ko: "코트는 옷걸이에 걸어 두시면 돼요.", a: ["Hang de jas maar aan de kapstok."], ex: "Hang … maar …" },
+      { ko: "조명은 어떻게 할까요?", a: ["Wat moet ik met de lamp doen?"], ex: "doen 맨 끝." }
     ]
   },
 
@@ -612,6 +638,15 @@ window.GRAMMAR_D5 = [
         body: "분리동사: 앞부분 + <b>ge</b> + 나머지 — <span class='nl'>ophalen → op<b>ge</b>haald</span>, <span class='nl'>aanzetten → aan<b>ge</b>zet</span>, <span class='nl'>uitnodigen → uit<b>ge</b>nodigd</span>, <span class='nl'>terugreizen → terug<b>ge</b>reisd</span>, <span class='nl'>meegeven → mee<b>ge</b>geven</span><br><b>be-, ver-, ge-, ont-</b>로 시작하면 ge- 없음: <span class='nl'>betalen → betaald</span>, <span class='nl'>beschrijven → beschreven</span>, <span class='nl'>gebruiken → gebruikt</span>, <span class='nl'>vertellen → verteld</span><br>단순과거도 하나: <span class='nl'>duren → duurde</span>, <span class='nl'>leven → leefde</span> (<span class='nl'>Milo leefde nog.</span> 밀로는 아직 살아 있었어요)",
         visual: { type: "formula", parts: ["aan", "+", "ge", "+", "zet"], result: "aangezet", caption: "Ik heb de verwarming aangezet." },
         ex: [["De dokter heeft een folder meegegeven.", "의사가 안내문을 줬어요."], ["Ik heb de verwarming aangezet.", "난방을 켰어요."], ["Ik heb mijn vrienden uitgenodigd.", "친구들을 초대했어요."]]
+      },
+      {
+        title: "6단계. 어디에 뒀어요? Ik heb + 물건 + 장소 + gezet / gelegd / gehangen",
+        body: "교재 문제: <span class='nl'>Wat hebben de verhuizers gisteren gedaan?</span> / <span class='nl'>Waar heb je de tafel gezet?</span><br>순서: 주어 + <b>heb/heeft/hebben</b> + 물건 + 장소 + <b>과거분사</b>(맨 끝).<br><span class='nl'>Hij <b>heeft</b> het schilderij aan de muur in de woonkamer <b>gehangen</b>.</span><br><span class='nl'>Ze <b>hebben</b> de matras op het bed <b>gelegd</b>.</span><br><span class='nl'>Zij <b>hebben</b> de sofa naast het raam <b>gezet</b>.</span><br>주어 확인: ik heb · hij/zij heeft · ze/zij hebben (zij는 단수·복수 둘 다 → 동사로 구별).<br>시간을 앞에 두면 도치: <span class='nl'>Vorige week <b>heb ik</b> de sofa naast het raam gezet.</span><br>상태 동사 staan/liggen은 이 문형에 안 써요 (놓은 '동작'이니까 zetten/leggen/hangen).",
+        visual: { type: "blocks", caption: "heeft(2) … 물건 … 장소 … 과거분사(끝)", rows: [
+          { words: ["Zij", "heeft", "de handdoeken", "in de hoge kast", "gelegd."], hl: [1], hl2: [4], num: true, ko: "그녀는 수건을 키 큰 장에 넣었어요" },
+          { words: ["Vorige week", "heb", "ik", "de sofa", "naast het raam", "gezet."], hl: [1], hl2: [5], num: true, ko: "지난주에 소파를 창문 옆에 뒀어요" }
+        ] },
+        ex: [["Hij heeft de boeken in de boekenkast gezet.", "그는 책을 책장에 꽂았어요."], ["Zij heeft de grijze gordijnen in de woonkamer gehangen.", "그녀는 거실에 회색 커튼을 달았어요."], ["Ik heb de spiegel boven de wastafel gehangen.", "세면대 위쪽에 거울을 달았어요."], ["Ik heb de deurmat voor de voordeur gelegd.", "현관문 앞에 매트를 깔았어요."]]
       }
     ],
     mistakes: [
@@ -626,7 +661,8 @@ window.GRAMMAR_D5 = [
       "규칙: ge + 어간 + t/d (soft ketchup → t)",
       "외우기: hangen → gehangen, liggen → gelegen, zitten → gezeten, staan → gestaan",
       "zijn: vallen, opstaan, terugreizen, (목적지 있는) rijden",
-      "분리동사: op-ge-haald / be-·ver-·ge-: ge- 없음"
+      "분리동사: op-ge-haald / be-·ver-·ge-: ge- 없음",
+      "어디에 뒀어요? Ik heb + 물건 + 장소 + gezet/gelegd/gehangen"
     ],
     table: { head: ["동사원형", "과거분사", "현재완료 (ik)", "뜻"], rows: [
       ["zetten", "gezet", "ik heb … gezet", "놓았다"],
@@ -665,7 +701,12 @@ window.GRAMMAR_D5 = [
       { q: "beschrijven → 과거분사", opts: ["beschreven", "gebeschreven", "beschrijfd"], a: 0, ex: "be- → ge- 없음, 불규칙 beschreven." },
       { q: "Ze ___ met de auto teruggereisd.", opts: ["zijn", "hebben"], a: 0, ex: "여행해서 돌아옴(이동) → zijn." },
       { q: "De dokter heeft een folder ___.", opts: ["meegegeven", "gemeegeven", "meegegeefd"], a: 0, ex: "mee + ge + geven." },
-      { q: "어순이 맞는 문장은?", opts: ["Gisterochtend heb ik tot 11 uur geslapen.", "Gisterochtend ik heb tot 11 uur geslapen.", "Gisterochtend heb ik geslapen tot 11 uur uur."], a: 0, ex: "시간(1) + heb(2) + ik + … + 과거분사(끝)." }
+      { q: "어순이 맞는 문장은?", opts: ["Gisterochtend heb ik tot 11 uur geslapen.", "Gisterochtend ik heb tot 11 uur geslapen.", "Gisterochtend heb ik geslapen tot 11 uur uur."], a: 0, ex: "시간(1) + heb(2) + ik + … + 과거분사(끝)." },
+      { q: "Ze ___ de matras op het bed gelegd. (그들)", opts: ["hebben", "heeft", "zijn"], a: 0, ex: "ze(복수) → hebben." },
+      { q: "Zij ___ de grijze gordijnen in de woonkamer gehangen. (그녀)", opts: ["heeft", "hebben", "is"], a: 0, ex: "zij(단수) → heeft." },
+      { q: "zwemmen → 과거분사", opts: ["gezwommen", "gezwemd", "gezwemmen"], a: 0, ex: "불규칙 → gezwommen." },
+      { q: "zeggen → 과거분사", opts: ["gezegd", "gezegt", "gezeggen"], a: 0, ex: "g → -d: gezegd." },
+      { q: "uitlenen → 과거분사", opts: ["uitgeleend", "geuitleend", "uitgeleent"], a: 0, ex: "uit + ge + leend." }
     ],
     fill: [
       { q: "Ik heb de lamp op de kast ___. <span class='muted'>(zetten)</span>", a: ["gezet"], hint: "ge…", ex: "gezet." },
@@ -682,7 +723,12 @@ window.GRAMMAR_D5 = [
       { q: "Ik heb mijn vrienden ___. <span class='muted'>(uitnodigen)</span>", a: ["uitgenodigd"], hint: "분리동사", ex: "uitgenodigd." },
       { q: "Ik heb een douche ___. <span class='muted'>(nemen)</span>", a: ["genomen"], hint: "불규칙", ex: "genomen." },
       { q: "Ze zijn met de auto ___. <span class='muted'>(terugreizen)</span>", a: ["teruggereisd"], hint: "terug + ge …", ex: "teruggereisd." },
-      { q: "Milo ___ nog. <span class='muted'>(leven, 단순과거)</span>", a: ["leefde"], hint: "v → f", ex: "leefde." }
+      { q: "Milo ___ nog. <span class='muted'>(leven, 단순과거)</span>", a: ["leefde"], hint: "v → f", ex: "leefde." },
+      { q: "Hij heeft de boeken in de boekenkast ___. <span class='muted'>(zetten)</span>", a: ["gezet"], hint: "ge…", ex: "gezet." },
+      { q: "Zij heeft de handdoeken in de hoge kast ___. <span class='muted'>(leggen)</span>", a: ["gelegd"], hint: "-d", ex: "gelegd." },
+      { q: "Ik heb de handdoek aan een haakje ___. <span class='muted'>(hangen)</span>", a: ["gehangen"], hint: "불규칙", ex: "gehangen." },
+      { q: "Waar heb je de plant ___? <span class='muted'>(zetten)</span>", a: ["gezet"], hint: "ge…", ex: "gezet." },
+      { q: "verkopen → Ik heb mijn oude sofa ___.", a: ["verkocht"], hint: "ver- → ge- 없음", ex: "verkocht." }
     ],
     order: [
       { ko: "샤워했어요.", a: ["Ik heb een douche genomen.", "Ik heb gedoucht."], ex: "heb … genomen." },
@@ -696,7 +742,11 @@ window.GRAMMAR_D5 = [
       { ko: "조명을 장 위에 뒀어요.", a: ["Ik heb de lamp op de kast gezet."], ex: "gezet." },
       { ko: "카펫을 침실에 깔았어요.", a: ["Ik heb het tapijt in de slaapkamer gelegd."], ex: "gelegd." },
       { ko: "의사가 안내문을 줬어요.", a: ["De dokter heeft een folder meegegeven."], ex: "meegegeven." },
-      { ko: "여행은 3주 걸렸어요.", a: ["De reis heeft drie weken geduurd."], ex: "geduurd." }
+      { ko: "여행은 3주 걸렸어요.", a: ["De reis heeft drie weken geduurd."], ex: "geduurd." },
+      { ko: "그는 거실 벽에 그림을 걸었어요.", a: ["Hij heeft het schilderij aan de muur in de woonkamer gehangen."], ex: "heeft … gehangen." },
+      { ko: "그들은 소파를 창문 옆에 뒀어요.", a: ["Ze hebben de sofa naast het raam gezet.", "Zij hebben de sofa naast het raam gezet."], ex: "hebben … gezet." },
+      { ko: "지난주에 소파를 창문 옆에 뒀어요. (Vorige week로 시작)", a: ["Vorige week heb ik de sofa naast het raam gezet."], ex: "시간 → heb ik." },
+      { ko: "옷을 맨 위 서랍에 넣었어요.", a: ["Ik heb de kleren in de bovenste lade gelegd."], ex: "gelegd." }
     ]
   }
 ];

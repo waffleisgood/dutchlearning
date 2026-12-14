@@ -507,5 +507,132 @@ window.EXAM = {
         { t: "order", q: "화분을 소파 옆에 두세요!", a: ["Zet de plant naast de zetel!"], ex: "명령문." }
       ]
     }
+    ,
+    {
+      id: "d5-verhuizen", deel: 5, solo: true,
+      title: "Ik verhuis vandaag! 아나의 이사 지시 (교재 8~10번)",
+      ko: "교재 10번 유형: 지시(instructie)에는 zet / leg / hang을, 결과(resultaat)에는 staan / liggen / hangen의 현재형을 써요.",
+      items: [
+        { t: "fill", q: "___ de sofa maar naast het raam.", a: ["Zet"], hint: "zet / leg / hang", ex: "세워 둠 → Zet." },
+        { t: "fill", q: "De sofa ___ naast het raam.", a: ["staat"], hint: "결과", ex: "staat." },
+        { t: "fill", q: "___ de spiegel maar in de badkamer.", a: ["Hang"], hint: "zet / leg / hang", ex: "Hang." },
+        { t: "fill", q: "De spiegel ___ in de badkamer.", a: ["hangt"], hint: "결과", ex: "hangt." },
+        { t: "fill", q: "___ het schilderij maar aan de muur in de woonkamer.", a: ["Hang"], hint: "zet / leg / hang", ex: "Hang." },
+        { t: "fill", q: "___ de matras maar op het bed.", a: ["Leg"], hint: "zet / leg / hang", ex: "Leg." },
+        { t: "fill", q: "De matras ___ op het bed.", a: ["ligt"], hint: "결과", ex: "ligt." },
+        { t: "fill", q: "___ het tapijt maar onder de grote tafel in de eetkamer.", a: ["Leg"], hint: "zet / leg / hang", ex: "Leg." },
+        { t: "fill", q: "De tafel en de stoel ___ in de eetkamer.", a: ["staan"], hint: "결과, 두 개", ex: "staan." },
+        { t: "fill", q: "De kussens ___ in de sofa.", a: ["liggen"], hint: "결과, 복수", ex: "liggen (linggen ✘)." },
+        { t: "fill", q: "___ de boeken maar in de lage boekenkast.", a: ["Zet"], hint: "zet / leg / hang", ex: "책장에 세워 꽂음 → Zet." },
+        { t: "fill", q: "De boeken ___ in de lage boekenkast.", a: ["staan"], hint: "결과, 복수", ex: "staan." },
+        { t: "fill", q: "De grijze gordijnen ___ in de woonkamer.", a: ["hangen"], hint: "결과, 복수", ex: "hangen." },
+        { t: "fill", q: "___ de plant maar tegen de muur.", a: ["Zet"], hint: "zet / leg / hang", ex: "Zet." },
+        { t: "fill", q: "De lamp ___ in de woonkamer. <span class='muted'>(천장에 매단 조명)</span>", a: ["hangt"], hint: "결과", ex: "hangt." },
+        { t: "fill", q: "De handdoeken ___ in de hoge kast in de badkamer.", a: ["liggen"], hint: "결과, 복수", ex: "liggen." },
+        { t: "jf", q: "영상(교재 8번)에서 들린 지시: Hang de jas maar aan de kapstok.", a: true, ex: "교재에서 맞게 표시하셨어요." },
+        { t: "jf", q: "영상에서 들린 지시: Zet de koffer maar in de hal.", a: true, ex: "✓" },
+        { t: "jf", q: "영상에서 들린 지시: Leg de kleren maar in de kast.", a: true, ex: "✓" },
+        { t: "jf", q: "영상에서 들린 지시: Zet het boek maar in de kast.", a: false, ex: "교재에서 ✗로 표시하셨어요." },
+        { t: "order", q: "꽃병은 장 위에 두시면 돼요.", a: ["Zet de vaas maar op de kast."], ex: "Zet … maar …" },
+        { t: "order", q: "옷은 옷장에 넣으시면 돼요.", a: ["Leg de kleren maar in de kleerkast."], ex: "Leg … maar …" }
+      ]
+    },
+    {
+      id: "d5-instructies", deel: 5, solo: true,
+      title: "Wat moet ik met … doen? 지시 묻고 답하기 (교재 12번 · 역할극)",
+      ko: "말하기 시험 Part 5 유형. 이사 업체 직원의 질문에 Zet / Leg / Hang … maar … 로 답해요.",
+      items: [
+        { t: "mc", q: "Wat moet ik met de plant doen?", opts: ["Zet de plant maar in de keuken.", "Leg de plant maar in de keuken.", "Hang de plant maar in de keuken."], a: 0, ex: "화분은 세워 둬요 → Zet." },
+        { t: "mc", q: "Wat moet ik met het tapijt doen?", opts: ["Leg het tapijt maar in de woonkamer.", "Zet het tapijt maar in de woonkamer.", "Hang het tapijt maar in de woonkamer."], a: 0, ex: "카펫은 깔아요 → Leg." },
+        { t: "mc", q: "Wat moet ik met de handdoeken doen?", opts: ["Leg de handdoeken maar in de badkamer.", "Hang de handdoeken maar badkamer.", "Zet maar de handdoeken in de badkamer."], a: 0, ex: "Leg … maar in de badkamer." },
+        { t: "mc", q: "Wat moet ik met de gordijnen doen?", opts: ["Hang de gordijnen maar in de slaapkamer.", "Leg de gordijnen maar in de slaapkamer.", "Zet de gordijnen maar in de slaapkamer."], a: 0, ex: "커튼은 걸어요 → Hang." },
+        { t: "mc", q: "Wat moet ik met de spiegel doen?", opts: ["Hang de spiegel maar in de woonkamer.", "Leg de spiegel maar in de woonkamer.", "Hangt de spiegel maar in de woonkamer."], a: 0, ex: "명령문은 어간: Hang (Hangt ✘)." },
+        { t: "mc", q: "Wat moet ik met het kussen doen?", opts: ["Leg het kussen maar in de woonkamer.", "Zet het kussen maar in de woonkamer.", "Leggen het kussen maar in de woonkamer."], a: 0, ex: "Leg." },
+        { t: "mc", q: "Wat moet ik met de tafel doen?", opts: ["Zet de tafel maar in de keuken.", "Leg de tafel maar in de keuken.", "Hang de tafel maar in de keuken."], a: 0, ex: "Zet." },
+        { t: "mc", q: "Wat moet ik met de lamp doen? (스탠드 조명)", opts: ["Zet de lamp maar in de slaapkamer.", "Hang de lamp maar in de slaapkamer.", "Leg de lamp maar in de slaapkamer."], a: 0, ex: "바닥에 세우는 조명 → Zet. (매다는 조명이면 Hang)" },
+        { t: "mc", q: "Wat moet ik met de lamp doen? (천장 조명)", opts: ["Hang de lamp maar in de slaapkamer.", "Zet de lamp maar in de slaapkamer.", "Leg de lamp maar in de slaapkamer."], a: 0, ex: "매다는 조명 → Hang." },
+        { t: "fill", q: "Wat moet ik met de stoel ___?", a: ["doen"], hint: "맨 끝", ex: "doen." },
+        { t: "fill", q: "Wat ___ ik met de kussens doen?", a: ["moet"], hint: "ik", ex: "moet." },
+        { t: "fill", q: "Leg de kussens ___ in de slaapkamer. <span class='muted'>(부드럽게)</span>", a: ["maar"], hint: "m…", ex: "maar." },
+        { t: "order", q: "의자는 어떻게 할까요?", a: ["Wat moet ik met de stoel doen?"], ex: "Wat moet ik met … doen?" },
+        { t: "order", q: "의자는 부엌에 두시면 돼요.", a: ["Zet de stoel maar in de keuken."], ex: "Zet … maar …" },
+        { t: "order", q: "거울은 세면대 위쪽에 걸어 주세요.", a: ["Hang de spiegel maar boven de wastafel."], ex: "boven." },
+        { t: "order", q: "상자들은 수납실에 두시면 돼요.", a: ["Zet de dozen maar in de berging."], ex: "de dozen." }
+      ]
+    },
+    {
+      id: "d5-verhuizers", deel: 5, solo: true,
+      title: "Wat hebben de verhuizers gisteren gedaan? (교재 14번 · Tekendictee)",
+      ko: "현재완료로 '어디에 뒀어요?'를 말해요. 주어(hij / zij / ze)에 맞는 heeft / hebben과 gezet / gelegd / gehangen을 골라요.",
+      items: [
+        { t: "fill", q: "Hij heeft het schilderij aan de muur in de woonkamer ___.", a: ["gehangen"], hint: "hangen", ex: "gehangen." },
+        { t: "fill", q: "Ze hebben de matras op het bed ___.", a: ["gelegd"], hint: "leggen", ex: "gelegd." },
+        { t: "fill", q: "Zij hebben de ___ naast het raam gezet. <span class='muted'>(소파)</span>", a: ["sofa", "zetel"], hint: "de s…", ex: "de sofa." },
+        { t: "fill", q: "Zij heeft de grijze gordijnen in de woonkamer ___.", a: ["gehangen"], hint: "hangen", ex: "gehangen." },
+        { t: "fill", q: "Zij heeft de handdoeken in de hoge kast in de badkamer ___.", a: ["gelegd"], hint: "leggen", ex: "gelegd." },
+        { t: "fill", q: "Hij heeft de boeken in de boekenkast ___.", a: ["gezet"], hint: "zetten", ex: "gezet." },
+        { t: "mc", q: "Ze ___ de matras op het bed gelegd. (그 직원들)", opts: ["hebben", "heeft", "zijn"], a: 0, ex: "복수 → hebben." },
+        { t: "mc", q: "Zij ___ de handdoeken in de kast gelegd. (그녀)", opts: ["heeft", "hebben", "is"], a: 0, ex: "단수 → heeft." },
+        { t: "mc", q: "Waar heb je de tafel ___?", opts: ["gezet", "gelegd", "gestaan"], a: 0, ex: "탁자를 세워 둠 → gezet. (gestaan은 '서 있었다')" },
+        { t: "mc", q: "Waar heb je het tapijt ___?", opts: ["gelegd", "gezet", "gelegen"], a: 0, ex: "깔았다 → gelegd. (gelegen = 누워 있었다)" },
+        { t: "mc", q: "Waar heb je het gordijn ___?", opts: ["gehangen", "gehangd", "gehangt"], a: 0, ex: "gehangen." },
+        { t: "mc", q: "Waar heb je het kussen ___?", opts: ["gelegd", "gezet", "gehangen"], a: 0, ex: "gelegd." },
+        { t: "fill", q: "Ik heb de stoelen rond de eettafel ___. <span class='muted'>(zetten)</span>", a: ["gezet"], hint: "ge…", ex: "gezet." },
+        { t: "fill", q: "Ik heb de vaas op het dressoir ___. <span class='muted'>(zetten)</span>", a: ["gezet"], hint: "ge…", ex: "gezet." },
+        { t: "fill", q: "Ik heb de spiegel boven de wastafel ___. <span class='muted'>(hangen)</span>", a: ["gehangen"], hint: "불규칙", ex: "gehangen." },
+        { t: "fill", q: "Teken een lamp ___ het nachtkastje. <span class='muted'>(위에)</span>", a: ["op"], hint: "o…", ex: "op het nachtkastje." },
+        { t: "order", q: "화분을 창문 왼쪽에 뒀어요.", a: ["Ik heb de plant links van het raam gezet."], ex: "links van." },
+        { t: "order", q: "수건을 수납장 안에 넣었어요.", a: ["Ik heb de handdoeken in de kast gelegd."], ex: "gelegd." },
+        { t: "order", q: "커튼을 창문 앞에 달았어요.", a: ["Ik heb het gordijn voor het raam gehangen."], ex: "gehangen." },
+        { t: "order", q: "조명을 소파와 안락의자 사이에 뒀어요.", a: ["Ik heb de lamp tussen de sofa en de fauteuil gezet."], ex: "tussen … en …" }
+      ]
+    },
+    {
+      id: "d5-grofvuil", deel: 5, solo: true,
+      title: "전화로 예약하기: 대형 폐기물 수거 (교재 17번)",
+      ko: "전화 대화 유형 (말하기 Part 6 예약과 비슷해요). 상대 말을 듣고 알맞은 대답을 골라요.",
+      items: [
+        { t: "mc", q: "Met Lisa. Wat kan ik voor u doen?", opts: ["Ik wil graag een afspraak maken voor de ophaling van grofvuil.", "Ik heb graag een afspraak gemaakt.", "Wat kan ik voor u doen?"], a: 0, ex: "Ik wil graag + 동사원형(끝)." },
+        { t: "mc", q: "Wat is uw postcode?", opts: ["Mijn postcode is 2980.", "Mijn adres is 2980.", "Ik ben 2980."], a: 0, ex: "de postcode = 우편번호." },
+        { t: "mc", q: "De volgende ophaling daar is dinsdag. Kan dat voor u?", opts: ["Dat kan.", "Graag gedaan.", "Voor u ook!"], a: 0, ex: "Dat kan = 괜찮아요." },
+        { t: "mc", q: "Wat wilt u laten ophalen?", opts: ["Een versleten sofa en een oud tapijt.", "Een oude tapijt.", "Op dinsdag."], a: 0, ex: "een + het tapijt → oud (oude ✘)." },
+        { t: "mc", q: "Is uw adres Kerkstraat 12?", opts: ["Ja, dat klopt.", "Ja, dat kan.", "Ja, graag gedaan."], a: 0, ex: "맞다 → Dat klopt." },
+        { t: "mc", q: "In orde. Ik heb een afspraak gemaakt voor dinsdag. U krijgt een factuur met de post.", opts: ["Bedankt!", "Dat klopt niet.", "Wablief?"], a: 0, ex: "감사 인사." },
+        { t: "mc", q: "Graag gedaan en nog een fijne dag!", opts: ["Voor u ook!", "Graag gedaan!", "Tot ziens, dat kan."], a: 0, ex: "Voor u ook! (당신도요)" },
+        { t: "fill", q: "Wat ___ ik voor u doen? <span class='muted'>(kunnen)</span>", a: ["kan"], hint: "ik", ex: "kan." },
+        { t: "fill", q: "Ik wil graag een afspraak ___. <span class='muted'>(maken)</span>", a: ["maken"], hint: "동사원형", ex: "maken." },
+        { t: "fill", q: "Ik heb een afspraak ___ voor dinsdag. <span class='muted'>(maken)</span>", a: ["gemaakt"], hint: "k → t", ex: "gemaakt." },
+        { t: "fill", q: "Op dinsdag halen ze het grofvuil ___. <span class='muted'>(ophalen)</span>", a: ["op"], hint: "분리 앞부분", ex: "halen … op." },
+        { t: "fill", q: "Houten meubels halen we niet ___.", a: ["op"], hint: "분리 앞부분", ex: "halen … niet op." },
+        { t: "order", q: "대형 폐기물 수거 예약을 하고 싶어요.", a: ["Ik wil graag een afspraak maken voor de ophaling van grofvuil."], ex: "Ik wil graag … maken." },
+        { t: "order", q: "네, 맞아요.", a: ["Ja, dat klopt."], ex: "Dat klopt." }
+      ]
+    },
+    {
+      id: "d5-foto", deel: 5, solo: true,
+      title: "사진 속 거실 묘사: 명사마다 형용사 하나 (쓰기 Part 5 준비)",
+      ko: "수업 과제: <i>Gebruik voldoende adjectieven. Schrijf een adjectief bij elk substantief.</i> 형용사 모양과 위치 동사를 함께 확인해요.",
+      items: [
+        { t: "fill", q: "Er staat een ___ stoffen sofa. <span class='muted'>(groot)</span>", a: ["grote"], hint: "de sofa", ex: "grote." },
+        { t: "fill", q: "Er ligt een ___ tapijt onder de sofa. <span class='muted'>(gestreept)</span>", a: ["gestreept"], hint: "een + het", ex: "-e 없음 (strijpt ✘)." },
+        { t: "fill", q: "Er staat een hoge ___ ijzeren lamp naast de sofa. <span class='muted'>(zwart)</span>", a: ["zwarte"], hint: "de lamp", ex: "zwarte." },
+        { t: "fill", q: "Er ligt een ___ zitzak op het tapijt. <span class='muted'>(천으로 된)</span>", a: ["stoffen"], hint: "재질", ex: "stoffen." },
+        { t: "fill", q: "Er ___ zeven schilderijtjes aan de muur.", a: ["hangen"], hint: "복수", ex: "hangen." },
+        { t: "fill", q: "Er is een open ___ tegen de muur. <span class='muted'>(벽난로)</span>", a: ["haard"], hint: "h…", ex: "de open haard (띄어 써요)." },
+        { t: "fill", q: "Er hangt een tv ___ de open haard. <span class='muted'>(위쪽)</span>", a: ["boven"], hint: "b…", ex: "boven (bonen ✘)." },
+        { t: "fill", q: "Er staat een ___ stoffen fauteuil naast het raam. <span class='muted'>(bruin)</span>", a: ["bruine"], hint: "de fauteuil", ex: "bruine." },
+        { t: "fill", q: "Er staat een ___ tafel voor de sofa. <span class='muted'>(나무로 된)</span>", a: ["houten"], hint: "재질", ex: "houten." },
+        { t: "fill", q: "Er hangt een ___ kast aan de muur. <span class='muted'>(wit)</span>", a: ["witte"], hint: "de kast", ex: "witte." },
+        { t: "fill", q: "Er ___ een kleine kat op de sofa.", a: ["ligt"], hint: "누워 있음", ex: "ligt (light ✘)." },
+        { t: "fill", q: "Er liggen twee ___ kussens op het bed. <span class='muted'>(zacht)</span>", a: ["zachte"], hint: "복수", ex: "zachte." },
+        { t: "fill", q: "Er staan vier stoelen ___ de tafel. <span class='muted'>(둘레에)</span>", a: ["rond"], hint: "r…", ex: "rond de tafel." },
+        { t: "mc", q: "Waar is de tafel van gemaakt?", opts: ["De tafel is van hout.", "De tafel is houten van.", "De tafel is hout gemaakt."], a: 0, ex: "van + 재료." },
+        { t: "mc", q: "Hoe ziet de kast eruit?", opts: ["Het is een hoge witte kast met twee deuren.", "Het is een hoog wit kast met twee deuren.", "De kast ziet hoge en witte."], a: 0, ex: "de kast → hoge, witte." },
+        { t: "mc", q: "Staat de lamp naast het raam? (아니요, 소파 옆)", opts: ["Nee, de lamp staat naast de sofa.", "Nee, de lamp staat niet naast de sofa.", "Nee, de lamp ligt naast de sofa."], a: 0, ex: "Nee + 맞는 정보." },
+        { t: "order", q: "탁자 아래에 줄무늬 카펫이 깔려 있어요. (Onder de tafel로 시작)", a: ["Onder de tafel ligt een gestreept tapijt."], ex: "장소 + ligt." },
+        { t: "order", q: "소파 위쪽에 작은 그림 세 점이 걸려 있어요. (Boven de sofa로 시작)", a: ["Boven de sofa hangen drie kleine schilderijtjes."], ex: "hangen (복수)." },
+        { t: "order", q: "소파 앞에 낮은 나무 탁자가 있어요. (Voor de sofa로 시작)", a: ["Voor de sofa staat een lage houten tafel."], ex: "lage houten." }
+      ]
+    }
   ]
 };
