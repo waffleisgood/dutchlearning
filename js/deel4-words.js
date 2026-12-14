@@ -431,14 +431,31 @@
     "verhaal|adj|verschillend||여러 가지의, 다른|Ze hebben verschillende spullen gereserveerd.|그들은 여러 물건을 예약했어요.|",
     "verhaal|adj|interessant||흥미로운, 유용한|Er zijn interessante Facebookpagina's.|흥미로운 페이스북 페이지들이 있어요.|",
     "verhaal|expr|een paar||몇 개의, 두세 개|Ik stuur een paar foto's.|사진 몇 장 보낼게요.|",
-    "verhaal|expr|elk hun eigen kamer||각자 자기 방|De kinderen krijgen elk hun eigen kamer.|아이들은 각자 자기 방이 생겨요.|"
+    "verhaal|expr|elk hun eigen kamer||각자 자기 방|De kinderen krijgen elk hun eigen kamer.|아이들은 각자 자기 방이 생겨요.|",
+
+    // ---------------- 시험 대비로 보충 (교재에 나왔지만 빠졌던 단어) ----------------
+    "huis|n|de dressing|dressings|드레스룸, 옷방|Op de eerste verdieping is er een kleine slaapkamer, een dressing en een bureau.|위층에는 작은 침실, 드레스룸, 서재가 있어요.|",
+    "huur|n|de winkel|winkels|가게|Het appartement ligt in een straat met winkels, scholen en restaurants.|아파트는 가게, 학교, 식당이 있는 거리에 있어요.|",
+    "huur|n|de school|scholen|학교|Wij wonen dicht bij de school.|우리는 학교 가까이 살아요.|",
+    "huur|n|het restaurant|restaurants|식당|Fieke is met vriendinnen op restaurant geweest.|피케는 친구들과 식당에 갔었어요.|op restaurant gaan = 외식하다 (벨기에)",
+    "huur|n|het internet|-|인터넷|Is er internet? Ja.|인터넷 있어요? 네.|",
+    "huur|n|de tv-kabel|-|TV 케이블|Er is tv-kabel en internet.|TV 케이블과 인터넷이 있어요.|",
+    "huur|n|het artikel|artikels;artikelen|기사, 글|Wat voor tekst is het? Een artikel.|어떤 글이에요? 기사예요.|",
+    "huur|n|het krantenartikel|krantenartikels|신문 기사|Is het een krantenartikel of een e-mail?|신문 기사예요, 이메일이에요?|de krant + het artikel",
+    "huur|n|de e-mail|e-mails|이메일|Yumi heeft een e-mail naar Clara gestuurd.|유미는 클라라에게 이메일을 보냈어요.|",
+    "huur|n|het whatsappbericht|whatsappberichten|왓츠앱 메시지|Ik stuur je een whatsappbericht.|왓츠앱 메시지 보낼게.|",
+    "beschrijven|adj|veel|meer; meest|많은|Er is veel verkeer in de stad.|시내에는 차가 많아요.|비교급 불규칙: meer, meest",
+    "beschrijven|adj|weinig|minder; minst|적은|Er is weinig verkeer in die straat.|그 거리는 차가 별로 없어요.|비교급 불규칙: minder, minst",
+    "verhaal|n|de keelpijn|-|목 아픔, 인후통|Maya heeft keelpijn en ze heeft koorts.|마야는 목이 아프고 열이 나요.|",
+    "verhaal|n|de koorts|-|열 (몸의)|Ze heeft koorts.|그녀는 열이 나요.|",
+    "klas|n|het steekwoord|steekwoorden|키워드, 핵심 단어|Maak correcte zinnen met omdat. Gebruik de steekwoorden.|omdat으로 올바른 문장을 만드세요. 키워드를 쓰세요.|",
   ];
 
   var POS = { n: "명사", v: "동사", sv: "분리동사", adj: "형용사", adv: "부사·시간", prep: "위치", expr: "표현", zin: "문장" };
 
   var WORDS = RAW.map(function (line, i) {
     var f = line.split("|");
-    var w = { id: i, cat: f[0], pos: f[1], nl: f[2], extra: f[3] || "", ko: f[4], ex: f[5] || "", exKo: f[6] || "", note: f[7] || "", art: "", noun: "" };
+    var w = { id: i, deel: 4, cat: f[0], pos: f[1], nl: f[2], extra: f[3] || "", ko: f[4], ex: f[5] || "", exKo: f[6] || "", note: f[7] || "", art: "", noun: "" };
     if (w.pos === "n") {
       var m = /^(de|het) (.+)$/.exec(w.nl);
       if (m) { w.art = m[1]; w.noun = m[2]; }

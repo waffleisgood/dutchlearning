@@ -195,13 +195,14 @@
 
   var have = {};
   D.words.forEach(function (w) { have[w.nl] = 1; });
-  var start = D.words.length;
+  // 번호를 5000번대로 고정 (Deel 4 단어가 늘어나도 '외움' 표시가 섞이지 않게)
+  var start = 5000;
   var added = [];
   RAW.forEach(function (line) {
     var f = line.split("|");
     if (have[f[2]]) return;
     have[f[2]] = 1;
-    var w = { id: start + added.length, cat: f[0], pos: f[1], nl: f[2], extra: f[3] || "", ko: f[4], ex: f[5] || "", exKo: f[6] || "", note: f[7] || "", art: "", noun: "" };
+    var w = { id: start + added.length, deel: 5, cat: f[0], pos: f[1], nl: f[2], extra: f[3] || "", ko: f[4], ex: f[5] || "", exKo: f[6] || "", note: f[7] || "", art: "", noun: "" };
     if (w.pos === "n") {
       var m = /^(de|het) (.+)$/.exec(w.nl);
       if (m) { w.art = m[1]; w.noun = m[2]; }
@@ -212,6 +213,19 @@
   });
   CATS.forEach(function (c) { if (!D.cats.some(function (x) { return x[0] === c[0]; })) D.cats.push(c); });
   D.words = D.words.concat(added);
+
+  // 예전 번호(376번부터)로 저장된 '외움' 표시를 새 번호로 한 번만 옮기기
+  try {
+    var KEY = "wafel:d4-known";
+    if (!localStorage.getItem("wafel:d5-idmove")) {
+      var known = JSON.parse(localStorage.getItem(KEY) || "{}");
+      for (var k = 0; k < added.length; k++) {
+        if (known[376 + k]) { known[start + k] = 1; delete known[376 + k]; }
+      }
+      localStorage.setItem(KEY, JSON.stringify(known));
+      localStorage.setItem("wafel:d5-idmove", "1");
+    }
+  } catch (e) { /* 저장소를 못 쓰면 건너뜀 */ }
 
   // de/het 연습기에도 새 명사 추가
   if (window.NOUNS) {

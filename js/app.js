@@ -393,6 +393,7 @@
         <a href="#leven/school">학교 표현</a>
         <a href="#leven/winkel">마트 표현</a>
         <a href="#woorden/kaarten">단어카드</a>
+        <a href="#examen">시험 대비</a>
         <a href="#over">About</a>
       </div>
 
@@ -400,7 +401,7 @@
         <h3>${sprite("star", "ico")} 새로 추가됐어요 <span class="new-badge">NEW</span></h3>
         <p><b>Lessen</b>에 방 묘사 레슨 21~25과(staan · liggen · hangen · zitten, op/boven/tegen/aan, houten·glazen 형용사, Zet!/Leg! 명령문과 moeten·mogen, 완료형 복습)가 추가됐어요.
           <b>Woorden</b>에는 방·가구·재질·알레르기 안내문 단어가 더해져 주제별 단어가 <b>${(window.DEEL4 || { words: [] }).words.length}개</b>예요.</p>
-        <a class="btn" href="#les/21">21과 staan · liggen ▶</a> <a class="btn" href="#woorden/kaarten">단어카드 ▶</a> <a class="btn" href="#les/13">13~20과 ▶</a>
+        <a class="btn" href="#examen">시험 대비 (Deel 4 · 5) ▶</a> <a class="btn" href="#les/21">21과 staan · liggen ▶</a> <a class="btn" href="#woorden/kaarten">단어카드 ▶</a>
       </div>
 
       <div class="findrow">
@@ -463,6 +464,7 @@
       <p class="small muted">팁: de/het는 시제가 아니라 명사의 관사예요. 현재완료(Perfectum)와 단순과거(Imperfectum)는 따로 연습해요.</p>
       <p class="small muted">13~20과 추천 순서: 13 omdat → 14 en/maar/want/of → 20 어순 총정리 → 15 er is/zijn → 16 geen/niet → 17 비교 → 18 형용사 -e → 19 경험 말하기.
         예문 단어는 <a href="#woorden/kaarten">단어카드</a>로 먼저 외워 두면 편해요.</p>
+      <p class="small muted">시험 공부: <a href="#examen">시험 대비</a>에서 Deel 4(13~20과) · Deel 5(21~25과)를 묶어서 모의고사로 풀 수 있어요.</p>
       <p class="small muted">21~25과 추천 순서: 21 staan · liggen · hangen · zitten → 22 위치 전치사 → 23 재질 · 색 · 모양 형용사 → 24 zetten · leggen + 명령문 → 25 완료형 복습.</p>`;
     Pixel.hydrate(view());
     $$(".lesson-list .score img").forEach((im) => { im.style.width = "14px"; im.style.verticalAlign = "-2px"; });
@@ -574,11 +576,17 @@
           <a href="#dehet"><span class="bullet"></span> de / het</a>
           <a href="#tijdmachine"><span class="bullet"></span> 시제 변환기</a>
           <a href="#perfectum"><span class="bullet"></span> Perfectum 퀴즈</a>
+          <a href="#examen"><span class="bullet"></span> 시험 대비 (Deel 4 · 5)</a>
           <a href="#woorden/kaarten"><span class="bullet"></span> 단어카드</a>
           <a href="#lessen"><span class="bullet"></span> 레슨별 문제</a>
           <a href="#fouten"><span class="bullet"></span> 오답노트</a>
         </div>
         <div>
+          <div class="panel" style="border-color:#c0392b">
+            <h3>${sprite("trophy", "ico")} 시험 대비: Deel 4 · 5 <span class="new-badge">NEW</span></h3>
+            <p>Deel별로 묶어서 <b>모의고사(40문제)</b>, <b>교재 유형 연습</b>(Immoweb 광고, 이메일, 안내문, Kies uit 빈칸 …), 문법 문제, 단어·동사 변화를 풀어요. 시험일까지 D-day도 보여 줘요.</p>
+            <a class="btn" href="#examen/proef">모의고사 ▶</a> <a class="btn" href="#examen/boek">교재 유형 연습 ▶</a>
+          </div>
           <div class="panel" style="border-color:#e07a1a">
             <h3>${sprite("trophy", "ico")} 단어 트레이너 <span class="new-badge">NEW</span></h3>
             <p>단어 리스트의 <b>모든 동사</b>를 정복해요: 뜻 외우기 → 현재완료·미래 형태 → 문장 바꿔 쓰기. 진도가 칸으로 쌓여요.</p>
@@ -1728,6 +1736,68 @@
   };
   const d4PosGroup = (w) => (w.pos === "sv" ? "v" : w.pos === "zin" || w.pos === "expr" || w.pos === "prep" || w.pos === "adv" ? "etc" : w.pos);
 
+  function d4McOf(correct, pool) {
+    const wrongs = shuffle(Array.from(new Set(pool.filter((x) => x !== correct)))).slice(0, 3);
+    const opts = shuffle([correct].concat(wrongs));
+    return { opts, a: opts.indexOf(correct) };
+  }
+  function d4GapWord(w) {
+    if (!w.ex) return null;
+    const cand = w.art ? w.noun : w.nl;
+    if (/\s|\//.test(cand)) return null;
+    const re = new RegExp("(^|[^\\p{L}])(" + cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}])", "iu");
+    const m = re.exec(w.ex);
+    return m ? { word: m[2], shown: w.ex.replace(re, "$1_____") } : null;
+  }
+  // 단어 문제 만들기 (단어 퀴즈 · 시험 대비 공용). m: ko | nl | write | dehet | plural | gap | mix
+  const D4_MODES = ["ko", "nl", "write", "dehet", "plural", "gap"];
+  function d4Fits(w, m) {
+    if (m === "dehet") return !!(w.art && !w.pluralOnly);
+    if (m === "plural") return !!(w.plural && w.plural.length);
+    if (m === "write") return w.pos !== "zin";
+    if (m === "gap") return !!d4GapWord(w);
+    return true;
+  }
+  function d4Item(w, m, W) {
+    const POSN = (window.DEEL4 || {}).pos || {};
+    const same = () => { const g = W.filter((x) => d4PosGroup(x) === d4PosGroup(w) && x.id !== w.id); return g.length >= 3 ? g : W; };
+    if (m === "ko") {
+      const o = d4McOf(w.ko, same().map((x) => x.ko));
+      return { kind: "mc", q: `<span class="nl">${d4Label(w)}</span> ${say(w.nl.split(" / ")[0])} 의 뜻은?`, opts: o.opts, a: o.a, ex: w.ex ? `<span class="nl">${esc(w.ex)}</span> — ${esc(w.exKo)}` : "" };
+    }
+    if (m === "nl") {
+      const o = d4McOf(w.nl, same().map((x) => x.nl));
+      return { kind: "mc", q: `"${esc(w.ko)}" 를 네덜란드어로 하면?`, opts: o.opts, a: o.a, ex: w.note ? esc(w.note) : "" };
+    }
+    if (m === "write") {
+      return { kind: "fill", q: `<b>${esc(w.ko)}</b> <span class="small muted">(${esc(POSN[w.pos] || "")}${w.art ? " — de/het까지 써요" : ""})</span>`,
+        a: d4Variants(w.nl), hint: w.art ? "de … / het …" : w.nl.charAt(0) + "…", ex: `${say(w.nl.split(" / ")[0])} ${w.ex ? `<span class="nl">${esc(w.ex)}</span>` : ""}` };
+    }
+    if (m === "dehet") {
+      return { kind: "mc", q: `___ <span class="nl">${esc(w.noun)}</span> ${say(w.nl)} <span class="small muted">(${esc(w.ko)})</span>`, opts: ["de", "het"], a: w.art === "de" ? 0 : 1,
+        ex: w.note ? esc(w.note) : `<span class="nl">${esc(w.nl)}</span>` };
+    }
+    if (m === "plural") {
+      return { kind: "fill", q: `<span class="nl">${d4Label(w)}</span> <span class="small muted">(${esc(w.ko)})</span> → 여러 개: <span class="nl">de ___</span>`,
+        a: w.plural, hint: "복수형", ex: `<span class="nl">de ${esc(w.plural.join(" / de "))}</span> ${say("de " + w.plural[0])}` };
+    }
+    const g = d4GapWord(w);
+    return { kind: "fill", q: `${esc(w.exKo)}<div class="nl q-sent">${esc(g.shown)}</div><div class="small muted">힌트: ${esc(w.ko)}</div>`,
+      a: [g.word], hint: g.word.charAt(0) + "… (" + g.word.length + "글자)", ex: nlSay(w.ex) };
+  }
+  function d4BuildItems(list, m, n, W) {
+    if (m === "mix") {
+      const out = [];
+      shuffle(list).forEach((w) => {
+        if (out.length >= n) return;
+        const modes = shuffle(D4_MODES.filter((k) => d4Fits(w, k)));
+        if (modes.length) out.push(d4Item(w, modes[0], W));
+      });
+      return out;
+    }
+    return shuffle(list.filter((w) => d4Fits(w, m))).slice(0, n).map((w) => d4Item(w, m, W));
+  }
+
   // 예전 주소(#deel4/...)로 들어오면 새 위치로 보내기
   pages.deel4 = function (arg) {
     location.replace(arg === "lessen" ? "#lessen" : "#woorden/" + (arg === "woorden" ? "thema" : arg === "quiz" ? "quiz" : "kaarten"));
@@ -1866,52 +1936,8 @@
       ko: "뜻 고르기", nl: "네덜란드어 고르기", write: "네덜란드어 쓰기",
       dehet: "de / het 고르기", plural: "복수형 쓰기", gap: "예문 빈칸 채우기"
     };
-    function mcOf(correct, pool) {
-      const wrongs = shuffle(Array.from(new Set(pool.filter((x) => x !== correct)))).slice(0, 3);
-      const opts = shuffle([correct].concat(wrongs));
-      return { opts, a: opts.indexOf(correct) };
-    }
-    function gapWord(w) {
-      if (!w.ex) return null;
-      const cand = w.art ? w.noun : w.nl;
-      if (/\s|\//.test(cand)) return null;
-      const re = new RegExp("(^|[^\\p{L}])(" + cand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}])", "iu");
-      const m = re.exec(w.ex);
-      return m ? { word: m[2], shown: w.ex.replace(re, "$1_____") } : null;
-    }
     function buildQuiz(m) {
-      const list = filtered();
-      let pool = list;
-      if (m === "dehet") pool = list.filter((w) => w.art && !w.pluralOnly);
-      if (m === "plural") pool = list.filter((w) => w.plural && w.plural.length);
-      if (m === "write") pool = list.filter((w) => w.pos !== "zin");
-      if (m === "gap") pool = list.filter((w) => gapWord(w));
-      const same = (w) => { const g = W.filter((x) => d4PosGroup(x) === d4PosGroup(w) && x.id !== w.id); return g.length >= 3 ? g : W; };
-      return shuffle(pool).slice(0, 10).map((w) => {
-        if (m === "ko") {
-          const o = mcOf(w.ko, same(w).map((x) => x.ko));
-          return { kind: "mc", q: `<span class="nl">${d4Label(w)}</span> ${say(w.nl.split(" / ")[0])} 의 뜻은?`, opts: o.opts, a: o.a, ex: w.ex ? `<span class="nl">${esc(w.ex)}</span> — ${esc(w.exKo)}` : "" };
-        }
-        if (m === "nl") {
-          const o = mcOf(w.nl, same(w).map((x) => x.nl));
-          return { kind: "mc", q: `"${esc(w.ko)}" 를 네덜란드어로 하면?`, opts: o.opts, a: o.a, ex: w.note ? esc(w.note) : "" };
-        }
-        if (m === "write") {
-          return { kind: "fill", q: `<b>${esc(w.ko)}</b> <span class="small muted">(${esc(data.pos[w.pos])}${w.art ? " — de/het까지 써요" : ""})</span>`,
-            a: d4Variants(w.nl), hint: w.art ? "de … / het …" : w.nl.charAt(0) + "…", ex: `${say(w.nl.split(" / ")[0])} ${w.ex ? `<span class="nl">${esc(w.ex)}</span>` : ""}` };
-        }
-        if (m === "dehet") {
-          return { kind: "mc", q: `___ <span class="nl">${esc(w.noun)}</span> ${say(w.nl)} <span class="small muted">(${esc(w.ko)})</span>`, opts: ["de", "het"], a: w.art === "de" ? 0 : 1,
-            ex: w.note ? esc(w.note) : `<span class="nl">${esc(w.nl)}</span>` };
-        }
-        if (m === "plural") {
-          return { kind: "fill", q: `<span class="nl">${d4Label(w)}</span> <span class="small muted">(${esc(w.ko)})</span> → 여러 개: <span class="nl">de ___</span>`,
-            a: w.plural, hint: "복수형", ex: `<span class="nl">de ${esc(w.plural.join(" / de "))}</span> ${say("de " + w.plural[0])}` };
-        }
-        const g = gapWord(w);
-        return { kind: "fill", q: `${esc(w.exKo)}<div class="nl q-sent">${esc(g.shown)}</div><div class="small muted">힌트: ${esc(w.ko)}</div>`,
-          a: [g.word], hint: g.word.charAt(0) + "… (" + g.word.length + "글자)", ex: nlSay(w.ex) };
-      });
+      return d4BuildItems(filtered(), m, 10, W);
     }
     function drawQuiz() {
       const list = filtered();
@@ -1951,6 +1977,229 @@
     draw();
   }
 
+  /* =======================================================
+     EXAMEN: 시험 대비 (Deel별로 묶어서 연습)  — data: js/exam-data.js
+     ======================================================= */
+  const EX = () => window.EXAM || { deels: [], sets: [] };
+  function examFromSet(it, set) {
+    const tag = set ? `<div class="small muted">${esc(set.title)}</div>` : "";
+    if (it.t === "jf") return { kind: "mc", q: `${tag}<span class="nl">${esc(it.q)}</span> <span class="small muted">— juist of fout?</span>`, opts: ["juist", "fout"], a: it.a ? 0 : 1, ex: it.ex || "" };
+    if (it.t === "mc") {
+      const ord = it.opts.length > 2 ? shuffle(it.opts.map((_, i) => i)) : it.opts.map((_, i) => i);
+      return { kind: "mc", q: tag + it.q, opts: ord.map((i) => it.opts[i]), a: ord.indexOf(Number(it.a)), ex: it.ex || "" };
+    }
+    if (it.t === "order") return { kind: "order", q: `${tag}<b>${it.q}</b><div class="small muted">블록을 눌러 순서대로 놓으세요 (다시 누르면 빠져요)</div>`, a: it.a, ex: it.ex ? esc(it.ex) : "" };
+    return { kind: "fill", q: tag + it.q, a: it.a, hint: it.hint || "", ex: it.ex || "" };
+  }
+  function examLessonPool(deels) {
+    const ls = lessonsList().filter((l) => deels.includes(l.deel));
+    const mc = [], fi = [], or = [];
+    ls.forEach((l) => {
+      const tag = `<div class="small muted">${l.id}과 · ${esc(l.ko)}</div>`;
+      (l.mc || []).forEach((m) => {
+        const ord = shuffle(m.opts.map((_, i) => i));
+        mc.push(Object.assign({ kind: "mc" }, m, { q: tag + m.q, opts: ord.map((i) => m.opts[i]), a: ord.indexOf(Number(m.a)) }));
+      });
+      (l.fill || []).forEach((f) => fi.push(Object.assign({ kind: "fill" }, f, { q: tag + f.q })));
+      (l.order || []).forEach((o) => or.push({ kind: "order", q: `${tag}<b>${esc(o.ko)}</b><div class="small muted">블록을 눌러 순서대로 놓으세요</div>`, a: o.a, ex: o.ex ? esc(o.ex) : "" }));
+    });
+    return { mc, fi, or };
+  }
+  // 동사 변화 문제: 단어집 동사의 "ik …; hij …; heeft …" 정보로 만든다
+  function examVerbItems(words, n) {
+    const out = [];
+    shuffle(words.filter((w) => (w.pos === "v" || w.pos === "sv") && /^ik [^;]+; hij [^;]+; (heeft|is|heeft \/ is) .+/.test(w.extra))).forEach((w) => {
+      if (out.length >= n) return;
+      const [ik, hij, perf] = w.extra.split("; ");
+      const inf = w.nl;
+      if (Math.random() < 0.5) {
+        out.push({ kind: "fill", q: `<span class="nl">${esc(inf)}</span> <span class="small muted">(${esc(w.ko)})</span> → hij형 현재: <span class="nl">hij ___</span>`,
+          a: [hij.replace(/^hij /, "")], hint: "hij …", ex: `<span class="nl">${esc(ik)} · ${esc(hij)}</span>` });
+      } else {
+        const m = /^(heeft \/ is|heeft|is) (.+)$/.exec(perf);
+        out.push({ kind: "fill", q: `<span class="nl">${esc(inf)}</span> <span class="small muted">(${esc(w.ko)})</span> → 현재완료: <span class="nl">hij ___ ___</span> <span class="small muted">(조동사 + 과거분사)</span>`,
+          a: m[1] === "heeft / is" ? ["heeft " + m[2], "is " + m[2]] : [perf], hint: "heeft … / is …", ex: `<span class="nl">hij ${esc(perf)}</span>` });
+      }
+    });
+    return out;
+  }
+  const EXAM_TABS = { proef: "모의고사", boek: "교재 유형 연습", grammatica: "문법 문제", woorden: "단어 · 동사", overzicht: "시험 범위 · 기록" };
+
+  pages.examen = function (arg, query) {
+    const data = EX();
+    const tab = EXAM_TABS[arg] ? arg : "proef";
+    const avail = data.deels.filter((d) => !d.soon).map((d) => d.n);
+    let deels = store.get("exam-deels", avail).filter((n) => avail.includes(n));
+    if (!deels.length) deels = avail.slice();
+    const examDate = store.get("exam-date", "2027-01-04");
+    const days = Math.ceil((new Date(examDate + "T09:00:00") - new Date()) / 86400000);
+    const W = () => ((window.DEEL4 || {}).words || []).filter((w) => deels.includes(w.deel));
+    const lessonsOf = (n) => lessonsList().filter((l) => l.deel === n);
+
+    view().innerHTML = `
+      ${head("trophy", "Examen · 시험 대비", "Deel별로 묶어서 문법 · 교재 유형 · 단어를 한꺼번에 연습해요")}
+      <div class="panel exam-top">
+        <div><b>시험일</b> <input type="date" id="ex-date" value="${esc(examDate)}">
+          <span class="dday">${days > 0 ? `D-${days}` : days === 0 ? "D-DAY!" : "시험 끝!"}</span></div>
+        <div class="exam-deels"><b>시험 범위</b>
+          ${data.deels.map((d) => `<label class="${d.soon ? "muted" : ""}"><input type="checkbox" value="${d.n}" ${deels.includes(d.n) ? "checked" : ""} ${d.soon ? "disabled" : ""}> ${esc(d.title)} <span class="small">${esc(d.ko)}</span></label>`).join("")}
+        </div>
+      </div>
+      <div class="set-tabs">${Object.keys(EXAM_TABS).map((k) => `<a class="btn ${k === tab ? "pressed" : ""}" href="#examen/${k}">${EXAM_TABS[k]}</a>`).join("")}</div>
+      <div id="ex-body"></div>`;
+    Pixel.hydrate(view());
+    $("#ex-date").onchange = () => { store.set("exam-date", $("#ex-date").value); pages.examen(tab, query); };
+    $$(".exam-deels input").forEach((c) => (c.onchange = () => {
+      const sel = $$(".exam-deels input:checked").map((x) => Number(x.value));
+      store.set("exam-deels", sel.length ? sel : avail);
+      pages.examen(tab);
+    }));
+    const body = $("#ex-body");
+    const rangeName = deels.map((n) => "Deel " + n).join(" + ");
+    const saveScore = (mode, ok, total) => {
+      const h = store.get("exam-hist", []);
+      h.unshift({ t: new Date().toISOString().slice(0, 16).replace("T", " "), mode, range: rangeName, ok, total });
+      store.set("exam-hist", h.slice(0, 40));
+    };
+    const sets = data.sets.filter((s) => deels.includes(s.deel));
+
+    /* ---------- 모의고사 ---------- */
+    function buildProef() {
+      const L = examLessonPool(deels);
+      const solo = [];
+      sets.filter((s) => s.solo).forEach((s) => s.items.forEach((it) => solo.push(examFromSet(it, s))));
+      return [].concat(
+        shuffle(L.mc).slice(0, 7), shuffle(L.fi).slice(0, 7), shuffle(L.or).slice(0, 5),
+        shuffle(solo).slice(0, 9),
+        d4BuildItems(W(), "mix", 8, W()), examVerbItems(W(), 4)
+      );
+    }
+    function drawProef() {
+      body.innerHTML = `
+        <div class="mascot">${sprite("waffleFace")}<div class="bubble"><div class="bubble-name">와플 선생님</div>
+          <div class="bubble-text"><b>${esc(rangeName)}</b> 범위에서 <b>40문제</b>를 섞어서 내요: 문법 객관식 7 · 빈칸 7 · 문장 만들기 5 · 교재 유형 9 · 단어 8 · 동사 변화 4.
+          '새 문제'를 누르면 매번 다른 문제가 나와요. 틀린 문제는 오답노트에 모여요.</div></div></div>
+        <div id="ex-q"></div>`;
+      Pixel.hydrate(body);
+      Quiz($("#ex-q"), buildProef(), { src: "시험 대비 · 모의고사", regen: buildProef, onScore: (ok, total) => saveScore("모의고사", ok, total) });
+    }
+
+    /* ---------- 교재 유형 연습 ---------- */
+    function drawBoek(id) {
+      const bests = store.get("exam-best", {});
+      const cur = sets.find((s) => s.id === id) || null;
+      body.innerHTML = `
+        <p class="small muted">교재 연습문제와 같은 형식으로 만든 문제예요. 지문은 교재 내용을 바탕으로 새로 썼어요.</p>
+        ${deels.map((n) => `<div class="groupbox"><span class="legend">Deel ${n}</span><ul class="lesson-list">
+          ${sets.filter((s) => s.deel === n).map((s, i) => `<li><span class="bullet">${i + 1}</span>
+            <div><a href="#examen/boek?set=${s.id}" data-set="${s.id}">${esc(s.title)}</a><span class="small muted" style="margin-left:8px">${s.items.length}문제${s.text ? " · 지문 있음" : ""}</span></div>
+            <span class="score">${bests[s.id] ? `최고 ${bests[s.id].ok}/${bests[s.id].total}` : `<span class="muted">아직 안 풂</span>`}</span></li>`).join("")}
+        </ul></div>`).join("")}
+        <div id="ex-set"></div>`;
+      $$("[data-set]", body).forEach((a) => (a.onclick = (e) => { e.preventDefault(); drawBoek(a.dataset.set); }));
+      if (!cur) return;
+      const box = $("#ex-set");
+      box.innerHTML = `<div class="panel exam-set"><h3>${esc(cur.title)}</h3><p>${cur.ko}</p>${cur.text ? `<div class="exam-text">${cur.text}</div>` : ""}</div><div id="ex-set-q"></div>`;
+      Pixel.hydrate(box);
+      const items = () => cur.items.map((it) => examFromSet(it));
+      Quiz($("#ex-set-q"), items(), {
+        src: "시험 대비 · " + cur.title, regen: () => shuffle(items()),
+        onScore(ok, total) {
+          const b = store.get("exam-best", {});
+          if (!b[cur.id] || b[cur.id].ok / b[cur.id].total < ok / total) { b[cur.id] = { ok, total }; store.set("exam-best", b); }
+          saveScore(cur.title, ok, total);
+        }
+      });
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ---------- 문법 문제 ---------- */
+    function drawGrammatica() {
+      const opt = store.get("exam-gopt", { kind: "mix" });
+      const KINDS = { mix: "섞어서 20문제", mc: "객관식 15", fi: "빈칸 15", or: "문장 만들기 10" };
+      body.innerHTML = `
+        <p>${esc(rangeName)} 문법 레슨(${deels.map((n) => lessonsOf(n).map((l) => l.id).join(", ")).join(" / ")}과)의 문제를 섞어서 풀어요.</p>
+        <div class="set-tabs" id="ex-gk">${Object.keys(KINDS).map((k) => `<button class="btn ${k === opt.kind ? "pressed" : ""}" data-k="${k}">${KINDS[k]}</button>`).join("")}</div>
+        <div id="ex-q"></div>`;
+      const build = () => {
+        const L = examLessonPool(deels);
+        if (opt.kind === "mc") return shuffle(L.mc).slice(0, 15);
+        if (opt.kind === "fi") return shuffle(L.fi).slice(0, 15);
+        if (opt.kind === "or") return shuffle(L.or).slice(0, 10);
+        return [].concat(shuffle(L.mc).slice(0, 7), shuffle(L.fi).slice(0, 7), shuffle(L.or).slice(0, 6));
+      };
+      const run = () => Quiz($("#ex-q"), build(), { src: "시험 대비 · 문법", regen: build, onScore: (ok, total) => saveScore("문법 · " + KINDS[opt.kind], ok, total) });
+      $$("#ex-gk .btn").forEach((b) => (b.onclick = () => {
+        opt.kind = b.dataset.k; store.set("exam-gopt", opt);
+        $$("#ex-gk .btn").forEach((x) => x.classList.toggle("pressed", x === b)); run();
+      }));
+      run();
+    }
+
+    /* ---------- 단어 · 동사 ---------- */
+    function drawWoorden() {
+      const opt = store.get("exam-wopt", { kind: "mix" });
+      const KINDS = { mix: "섞어서 20", ko: "뜻 고르기", write: "네덜란드어 쓰기", dehet: "de / het", plural: "복수형", gap: "예문 빈칸", verb: "동사 변화" };
+      const words = W();
+      const known = store.get("d4-known", {});
+      body.innerHTML = `
+        <p>${esc(rangeName)} 단어 <b>${words.length}개</b> 중에서 나와요 (외움 표시 ${words.filter((w) => known[w.id]).length}개). 카드로 먼저 외우려면 <a href="#woorden/kaarten">단어카드</a>로 가세요.</p>
+        <div class="set-tabs" id="ex-wk">${Object.keys(KINDS).map((k) => `<button class="btn ${k === opt.kind ? "pressed" : ""}" data-k="${k}">${KINDS[k]}</button>`).join("")}</div>
+        <div id="ex-q"></div>`;
+      const build = () => {
+        if (opt.kind === "verb") return examVerbItems(words, 15);
+        if (opt.kind === "mix") return [].concat(d4BuildItems(words, "mix", 15, words), examVerbItems(words, 5));
+        return d4BuildItems(words, opt.kind, 15, words);
+      };
+      const run = () => {
+        const items = build();
+        if (!items.length) { $("#ex-q").innerHTML = `<p class="muted">이 범위에는 이 유형으로 낼 단어가 없어요.</p>`; return; }
+        Quiz($("#ex-q"), items, { src: "시험 대비 · 단어", regen: build, onScore: (ok, total) => saveScore("단어 · " + KINDS[opt.kind], ok, total) });
+      };
+      $$("#ex-wk .btn").forEach((b) => (b.onclick = () => {
+        opt.kind = b.dataset.k; store.set("exam-wopt", opt);
+        $$("#ex-wk .btn").forEach((x) => x.classList.toggle("pressed", x === b)); run();
+      }));
+      run();
+    }
+
+    /* ---------- 시험 범위 · 기록 ---------- */
+    function drawOverzicht() {
+      const bests = store.get("best", {}), ebest = store.get("exam-best", {}), known = store.get("d4-known", {});
+      const hist = store.get("exam-hist", []);
+      body.innerHTML = deels.map((n) => {
+        const d = data.deels.find((x) => x.n === n);
+        const ls = lessonsOf(n), ws = ((window.DEEL4 || {}).words || []).filter((w) => w.deel === n);
+        const ss = data.sets.filter((s) => s.deel === n);
+        return `<div class="groupbox"><span class="legend">${esc(d.title)} · ${esc(d.ko)}</span>
+          <p><b>문법 레슨</b></p><ul class="lesson-list">${ls.map((l) => {
+            const done = Object.keys(bests).filter((k) => k.indexOf(l.id + "-") === 0).length;
+            return `<li><span class="bullet">${l.id}</span><div><a href="#les/${l.id}">${esc(l.ko)}</a></div><span class="score">${done ? `세트 ${done}개 풂` : `<span class="muted">아직 안 풂</span>`}</span></li>`;
+          }).join("")}</ul>
+          <p><b>단어</b> ${ws.length}개 중 외움 <b>${ws.filter((w) => known[w.id]).length}</b>개
+            <span class="progress-line small"><span class="bar"><span style="width:${ws.length ? Math.round(ws.filter((w) => known[w.id]).length / ws.length * 100) : 0}%"></span></span></span>
+            <a class="btn small" href="#woorden/kaarten">단어카드 ▶</a></p>
+          <p><b>교재 유형 연습</b> ${ss.filter((s) => ebest[s.id]).length} / ${ss.length}세트 풂</p></div>`;
+      }).join("") + `
+        <div class="groupbox"><span class="legend">최근 기록</span>
+          ${hist.length ? `<div class="table-wrap"><table class="retro"><tr><th>날짜</th><th>범위</th><th>종류</th><th>점수</th></tr>
+            ${hist.slice(0, 15).map((h) => `<tr><td class="small">${esc(h.t)}</td><td class="small">${esc(h.range)}</td><td>${esc(h.mode)}</td><td><b>${h.ok}/${h.total}</b> <span class="small muted">${Math.round(h.ok / h.total * 100)}%</span></td></tr>`).join("")}
+          </table></div>` : `<p class="muted">아직 기록이 없어요. 모의고사부터 풀어 볼까요?</p>`}
+        </div>
+        <div class="construction">${sprite("star")}<div><b>3주 공부 계획 예시</b><br>
+          1주차: 레슨 13~25 다시 읽기 + 단어카드 (하루 40장)<br>
+          2주차: 교재 유형 연습 세트 하루 3개 + 틀린 문제는 오답노트에서 다시<br>
+          3주차: 모의고사 하루 1~2번, 80% 넘을 때까지 · 시험 전날은 오답노트만</div></div>`;
+      Pixel.hydrate(body);
+    }
+
+    if (tab === "proef") drawProef();
+    else if (tab === "boek") drawBoek(query && query.get("set"));
+    else if (tab === "grammatica") drawGrammatica();
+    else if (tab === "woorden") drawWoorden();
+    else drawOverzicht();
+  };
+
   pages.notfound = function () {
     view().innerHTML = `${head("warn", "404 Not Found", "페이지를 찾을 수 없어요")}
       <p>The requested URL was not found on this server.</p><a class="btn" href="#home">Home</a>`;
@@ -1965,7 +2214,7 @@
      ROUTER + CHROME
      ======================================================= */
   const TITLES = { home: "Home", lessen: "Lessen", les: "Les", oefenen: "Oefenen", woorden: "Woordenlijst",
-    perfectum: "Perfectum Quiz", trainer: "Woordentrainer", tijdmachine: "Tijdmachine", dehet: "de of het?", fouten: "Foutenboek", over: "Over", leven: "Praktisch", admin: "Feedback inbox", deel4: "Woordenlijst" };
+    perfectum: "Perfectum Quiz", trainer: "Woordentrainer", tijdmachine: "Tijdmachine", dehet: "de of het?", fouten: "Foutenboek", over: "Over", leven: "Praktisch", admin: "Feedback inbox", deel4: "Woordenlijst", examen: "Examen" };
 
   function route() {
     const raw = location.hash.replace(/^#\/?/, "") || "home";

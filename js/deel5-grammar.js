@@ -274,7 +274,7 @@ window.GRAMMAR_D5 = [
   /* ------------------------------------------------------- 23 */
   {
     id: 23, deel: 5,
-    ko: "재질 · 색 · 모양 형용사: -e가 안 붙는 말",
+    ko: "재질 · 색 · 모양 형용사: rond · vierkant · houten · glazen …",
     nl: "Het adjectief: met of zonder -e (materialen, kleuren, vormen)",
     emoji: "tafel",
     easy: "18과 규칙(명사 앞이면 대부분 -e)에 <b>예외 형용사</b>가 더해져요. <b>houten, glazen, effen</b>처럼 <b>-en</b>으로 끝나는 말, <b>plastic</b>, <b>oranje·roze</b>처럼 <b>-e</b>로 끝나는 말은 절대 -e를 더 붙이지 않아요.",
@@ -294,19 +294,27 @@ window.GRAMMAR_D5 = [
         ex: [["De tafel is rond.", "탁자가 둥글어요."], ["Ik wil een ronde tafel.", "둥근 탁자를 원해요."], ["Er ligt een rond tapijt in de kamer.", "방에 둥근 카펫이 있어요."]]
       },
       {
-        title: "2단계. 절대 -e가 안 붙는 형용사 3가지",
+        title: "2단계. 모양: rond · ovaal · rechthoekig · vierkant",
+        body: "모양(<span class='nl'>de vorm → de vormen</span>)을 말하는 형용사 4개예요.<br>○ <span class='nl'><b>rond</b></span> 둥근 · ⬭ <span class='nl'><b>ovaal</b></span> 타원형의 · ▭ <span class='nl'><b>rechthoekig</b></span> 직사각형의 · □ <span class='nl'><b>vierkant</b></span> 정사각형의<br>모양 형용사는 <b>보통 규칙</b>을 그대로 따라요 (재질처럼 예외가 아니에요).<br>• zijn 뒤: <span class='nl'>De tafel is rond.</span> <span class='nl'>De spiegel is ovaal.</span><br>• 명사 앞: <span class='nl'>een ronde tafel</span>, <span class='nl'>een ovale spiegel</span> (aa → a), <span class='nl'>een rechthoekige tafel</span>, <span class='nl'>een vierkante salontafel</span><br>• een + het-명사: <span class='nl'>een rond tapijt</span>, <span class='nl'>een rechthoekig tapijt</span>, <span class='nl'>een vierkant kussen</span> (-e 없음)<br>질문: <span class='nl'>Welke vorm heeft de tafel?</span> — <span class='nl'>Ze is rond.</span> / <span class='nl'>Het is een ronde tafel.</span>",
+        visual: { type: "twobox",
+          left: { title: "zijn 뒤 · een + het", note: "-e 없음", items: [["De tafel is rond.", "탁자가 둥글어요.", "tafel"], ["een rechthoekig tapijt", "직사각형 카펫"], ["een vierkant kussen", "정사각형 쿠션"]] },
+          right: { title: "명사 앞 (de · 복수 · het + het)", note: "-e 붙음", items: [["een ronde tafel", "둥근 탁자", "tafel"], ["een ovale spiegel", "타원형 거울"], ["het vierkante tapijt", "그 정사각형 카펫"]] } },
+        ex: [["Welke vorm heeft de tafel? Ze is rond.", "탁자는 무슨 모양이에요? 둥글어요."], ["Er hangt een kleine, vierkante spiegel boven de kast.", "장 위쪽에 작은 정사각형 거울이 걸려 있어요."], ["Naast het bed ligt een wit, rechthoekig tapijt.", "침대 옆에 하얀 직사각형 카펫이 있어요."], ["Er hangt een ovale spiegel boven het bed.", "침대 위쪽에 타원형 거울이 걸려 있어요."]]
+      },
+      {
+        title: "3단계. 절대 -e가 안 붙는 형용사 3가지",
         body: "<b>a. -en으로 끝나는 말</b>: <span class='nl'>het effen tapijt, de effen gordijnen</span><br><b>b. 재질(무엇으로 만들었나)</b> — 대부분 -en으로 끝나요: <span class='nl'>de <b>houten</b> stoel</span>(나무), <span class='nl'>de <b>glazen</b> salontafel</span>(유리), <span class='nl'>het <b>ijzeren</b> bed</span>(철), <span class='nl'>de <b>leren / lederen</b> zetel</span>(가죽), <span class='nl'>de <b>stoffen</b> zetel</span>(천), <span class='nl'>het <b>stenen</b> terras</span>(돌)<br>❗ <b>plastic</b>은 -en이 아니지만 역시 그대로: <span class='nl'>de plastic stoel</span><br><b>c. -e로 끝나는 말</b>: <span class='nl'>de <b>roze</b> zetel</span>, <span class='nl'>het <b>oranje</b> tapijt</span>, <span class='nl'>de oranje broek</span>",
         visual: { type: "pictures", items: [["bed", "een houten bed", "나무 침대"], ["tafel", "een glazen tafel", "유리 탁자"], ["bed", "een ijzeren bed", "철제 침대"], ["huis", "het oranje dak", "주황색 지붕"]] },
         ex: [["Er staat een stoffen sofa.", "천 소파가 있어요."], ["Voor de sofa staat een glazen vierkante salontafel.", "소파 앞에 유리로 된 정사각형 테이블이 있어요."], ["In het midden staat een houten rechthoekige tafel met 4 houten stoelen.", "가운데에 나무 의자 4개와 함께 직사각형 나무 탁자가 있어요."]]
       },
       {
-        title: "3단계. -e를 붙일 때 철자가 바뀌어요",
+        title: "4단계. -e를 붙일 때 철자가 바뀌어요",
         body: "• 긴 모음은 한 글자로: <span class='nl'>hoog → hoge</span>, <span class='nl'>laag → lage</span>, <span class='nl'>rood → rode</span>, <span class='nl'>ovaal → ovale</span>, <span class='nl'>groot → grote</span><br>• 짧은 모음 + 자음 하나는 자음 두 번: <span class='nl'>dik → dikke</span>, <span class='nl'>wit → witte</span>, <span class='nl'>kapot → kapotte</span><br>• s → z: <span class='nl'>grijs → grijze</span><br>• 그대로 + e: <span class='nl'>mooi → mooie</span>, <span class='nl'>nieuw → nieuwe</span>, <span class='nl'>vierkant → vierkante</span>, <span class='nl'>rechthoekig → rechthoekige</span>, <span class='nl'>vuil → vuile</span>",
         visual: { type: "formula", parts: ["wit", "+", "t", "+", "e"], result: "witte", caption: "een witte luchter — t가 두 개!" },
         ex: [["Er staat een hoge, witte ladekast naast het bed.", "침대 옆에 키 큰 하얀 서랍장이 있어요."], ["Boven de tafel hangt een witte luchter.", "탁자 위쪽에 하얀 샹들리에가 걸려 있어요."], ["Er hangt een ovale spiegel boven het bed.", "침대 위쪽에 타원형 거울이 걸려 있어요."]]
       },
       {
-        title: "4단계. 형용사 여러 개: 각각 같은 규칙",
+        title: "5단계. 형용사 여러 개: 각각 같은 규칙",
         body: "형용사가 두세 개여도 <b>하나하나에 같은 규칙</b>을 적용해요. 보통 쉼표로 이어요.<br>• de-명사: <span class='nl'>een klein<b>e</b>, vierkant<b>e</b> spiegel</span>, <span class='nl'>een effen, grijz<b>e</b> zetel</span> (effen은 그대로!)<br>• een + het-명사: <span class='nl'>een wit, rechthoekig tapijt</span> (둘 다 -e 없음)<br>• 재질은 보통 명사 바로 앞: <span class='nl'>een grote houten kleerkast</span>, <span class='nl'>een glazen vierkante salontafel</span>도 교재에 나와요.",
         visual: { type: "blocks", caption: "형용사마다 -e를 따로 확인", rows: [
           { words: ["een", "hoge,", "witte", "ladekast"], hl: [1, 2], ko: "de ladekast → 둘 다 -e" },
@@ -315,7 +323,7 @@ window.GRAMMAR_D5 = [
         ex: [["Er hangt een kleine, vierkante spiegel boven de kast.", "장 위쪽에 작은 정사각형 거울이 걸려 있어요."], ["Er ligt een rechthoekig, effen groen tapijt voor het bed.", "침대 앞에 무늬 없는 초록 직사각형 카펫이 있어요."], ["Er staat een grote houten kleerkast tegen de muur.", "큰 나무 옷장이 벽에 붙어 있어요."]]
       },
       {
-        title: "5단계. 이 · 저 · 내 · 없는 + 형용사",
+        title: "6단계. 이 · 저 · 내 · 없는 + 형용사",
         body: "<b>deze / die / dit / dat / mijn / ons</b> 뒤는 <b>de·het 모두 -e</b>: <span class='nl'>dit mooi<b>e</b> nachtkastje</span>, <span class='nl'>deze grijz<b>e</b> zetel</span>, <span class='nl'>mijn favoriet<b>e</b> kamer</span><br><b>geen</b>은 een과 같아요: <span class='nl'>geen mooi gordijn</span>(het, 하나 → -e 없음), <span class='nl'>geen vuil<b>e</b> kleren</span>(복수 → -e)<br>deze/die(de-명사·복수), dit/dat(het-명사 하나)는 11과에서 복습하세요.",
         visual: { type: "neardist", near: ["dit mooie nachtkastje", "이 예쁜 협탁"], far: ["die hoge kast", "저 높은 장"], pic: "bed" },
         ex: [["De babykamer is mijn favoriete kamer.", "아기 방이 제가 제일 좋아하는 방이에요."], ["Je kan geen kapotte fiets naar de kringwinkel brengen.", "고장 난 자전거는 중고 가게에 가져갈 수 없어요."], ["Ik heb een nieuw appartement gevonden. Het oude was niet zo modern.", "새 아파트를 찾았어요. 예전 것은 그렇게 현대적이지 않았어요."]]
@@ -332,6 +340,7 @@ window.GRAMMAR_D5 = [
       "zijn 뒤: 절대 -e 없음",
       "명사 앞: de-명사·복수 → -e / een·geen·관사 없음 + het-명사 → -e 없음",
       "절대 -e 없음: -en(houten, glazen, effen), plastic, -e로 끝남(oranje, roze)",
+      "모양 rond · ovaal · rechthoekig · vierkant는 보통 규칙 (een ronde tafel, een rond tapijt)",
       "철자: hoog → hoge, wit → witte, grijs → grijze",
       "형용사 여러 개 → 하나씩 같은 규칙"
     ],
@@ -366,7 +375,12 @@ window.GRAMMAR_D5 = [
       { q: "een ___ kussen (blauw)", opts: ["blauw", "blauwe"], a: 0, ex: "een + het kussen → -e 없음." },
       { q: "___ gordijnen (gebloemd, 복수)", opts: ["gebloemde", "gebloemd"], a: 0, ex: "복수 → -e." },
       { q: "dit ___ nachtkastje (mooi)", opts: ["mooie", "mooi"], a: 0, ex: "dit 뒤 → -e." },
-      { q: "geen ___ gordijn (mooi)", opts: ["mooi", "mooie"], a: 0, ex: "geen + het gordijn(하나) → een과 같아요, -e 없음." }
+      { q: "geen ___ gordijn (mooi)", opts: ["mooi", "mooie"], a: 0, ex: "geen + het gordijn(하나) → een과 같아요, -e 없음." },
+      { q: "□ (정사각형) 모양은?", opts: ["vierkant", "rechthoekig", "rond", "ovaal"], a: 0, ex: "vierkant = 정사각형의." },
+      { q: "▭ (직사각형) 모양은?", opts: ["rechthoekig", "vierkant", "ovaal", "rond"], a: 0, ex: "rechthoekig = 직사각형의." },
+      { q: "⬭ (타원) 모양은?", opts: ["ovaal", "rond", "vierkant", "rechthoekig"], a: 0, ex: "ovaal = 타원형의." },
+      { q: "een ___ tafel (rond)", opts: ["ronde", "rond", "rondde"], a: 0, ex: "de tafel → ronde." },
+      { q: "een ___ tapijt (vierkant)", opts: ["vierkant", "vierkante"], a: 0, ex: "een + het tapijt → -e 없음." }
     ],
     fill: [
       { q: "Er staat een ___ sofa. <span class='muted'>(stoffen)</span>", a: ["stoffen"], hint: "재질", ex: "그대로." },
@@ -383,7 +397,12 @@ window.GRAMMAR_D5 = [
       { q: "Er hangt een kleine, ___ spiegel. <span class='muted'>(vierkant)</span>", a: ["vierkante"], hint: "de spiegel", ex: "vierkante." },
       { q: "Je kan geen ___ kleren brengen. <span class='muted'>(vuil)</span>", a: ["vuile"], hint: "복수", ex: "vuile." },
       { q: "een ___ bed <span class='muted'>(ijzeren)</span>", a: ["ijzeren"], hint: "재질", ex: "그대로." },
-      { q: "De babykamer is mijn ___ kamer. <span class='muted'>(favoriet)</span>", a: ["favoriete"], hint: "mijn + …", ex: "favoriete." }
+      { q: "De babykamer is mijn ___ kamer. <span class='muted'>(favoriet)</span>", a: ["favoriete"], hint: "mijn + …", ex: "favoriete." },
+      { q: "De salontafel is ___. <span class='muted'>(원형)</span>", a: ["rond"], hint: "zijn 뒤", ex: "그대로." },
+      { q: "een ___ spiegel <span class='muted'>(타원형, ovaal)</span>", a: ["ovale"], hint: "aa → a", ex: "ovale." },
+      { q: "een ___ salontafel <span class='muted'>(정사각형, vierkant)</span>", a: ["vierkante"], hint: "de salontafel", ex: "vierkante." },
+      { q: "het ___ tapijt <span class='muted'>(직사각형, rechthoekig)</span>", a: ["rechthoekige"], hint: "het + …", ex: "rechthoekige." },
+      { q: "Welke ___ heeft de tafel? <span class='muted'>(모양)</span>", a: ["vorm"], hint: "de v…", ex: "de vorm." }
     ],
     order: [
       { ko: "나무 침대를 샀어요.", a: ["Ik heb een houten bed gekocht."], ex: "houten 그대로." },
@@ -397,7 +416,11 @@ window.GRAMMAR_D5 = [
       { ko: "테라스에 플라스틱 의자들이 있어요.", a: ["Er staan plastic stoelen op het terras."], ex: "plastic 그대로." },
       { ko: "큰 나무 옷장이 벽에 붙어 있어요.", a: ["Er staat een grote houten kleerkast tegen de muur."], ex: "grote + houten." },
       { ko: "고장 난 외투는 버려야 해요.", a: ["Een kapotte jas moet je weggooien."], ex: "kapotte (t 두 번)." },
-      { ko: "아기 방이 제가 제일 좋아하는 방이에요.", a: ["De babykamer is mijn favoriete kamer."], ex: "mijn favoriete." }
+      { ko: "아기 방이 제가 제일 좋아하는 방이에요.", a: ["De babykamer is mijn favoriete kamer."], ex: "mijn favoriete." },
+      { ko: "저는 둥근 탁자를 원해요.", a: ["Ik wil een ronde tafel."], ex: "de tafel → ronde." },
+      { ko: "그 카펫은 정사각형이에요.", a: ["Het tapijt is vierkant."], ex: "zijn 뒤 → 그대로." },
+      { ko: "타원형 거울이 하나 걸려 있어요.", a: ["Er hangt een ovale spiegel."], ex: "ovale." },
+      { ko: "직사각형 카펫이 하나 깔려 있어요.", a: ["Er ligt een rechthoekig tapijt."], ex: "een + het tapijt → rechthoekig." }
     ]
   },
 

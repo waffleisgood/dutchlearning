@@ -805,3 +805,14 @@ details.beginner h3 { margin: 14px 0 6px; color: var(--waffle-dark); }
 .d4-table td { vertical-align: top; }
 @media (max-width: 600px) { .d4-card .d4-ko { font-size: 22px; } .d4-table th:nth-child(3), .d4-table td:nth-child(3) { min-width: 180px; } }
 .set-tabs .btn.pressed, .set-tabs .btn.active { border-color: var(--black) var(--white) var(--white) var(--black); background: #ffcf8a; }
+
+/* ---------- 시험 대비 (Examen) ---------- */
+.exam-top { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+.exam-top .dday { display: inline-block; margin-left: 8px; padding: 2px 8px; background: #c0392b; color: #fff; font-weight: bold; }
+.exam-deels { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.exam-deels label.muted { opacity: .55; }
+.exam-ads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.exam-ads .panel { margin: 0; font-size: 13px; line-height: 1.6; }
+.exam-text { background: #fffdf5; border: 1px solid var(--gray-dark, #888); padding: 10px 14px; margin-top: 8px; line-height: 1.7; }
+.exam-text ul { margin: 4px 0 4px 18px; }
+@media (max-width: 640px) { .exam-ads { grid-template-columns: 1fr; } }

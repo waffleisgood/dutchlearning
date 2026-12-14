@@ -850,6 +850,43 @@ dbc799ed	een paar
 4f208ab6	Ik stuur een paar foto's.
 bd6c40e6	elk hun eigen kamer
 93ba1349	De kinderen krijgen elk hun eigen kamer.
+fb72264f	de dressing
+981e520c	Op de eerste verdieping is er een kleine slaapkamer, een dressing en een bureau.
+10b23074	de dressings
+dc2e93a0	de winkel
+a6bba3e1	Het appartement ligt in een straat met winkels, scholen en restaurants.
+7052b529	de winkels
+f04a63a2	de school
+a431dfd8	de scholen
+fd580579	het restaurant
+572b91c5	Fieke is met vriendinnen op restaurant geweest.
+bb1ea4d2	de restaurants
+118d7413	het internet
+1b334163	Is er internet? Ja.
+5c6b448e	de tv-kabel
+037960bc	Er is tv-kabel en internet.
+206e5ac2	het artikel
+2a8b4394	Wat voor tekst is het? Een artikel.
+b278b56f	de artikels
+27d343dd	het krantenartikel
+26c243ce	Is het een krantenartikel of een e-mail?
+376370be	de krantenartikels
+1832f543	de e-mail
+968af1c0	Yumi heeft een e-mail naar Clara gestuurd.
+4837fa90	de e-mails
+ba34354d	het whatsappbericht
+b4de300c	Ik stuur je een whatsappbericht.
+8652344e	de whatsappberichten
+01fff5cd	veel
+c9e9927e	Er is veel verkeer in de stad.
+67cb4a7a	weinig
+5760360b	Er is weinig verkeer in die straat.
+42e2eec4	de keelpijn
+f81f3d39	Maya heeft keelpijn en ze heeft koorts.
+4da3a620	de koorts
+536b1714	Ze heeft koorts.
+7fff86b9	het steekwoord
+5a465b7a	de steekwoorden
 f1f95fa2	de babykamer
 bc808c71	Mijn favoriete kamer is de babykamer.
 bc91d603	de babykamers
@@ -1568,7 +1605,6 @@ bd5e52d4	Ik ben aan het station opgestapt.
 00542029	Yumi en Ken verwachten een baby.
 169cbe30	Ik heb een groter appartement verwacht.
 a9e9f604	Yumi stuurt een e-mail naar Clara.
-968af1c0	Yumi heeft een e-mail naar Clara gestuurd.
 d93ad467	Ik spoel mijn neus met een zoutoplossing.
 73c32936	Ik heb mijn neus met een zoutoplossing gespoeld.
 47d9e661	De les duurt twee uur.
@@ -2091,7 +2127,6 @@ e3af960e	de jobs
 3f39a5e6	gsm
 cb14d8b9	de gsm's
 9f519cc9	school
-a431dfd8	de scholen
 7a4826e5	cadeautje
 05278cf1	de cadeautjes
 762aa6ed	sleutel
@@ -2173,7 +2208,6 @@ e33b4bc7	stad
 6dea369c	land
 362308b8	de landen
 d9e0879f	winkel
-7052b529	de winkels
 aed72c13	station
 2b9b9d0e	broek
 2ca0d9d0	de broeken
@@ -2337,6 +2371,17 @@ d9795544	draaikaartje
 3283b7f8	Facebookgroep
 c00febf0	nieuws
 2267a297	foto
+bc512418	dressing
+97487236	restaurant
+a2707f3c	internet
+f25b7b09	tv-kabel
+b5e64e9f	artikel
+235a3f76	krantenartikel
+98043910	e-mail
+393535e8	whatsappbericht
+1a34771b	keelpijn
+7853519f	koorts
+9afa958e	steekwoord
 10a4664f	babykamer
 ad19a86e	vakantiehuisje
 3b952e97	bank
@@ -2765,7 +2810,6 @@ a7884b49	Ik ben te laat, omdat ik de bus gemist heb.
 411a658a	en
 8b2c112f	want
 69343c68	of
-f81f3d39	Maya heeft keelpijn en ze heeft koorts.
 aae649a4	We wonen ver van het werk, maar we hebben een auto.
 b5b3563b	Wij gaan verhuizen, want ons appartement is te klein.
 b2c1eaa8	Ik ga te voet naar huis, want ik heb de bus gemist
@@ -2790,7 +2834,6 @@ f1f4385e	Ik heb een auto, maar ik neem graag de trein.
 d3909404	Er is een tuin.
 b7d8769e	Er zijn twee badkamers.
 6eb13dfc	Er zijn veel winkels.
-5760360b	Er is weinig verkeer in die straat.
 7e35eff7	Er is een badkamer
 08d54418	De badkamer is groot
 6b529962	Er is een terras. Het terras is klein.
@@ -2871,7 +2914,6 @@ f25f65dd	Het is een licht appartement.
 60d26813	Ken heeft een vrachtwagen gehuurd
 99c1ce00	Ze zijn naar Deinze verhuisd
 1481a05b	Luca heeft een pizza gegeten.
-572b91c5	Fieke is met vriendinnen op restaurant geweest.
 a2a3d225	Ze hebben spullen gevonden.
 a83a1807	Ken heeft een vrachtwagen gehuurd.
 611b74b7	Ik heb een uur op de bus gewacht.
@@ -2959,6 +3001,11 @@ bd869204	nieuwe stoelen
 9e153105	koud water
 e81e0fc7	Ik wil een ronde tafel.
 a7504f45	Er ligt een rond tapijt in de kamer.
+83120956	een rechthoekig tapijt
+4551d72a	een vierkant kussen
+45a4f43f	een ovale spiegel
+987eb899	het vierkante tapijt
+0a63603b	Welke vorm heeft de tafel? Ze is rond.
 3e3bbed5	een houten bed
 e54b4244	een glazen tafel
 6e3594e3	een ijzeren bed
